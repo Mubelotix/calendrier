@@ -21,7 +21,6 @@ jobs:
         include:
           - name: mean time
             features: ""
-          # The solar feature compiles the NOVAS C library. It needs clang, which the runner provides.
           - name: solar time
             features: "--features solar"
     defaults:
@@ -50,8 +49,16 @@ jobs:
         run: cargo clippy --locked --all-targets ${{ matrix.features }}
 
   javascript:
-    name: WebAssembly wrapper
+    name: WebAssembly wrapper (${{ matrix.name }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: mean time
+            features: ""
+          - name: solar time
+            features: "--features solar"
     defaults:
       run:
         working-directory: js
@@ -69,8 +76,7 @@ jobs:
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: js
+          key: ${{ matrix.name }}
 
-      # Only the mean time build is checked. The solar build downloads the Emscripten SDK
-      # (about 1.6 GB) to compile NOVAS for WebAssembly.
       - name: Check the wrapper
-        run: cargo check --locked --target wasm32-unknown-unknown
+        run: cargo check --locked --target wasm32-unknown-unknown ${{ matrix.features }}
