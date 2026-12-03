@@ -1,0 +1,446 @@
+# Spanish names of the days, used by the `i18n-es` feature.
+#
+# Source: the section "Los días del año" of
+# https://es.wikipedia.org/wiki/Calendario_republicano_franc%C3%A9s
+# and its list of complementary days (Sansculotides) in the section
+# "Los meses del año" of the same page.
+#
+# Rules:
+# - `name` is the Spanish name that the source gives, with a capital first
+#   letter. The source writes the names in lower case.
+#   When the source gives only a scientific name, `name` is this name.
+#   When the source gives a scientific name and a Spanish name, `name` is the
+#   Spanish name.
+#   When the source gives two names ("escanda / escaña") or a name with an
+#   explanation, `name` is the first name.
+# - `article` is the form that follows "Día" in "Día de la Uva":
+#   "de la", "del" or "de las", then `name`. It has the role of the French
+#   "du Raisin". The form depends on the gender of the name.
+#   "del" replaces "de el". The names "Hacha" and "Haya" start with a stressed
+#   "a", so they take "del" as in "el hacha".
+# - The source calls the complementary days "Fiesta de la Virtud" and so on.
+#   `name` is the word after "Fiesta de", and `article` follows the same rule.
+#
+# Exceptions: these days do not use the name of the source, because the
+# source has a wrong word or translates a different French word. Romme,
+# "Annuaire du cultivateur" (1794), describes the plant or the object of each
+# day: https://archive.org/details/annuaireducultiv00romm
+# - Vendémiaire 4 (Colchique): "Cólquico" (Colchicum autumnale, Wikidata
+#   Q152553). The source gives "cólquida".
+# - Germinal 30 (Greffoir): "Injertador" (grafting knife, Wikidata
+#   Q11938473). The source gives "cuchillo", a knife.
+# - Floréal 13 (Bâton-d'or): "Erysimum" (the genus, Wikidata Q165206). The
+#   source gives "erysimun".
+# - Floréal 14 (Chamérisier): "Madreselva de bosque" (Lonicera xylosteum,
+#   Spanish Wikipedia article "Lonicera xylosteum"). The source gives
+#   "palmito", the translation of "Chamerops", a palm.
+# - Prairial 12 (Bétoine): "Betónica" (Spanish Wikipedia article "Betonica
+#   officinalis"). The source gives "salvia", the plant of Messidor 26.
+# - Prairial 21 (Barbeau): "Aciano" (Centaurea cyanus, Wikidata Q156921).
+#   The day is a flower. The source gives "barbo", a fish.
+# - Messidor 13 (Giroflée): "Alhelí blanco" (Matthiola incana, Spanish
+#   Wikipedia page "Alelí"). Romme describes a garden plant with white, red
+#   or violet flowers, the stock. The source gives "clavo" for "Girofle", a
+#   later spelling.
+# - Messidor 20 (Parc): "Corral" (Wikidata Q858177). Romme describes an
+#   enclosure for sheep in the fields. The source gives "parque".
+# - Fructidor 8 (Apocyn): "Apocynum" (the genus, Wikidata Q133242). The source
+#   gives "adelfa", the oleander, a different plant of the same family.
+# Ventôse 3 (Violier) keeps "Alhelí": Romme describes the Violier as the
+# wallflower, and the Spanish Wikipedia page "Alelí" gives "alhelí común" for
+# this plant.
+
+# The tag of this file, see `fr.toml`.
+locale = "es"
+
+[vendemiaire]
+1 = { name = "Uva", article = "de la Uva" }
+2 = { name = "Azafrán", article = "del Azafrán" }
+3 = { name = "Castaña", article = "de la Castaña" }
+4 = { name = "Cólquico", article = "del Cólquico" }
+5 = { name = "Caballo", article = "del Caballo" }
+6 = { name = "Balsamina", article = "de la Balsamina" }
+7 = { name = "Zanahoria", article = "de la Zanahoria" }
+8 = { name = "Amaranto", article = "del Amaranto" }
+9 = { name = "Chirivía", article = "de la Chirivía" }
+10 = { name = "Tinaja", article = "de la Tinaja" }
+11 = { name = "Patata", article = "de la Patata" }
+12 = { name = "Flor de papel", article = "de la Flor de papel" }
+13 = { name = "Calabaza", article = "de la Calabaza" }
+14 = { name = "Reseda", article = "de la Reseda" }
+15 = { name = "Asno", article = "del Asno" }
+16 = { name = "Bella de noche", article = "de la Bella de noche" }
+17 = { name = "Calabaza otoñal", article = "de la Calabaza otoñal" }
+18 = { name = "Alforfón", article = "del Alforfón" }
+19 = { name = "Girasol", article = "del Girasol" }
+20 = { name = "Lagar", article = "del Lagar" }
+21 = { name = "Cáñamo", article = "del Cáñamo" }
+22 = { name = "Melocotón", article = "del Melocotón" }
+23 = { name = "Nabo", article = "del Nabo" }
+24 = { name = "Amarilis", article = "de la Amarilis" }
+25 = { name = "Buey", article = "del Buey" }
+26 = { name = "Berenjena", article = "de la Berenjena" }
+27 = { name = "Pimiento", article = "del Pimiento" }
+28 = { name = "Tomate", article = "del Tomate" }
+29 = { name = "Cebada", article = "de la Cebada" }
+30 = { name = "Barril", article = "del Barril" }
+
+[brumaire]
+1 = { name = "Manzana", article = "de la Manzana" }
+2 = { name = "Apio", article = "del Apio" }
+3 = { name = "Pera", article = "de la Pera" }
+4 = { name = "Remolacha", article = "de la Remolacha" }
+5 = { name = "Oca", article = "de la Oca" }
+6 = { name = "Heliótropo", article = "del Heliótropo" }
+7 = { name = "Higo", article = "del Higo" }
+8 = { name = "Escorzonera", article = "de la Escorzonera" }
+9 = { name = "Mostajo", article = "del Mostajo" }
+10 = { name = "Arado", article = "del Arado" }
+11 = { name = "Salsifí", article = "del Salsifí" }
+12 = { name = "Castaña de agua", article = "de la Castaña de agua" }
+13 = { name = "Tupinambo", article = "del Tupinambo" }
+14 = { name = "Endibia", article = "de la Endibia" }
+15 = { name = "Pavo", article = "del Pavo" }
+16 = { name = "Escaravía", article = "de la Escaravía" }
+17 = { name = "Berro", article = "del Berro" }
+18 = { name = "Dentelaria", article = "de la Dentelaria" }
+19 = { name = "Granada", article = "de la Granada" }
+20 = { name = "Grada", article = "de la Grada" }
+21 = { name = "Chilca", article = "de la Chilca" }
+22 = { name = "Acerolo", article = "del Acerolo" }
+23 = { name = "Rubia roja", article = "de la Rubia roja" }
+24 = { name = "Naranja", article = "de la Naranja" }
+25 = { name = "Faisán", article = "del Faisán" }
+26 = { name = "Pistacho", article = "del Pistacho" }
+27 = { name = "Lathyrus tuberosus", article = "del Lathyrus tuberosus" }
+28 = { name = "Membrillo", article = "del Membrillo" }
+29 = { name = "Serbal", article = "del Serbal" }
+30 = { name = "Rodillo", article = "del Rodillo" }
+
+[frimaire]
+1 = { name = "Rapónchigo", article = "del Rapónchigo" }
+2 = { name = "Nabo forrajero", article = "del Nabo forrajero" }
+3 = { name = "Achicoria", article = "de la Achicoria" }
+4 = { name = "Níspero", article = "del Níspero" }
+5 = { name = "Cerdo", article = "del Cerdo" }
+6 = { name = "Canónigo", article = "del Canónigo" }
+7 = { name = "Coliflor", article = "de la Coliflor" }
+8 = { name = "Miel", article = "de la Miel" }
+9 = { name = "Enebro", article = "del Enebro" }
+10 = { name = "Pico", article = "del Pico" }
+11 = { name = "Cera", article = "de la Cera" }
+12 = { name = "Rábano picante", article = "del Rábano picante" }
+13 = { name = "Cedro", article = "del Cedro" }
+14 = { name = "Abeto", article = "del Abeto" }
+15 = { name = "Corzo", article = "del Corzo" }
+16 = { name = "Tojo", article = "del Tojo" }
+17 = { name = "Ciprés", article = "del Ciprés" }
+18 = { name = "Hiedra", article = "de la Hiedra" }
+19 = { name = "Sabina", article = "de la Sabina" }
+20 = { name = "Azadón", article = "del Azadón" }
+21 = { name = "Arce", article = "del Arce" }
+22 = { name = "Brezo", article = "del Brezo" }
+23 = { name = "Caña", article = "de la Caña" }
+24 = { name = "Acedera", article = "de la Acedera" }
+25 = { name = "Grillo", article = "del Grillo" }
+26 = { name = "Piñón", article = "del Piñón" }
+27 = { name = "Corcho", article = "del Corcho" }
+28 = { name = "Trufa", article = "de la Trufa" }
+29 = { name = "Aceituna", article = "de la Aceituna" }
+30 = { name = "Pala", article = "de la Pala" }
+
+[nivose]
+1 = { name = "Turba", article = "de la Turba" }
+2 = { name = "Carbón", article = "del Carbón" }
+3 = { name = "Betún", article = "del Betún" }
+4 = { name = "Azufre", article = "del Azufre" }
+5 = { name = "Perro", article = "del Perro" }
+6 = { name = "Lava", article = "de la Lava" }
+7 = { name = "Suelo", article = "del Suelo" }
+8 = { name = "Estiércol", article = "del Estiércol" }
+9 = { name = "Salitre", article = "del Salitre" }
+10 = { name = "Mayal", article = "del Mayal" }
+11 = { name = "Granito", article = "del Granito" }
+12 = { name = "Arcilla", article = "de la Arcilla" }
+13 = { name = "Pizarra", article = "de la Pizarra" }
+14 = { name = "Arenisca", article = "de la Arenisca" }
+15 = { name = "Conejo", article = "del Conejo" }
+16 = { name = "Sílex", article = "del Sílex" }
+17 = { name = "Marga", article = "de la Marga" }
+18 = { name = "Caliza", article = "de la Caliza" }
+19 = { name = "Mármol", article = "del Mármol" }
+20 = { name = "Criba", article = "de la Criba" }
+21 = { name = "Piedra de yeso", article = "de la Piedra de yeso" }
+22 = { name = "Sal", article = "de la Sal" }
+23 = { name = "Hierro", article = "del Hierro" }
+24 = { name = "Cobre", article = "del Cobre" }
+25 = { name = "Gato", article = "del Gato" }
+26 = { name = "Estaño", article = "del Estaño" }
+27 = { name = "Plomo", article = "del Plomo" }
+28 = { name = "Cinc", article = "del Cinc" }
+29 = { name = "Mercurio", article = "del Mercurio" }
+30 = { name = "Tamiz", article = "del Tamiz" }
+
+[pluviose]
+1 = { name = "Laureola", article = "de la Laureola" }
+2 = { name = "Musgo", article = "del Musgo" }
+3 = { name = "Rusco", article = "del Rusco" }
+4 = { name = "Galanto", article = "del Galanto" }
+5 = { name = "Toro", article = "del Toro" }
+6 = { name = "Durillo", article = "del Durillo" }
+7 = { name = "Hongo yesquero", article = "del Hongo yesquero" }
+8 = { name = "Mezereón", article = "del Mezereón" }
+9 = { name = "Álamo", article = "del Álamo" }
+10 = { name = "Hacha", article = "del Hacha" }
+11 = { name = "Eléboro", article = "del Eléboro" }
+12 = { name = "Brécol", article = "del Brécol" }
+13 = { name = "Laurel", article = "del Laurel" }
+14 = { name = "Avellano", article = "del Avellano" }
+15 = { name = "Vaca", article = "de la Vaca" }
+16 = { name = "Boj", article = "del Boj" }
+17 = { name = "Liquen", article = "del Liquen" }
+18 = { name = "Tejo", article = "del Tejo" }
+19 = { name = "Pulmonaria", article = "de la Pulmonaria" }
+20 = { name = "Navaja corquete", article = "de la Navaja corquete" }
+21 = { name = "Carraspique", article = "del Carraspique" }
+22 = { name = "Torvisco", article = "del Torvisco" }
+23 = { name = "Gramilla", article = "de la Gramilla" }
+24 = { name = "Centinodia", article = "de la Centinodia" }
+25 = { name = "Liebre", article = "de la Liebre" }
+26 = { name = "Isatide", article = "de la Isatide" }
+27 = { name = "Avellano", article = "del Avellano" }
+28 = { name = "Ciclamen", article = "del Ciclamen" }
+29 = { name = "Celidonia mayor", article = "de la Celidonia mayor" }
+30 = { name = "Trineo", article = "del Trineo" }
+
+[ventose]
+1 = { name = "Tusilago", article = "del Tusilago" }
+2 = { name = "Corno", article = "del Corno" }
+3 = { name = "Alhelí", article = "del Alhelí" }
+4 = { name = "Aligustre", article = "del Aligustre" }
+5 = { name = "Macho cabrío", article = "del Macho cabrío" }
+6 = { name = "Jengibre silvestre", article = "del Jengibre silvestre" }
+7 = { name = "Aladierno", article = "del Aladierno" }
+8 = { name = "Violeta", article = "de la Violeta" }
+9 = { name = "Sauce cabruno", article = "del Sauce cabruno" }
+10 = { name = "Pala", article = "de la Pala" }
+11 = { name = "Narciso", article = "del Narciso" }
+12 = { name = "Olmo", article = "del Olmo" }
+13 = { name = "Fumaria", article = "de la Fumaria" }
+14 = { name = "Erísimo", article = "del Erísimo" }
+15 = { name = "Cabra", article = "de la Cabra" }
+16 = { name = "Espinaca", article = "de la Espinaca" }
+17 = { name = "Doronicum", article = "del Doronicum" }
+18 = { name = "Anagallis", article = "de la Anagallis" }
+19 = { name = "Perifollo", article = "del Perifollo" }
+20 = { name = "Hilo", article = "del Hilo" }
+21 = { name = "Mandrágora", article = "de la Mandrágora" }
+22 = { name = "Perejil", article = "del Perejil" }
+23 = { name = "Coclearia", article = "de la Coclearia" }
+24 = { name = "Margarita", article = "de la Margarita" }
+25 = { name = "Atún", article = "del Atún" }
+26 = { name = "Diente de león", article = "del Diente de león" }
+27 = { name = "Anémona de bosque", article = "de la Anémona de bosque" }
+28 = { name = "Culantrillo", article = "del Culantrillo" }
+29 = { name = "Fresno", article = "del Fresno" }
+30 = { name = "Plantador", article = "del Plantador" }
+
+[germinal]
+1 = { name = "Primavera", article = "de la Primavera" }
+2 = { name = "Plátano de sombra", article = "del Plátano de sombra" }
+3 = { name = "Espárrago", article = "del Espárrago" }
+4 = { name = "Tulipán", article = "del Tulipán" }
+5 = { name = "Gallina", article = "de la Gallina" }
+6 = { name = "Acelga", article = "de la Acelga" }
+7 = { name = "Abedul", article = "del Abedul" }
+8 = { name = "Junquillo", article = "del Junquillo" }
+9 = { name = "Alnus", article = "del Alnus" }
+10 = { name = "Nidal", article = "del Nidal" }
+11 = { name = "Vincapervinca", article = "de la Vincapervinca" }
+12 = { name = "Carpe", article = "del Carpe" }
+13 = { name = "Morchella", article = "de la Morchella" }
+14 = { name = "Haya", article = "del Haya" }
+15 = { name = "Abeja", article = "de la Abeja" }
+16 = { name = "Lechuga", article = "de la Lechuga" }
+17 = { name = "Alerce", article = "del Alerce" }
+18 = { name = "Cicuta", article = "de la Cicuta" }
+19 = { name = "Rábano", article = "del Rábano" }
+20 = { name = "Colmena", article = "de la Colmena" }
+21 = { name = "Árbol de Judea", article = "del Árbol de Judea" }
+22 = { name = "Lechuga romana", article = "de la Lechuga romana" }
+23 = { name = "Castaño de Indias", article = "del Castaño de Indias" }
+24 = { name = "Roqueta", article = "de la Roqueta" }
+25 = { name = "Paloma", article = "de la Paloma" }
+26 = { name = "Lila", article = "de la Lila" }
+27 = { name = "Anémona", article = "de la Anémona" }
+28 = { name = "Pensamiento", article = "del Pensamiento" }
+29 = { name = "Arándano", article = "del Arándano" }
+30 = { name = "Injertador", article = "del Injertador" }
+
+[floreal]
+1 = { name = "Rosa", article = "de la Rosa" }
+2 = { name = "Roble", article = "del Roble" }
+3 = { name = "Helecho", article = "del Helecho" }
+4 = { name = "Majuelo", article = "del Majuelo" }
+5 = { name = "Ruiseñor", article = "del Ruiseñor" }
+6 = { name = "Aguileña", article = "de la Aguileña" }
+7 = { name = "Convalaria", article = "de la Convalaria" }
+8 = { name = "Seta", article = "de la Seta" }
+9 = { name = "Jacinto", article = "del Jacinto" }
+10 = { name = "Rastrillo", article = "del Rastrillo" }
+11 = { name = "Ruibarbo", article = "del Ruibarbo" }
+12 = { name = "Esparceta", article = "de la Esparceta" }
+13 = { name = "Erysimum", article = "del Erysimum" }
+14 = { name = "Madreselva de bosque", article = "de la Madreselva de bosque" }
+15 = { name = "Gusano de seda", article = "del Gusano de seda" }
+16 = { name = "Consuelda", article = "de la Consuelda" }
+17 = { name = "Algáfita", article = "de la Algáfita" }
+18 = { name = "Alyssum", article = "del Alyssum" }
+19 = { name = "Atriplex", article = "del Atriplex" }
+20 = { name = "Escardillo", article = "del Escardillo" }
+21 = { name = "Clavelina de mar", article = "de la Clavelina de mar" }
+22 = { name = "Fritillaria", article = "de la Fritillaria" }
+23 = { name = "Borraja", article = "de la Borraja" }
+24 = { name = "Valeriana", article = "de la Valeriana" }
+25 = { name = "Carpa", article = "de la Carpa" }
+26 = { name = "Bonetero", article = "del Bonetero" }
+27 = { name = "Cebollín", article = "del Cebollín" }
+28 = { name = "Anchusa", article = "de la Anchusa" }
+29 = { name = "Mostaza blanca", article = "de la Mostaza blanca" }
+30 = { name = "Cayado", article = "del Cayado" }
+
+[prairial]
+1 = { name = "Alfalfa", article = "de la Alfalfa" }
+2 = { name = "Lirio de día", article = "del Lirio de día" }
+3 = { name = "Trébol", article = "del Trébol" }
+4 = { name = "Angelica", article = "de la Angelica" }
+5 = { name = "Pato", article = "del Pato" }
+6 = { name = "Toronjil", article = "del Toronjil" }
+7 = { name = "Mazorra", article = "de la Mazorra" }
+8 = { name = "Martagón", article = "del Martagón" }
+9 = { name = "Serpol", article = "del Serpol" }
+10 = { name = "Guadaña", article = "de la Guadaña" }
+11 = { name = "Fresa", article = "de la Fresa" }
+12 = { name = "Betónica", article = "de la Betónica" }
+13 = { name = "Guisante", article = "del Guisante" }
+14 = { name = "Acacia", article = "de la Acacia" }
+15 = { name = "Codorniz", article = "de la Codorniz" }
+16 = { name = "Clavel", article = "del Clavel" }
+17 = { name = "Saúco", article = "del Saúco" }
+18 = { name = "Amapola", article = "de la Amapola" }
+19 = { name = "Tilo", article = "del Tilo" }
+20 = { name = "Horca", article = "de la Horca" }
+21 = { name = "Aciano", article = "del Aciano" }
+22 = { name = "Manzanilla", article = "de la Manzanilla" }
+23 = { name = "Madreselva", article = "de la Madreselva" }
+24 = { name = "Galium", article = "del Galium" }
+25 = { name = "Tenca", article = "de la Tenca" }
+26 = { name = "Jazmín", article = "del Jazmín" }
+27 = { name = "Verbena", article = "de la Verbena" }
+28 = { name = "Tomillo", article = "del Tomillo" }
+29 = { name = "Peonía", article = "de la Peonía" }
+30 = { name = "Carro", article = "del Carro" }
+
+[messidor]
+1 = { name = "Centeno", article = "del Centeno" }
+2 = { name = "Avena", article = "de la Avena" }
+3 = { name = "Cebolla", article = "de la Cebolla" }
+4 = { name = "Verónica", article = "de la Verónica" }
+5 = { name = "Mula", article = "de la Mula" }
+6 = { name = "Romero", article = "del Romero" }
+7 = { name = "Pepino", article = "del Pepino" }
+8 = { name = "Chalote", article = "del Chalote" }
+9 = { name = "Absenta", article = "de la Absenta" }
+10 = { name = "Hoz", article = "de la Hoz" }
+11 = { name = "Cilantro", article = "del Cilantro" }
+12 = { name = "Alcachofa", article = "de la Alcachofa" }
+13 = { name = "Alhelí blanco", article = "del Alhelí blanco" }
+14 = { name = "Lavanda", article = "de la Lavanda" }
+15 = { name = "Gamuza", article = "de la Gamuza" }
+16 = { name = "Tabaco", article = "del Tabaco" }
+17 = { name = "Grosella", article = "de la Grosella" }
+18 = { name = "Lathyrus", article = "del Lathyrus" }
+19 = { name = "Cereza", article = "de la Cereza" }
+20 = { name = "Corral", article = "del Corral" }
+21 = { name = "Menta", article = "de la Menta" }
+22 = { name = "Comino", article = "del Comino" }
+23 = { name = "Judía", article = "de la Judía" }
+24 = { name = "Palomilla de tintes", article = "de la Palomilla de tintes" }
+25 = { name = "Gallina de Guinea", article = "de la Gallina de Guinea" }
+26 = { name = "Salvia", article = "de la Salvia" }
+27 = { name = "Ajo", article = "del Ajo" }
+28 = { name = "Algarroba", article = "de la Algarroba" }
+29 = { name = "Trigo", article = "del Trigo" }
+30 = { name = "Chirimía", article = "de la Chirimía" }
+
+[thermidor]
+1 = { name = "Escanda", article = "de la Escanda" }
+2 = { name = "Verbasco", article = "del Verbasco" }
+3 = { name = "Melón", article = "del Melón" }
+4 = { name = "Cizaña", article = "de la Cizaña" }
+5 = { name = "Carnero", article = "del Carnero" }
+6 = { name = "Cola de caballo", article = "de la Cola de caballo" }
+7 = { name = "Artemisa", article = "de la Artemisa" }
+8 = { name = "Cártamo", article = "del Cártamo" }
+9 = { name = "Mora", article = "de la Mora" }
+10 = { name = "Regadera", article = "de la Regadera" }
+11 = { name = "Panicum", article = "del Panicum" }
+12 = { name = "Salicor", article = "del Salicor" }
+13 = { name = "Albaricoque", article = "del Albaricoque" }
+14 = { name = "Albahaca", article = "de la Albahaca" }
+15 = { name = "Oveja", article = "de la Oveja" }
+16 = { name = "Malvaceae", article = "de las Malvaceae" }
+17 = { name = "Lino", article = "del Lino" }
+18 = { name = "Almendra", article = "de la Almendra" }
+19 = { name = "Genciana", article = "de la Genciana" }
+20 = { name = "Esclusa", article = "de la Esclusa" }
+21 = { name = "Carlina", article = "de la Carlina" }
+22 = { name = "Alcaparra", article = "de la Alcaparra" }
+23 = { name = "Lenteja", article = "de la Lenteja" }
+24 = { name = "Inula", article = "de la Inula" }
+25 = { name = "Nutria", article = "de la Nutria" }
+26 = { name = "Mirto", article = "del Mirto" }
+27 = { name = "Colza", article = "de la Colza" }
+28 = { name = "Lupino", article = "del Lupino" }
+29 = { name = "Algodón", article = "del Algodón" }
+30 = { name = "Molino", article = "del Molino" }
+
+[fructidor]
+1 = { name = "Ciruela", article = "de la Ciruela" }
+2 = { name = "Mijo", article = "del Mijo" }
+3 = { name = "Soplo de lobo", article = "del Soplo de lobo" }
+4 = { name = "Cebada", article = "de la Cebada" }
+5 = { name = "Salmón", article = "del Salmón" }
+6 = { name = "Nardo", article = "del Nardo" }
+7 = { name = "Cebada", article = "de la Cebada" }
+8 = { name = "Apocynum", article = "del Apocynum" }
+9 = { name = "Regaliz", article = "del Regaliz" }
+10 = { name = "Escala", article = "de la Escala" }
+11 = { name = "Sandía", article = "de la Sandía" }
+12 = { name = "Hinojo", article = "del Hinojo" }
+13 = { name = "Berberis", article = "de la Berberis" }
+14 = { name = "Nuez", article = "de la Nuez" }
+15 = { name = "Trucha", article = "de la Trucha" }
+16 = { name = "Limón", article = "del Limón" }
+17 = { name = "Cardencha", article = "de la Cardencha" }
+18 = { name = "Espino cerval", article = "del Espino cerval" }
+19 = { name = "Clavelón", article = "del Clavelón" }
+20 = { name = "Cesto", article = "del Cesto" }
+21 = { name = "Escaramujo", article = "del Escaramujo" }
+22 = { name = "Avellana", article = "de la Avellana" }
+23 = { name = "Lúpulo", article = "del Lúpulo" }
+24 = { name = "Sorgo", article = "del Sorgo" }
+25 = { name = "Cangrejo de río", article = "del Cangrejo de río" }
+26 = { name = "Naranja amarga", article = "de la Naranja amarga" }
+27 = { name = "Vara de oro", article = "de la Vara de oro" }
+28 = { name = "Maíz", article = "del Maíz" }
+29 = { name = "Castaña", article = "de la Castaña" }
+30 = { name = "Cesta", article = "de la Cesta" }
+
+[sansculotides]
+1 = { name = "Virtud", article = "de la Virtud" }
+2 = { name = "Talento", article = "del Talento" }
+3 = { name = "Trabajo", article = "del Trabajo" }
+4 = { name = "Opinión", article = "de la Opinión" }
+5 = { name = "Recompensas", article = "de las Recompensas" }
+6 = { name = "Revolución", article = "de la Revolución" }
