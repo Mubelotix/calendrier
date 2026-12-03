@@ -6,7 +6,9 @@ This is the most precise and correct implementation of the Republican calendar i
 
 ## Unrivaled Technical Precision
 
-Paris Apparent Solar Time uses a Rust implementation of the NOVAS 3.1 solar-position and sidereal-time calculations from the U.S. Naval Observatory's Astronomical Applications Department. The solar ephemeris covers approximately 1694–2296; use mean time for dates outside that span.
+To achieve historical truth, we compute the actual position of the Sun with the VSOP87 planetary theory and the algorithms of Jean Meeus (*Astronomical Algorithms*). This gives the Equation of Time, which supports Paris Apparent Solar Time from 1583 to 2999. It is pure Rust: no C library, no `unsafe`, and it even runs in `no_std`.
+
+We checked it against NOVAS (Naval Observatory Vector Astrometry Software), the library of the U.S. Naval Observatory, through [its Rust binding](https://github.com/Mubelotix/novas), the previous engine of this crate. From 1700 to 2290, inside the valid range of the built-in ephemeris of NOVAS (1694 to 2296), the two agree within 0.12 seconds (0.03 seconds root mean square).
 
 Without accounting for the Equation of Time, errors in equinox transitions can exceed 20 minutes, leading to incorrect date rollovers. Because apparent solar time is based on the actual position of the sun, the length of a "day" varies slightly throughout the year; consequently, **not every Republican second contains the same amount of SI time when this mode is active**.
 
@@ -47,7 +49,7 @@ assert_eq!(ts_unix, -5594228280);
 | `std` | yes | Links the standard library. Enables `alloc` and the default features of `chrono`. |
 | `alloc` | no | Enables `to_string_default` and `to_string_traditional`. Requires a global allocator. |
 | `chrono` | yes | Conversions between this crate and [`chrono`](https://crates.io/crates/chrono) types. |
-| `solar` | no | Paris Apparent Solar Time. Requires `std`, because it uses `f64` methods of the standard library. |
+| `solar` | no | Paris Apparent Solar Time. Works in `no_std` (math from [`libm`](https://crates.io/crates/libm)). |
 
 ### `no_std`
 
@@ -59,7 +61,7 @@ calendrier = { version = "1", default-features = false }
 
 This also disables `chrono`. To keep the `chrono` conversions, add `features = ["chrono"]`. Without `std`, `chrono` has no clock and no time zones.
 
-Without `alloc`, write dates to any `core::fmt::Write` with `write_default` and `write_traditional`. The `solar` feature is not available in `no_std`.
+Without `alloc`, write dates to any `core::fmt::Write` with `write_default` and `write_traditional`. The `solar` feature also works in `no_std`.
 
 ## Calendar specification
 

@@ -8,7 +8,7 @@ There is also a [website](https://calendrier.dera.page) showing the current date
 ## Unrivaled Technical Precision
 
 While most libraries approximate dates using the never-adopted Romme reform or fixed leap-year rules, this project uses high-precision astronomical calculations to adhere strictly to the original law of the Convention.
-Paris Apparent Solar Time uses a Rust implementation of the U.S. Naval Observatory's NOVAS 3.1 solar-position and sidereal-time calculations.
+Paris Apparent Solar Time computes the actual position of the Sun in pure Rust, with the VSOP87 planetary theory and the algorithms of Jean Meeus, from 1583 to 2999. From 1700 to 2290, the results agree with NOVAS, the library of the U.S. Naval Observatory, within 0.12 seconds.
 
 Our implementation has been rigorously validated against historical records, matching precise event timings from 1792 and 1793 with an accuracy better than 90 seconds. It provides correct dates from 1583 to 2999.
 
@@ -26,7 +26,7 @@ let ts = date.timestamp();
 assert_eq!(ts.to_unix(), -5594228280);
 ```
 
-The crate also works in `no_std` environments, without the `solar` feature. See the [Rust README](rust/README.md#features) for the list of features.
+The crate also works in `no_std` environments, including the `solar` feature. See the [Rust README](rust/README.md#features) for the list of features.
 
 ## JavaScript / WebAssembly Usage
 
