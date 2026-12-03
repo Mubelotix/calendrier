@@ -59,7 +59,7 @@ calendrier = { version = "1", default-features = false }
 
 This also disables `chrono`. To keep the `chrono` conversions, add `features = ["chrono"]`. Without `std`, `chrono` has no clock and no time zones.
 
-Without `alloc`, write dates to any `core::fmt::Write` with `write_default` and `write_traditional`. The `solar` feature is not available in `no_std`.
+Without `alloc`, write dates to any `core::fmt::Write` with `write_default` and `write_traditional`. `Date` also implements `Display` with the default format, so `write!(f, "{date}")` works without `alloc`. The `solar` feature is not available in `no_std`.
 
 ## Calendar specification
 

@@ -2,7 +2,7 @@ use crate::*;
 #[cfg(feature = "alloc")]
 use alloc::string::String;
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct DateTime {
     year0: i64,
     month0: i64,
