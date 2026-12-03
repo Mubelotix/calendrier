@@ -12,6 +12,7 @@ edition = "2024"
 
 [dependencies]
 chrono = { version = "0.4.44", default-features = false, features = ["serde"], optional = true }
+libm = { version = "0.2", optional = true }
 
 [features]
 default = ["std", "chrono"]
@@ -20,8 +21,8 @@ std = ["alloc", "chrono?/default"]
 # Enables the functions that return a `String`. Requires a global allocator.
 alloc = []
 chrono = ["dep:chrono"]
-# The solar computations use `f64` methods of the standard library.
-solar = ["std"]
+# Paris Apparent Solar Time. Works without the standard library.
+solar = ["dep:libm"]
 
 [[example]]
 name = "today"

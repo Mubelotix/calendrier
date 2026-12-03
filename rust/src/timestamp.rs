@@ -48,13 +48,16 @@ impl Timestamp {
 
 #[cfg(test)]
 mod tests {
+    #[cfg(feature = "chrono")]
     use crate::DateTime;
 
+    #[cfg(all(feature = "solar", feature = "chrono"))]
     use super::*;
+    #[cfg(all(feature = "solar", feature = "chrono"))]
     use chrono::TimeZone;
 
     #[test]
-    #[cfg(feature = "solar")]
+    #[cfg(all(feature = "solar", feature = "chrono"))]
     fn test_time_offset() {
         // Makes sure that 09:00:30 UT1 = 09:18:30 Gregorian Time With Old Paris Time Zone
         let date3 = chrono::Utc
