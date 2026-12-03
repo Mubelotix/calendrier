@@ -20,10 +20,12 @@ Due to the complexity of non-linear time, the solar time implementation is provi
 use calendrier::*;
 
 let date = DateTime::from_ymd(1, 1, 1); // Calendar starts on september 22nd, 1792
-assert_eq!(date.to_string().as_str(), "1 Vendémiaire 1");
+assert_eq!(date.to_string_default(), "Primidi 1 Vendémiaire 1");
+assert_eq!(date.to_string_traditional(), "Primidi 1 Vendémiaire an I");
 
-let ts = date.timestamp();
-assert_eq!(ts.to_unix(), -5594227761);
+let ts = date.timestamp(); // Seconds since republican epoch
+assert_eq!(ts, Timestamp { seconds: 0 });
+assert_eq!(ts.to_unix(), -5594227761); // Mean time, the default
 ```
 
 ## JavaScript / WebAssembly Usage
@@ -37,8 +39,8 @@ await init(); // In Node.js, see the package README for WASM loading instruction
 
 const date = DateTime.from_ymd(1n, 1n, 1n); // Calendar starts on september 22nd, 1792
 console.log(date.to_string_default());     // "Primidi 1 Vendémiaire 1"
-console.log(date.to_string_traditional()); // "1 Vendémiaire 1"
+console.log(date.to_string_traditional()); // "Primidi 1 Vendémiaire an I"
 
-const ts = date.timestamp();
-console.assert(ts.to_unix() === -5594228210n);
+const ts = date.timestamp;
+console.assert(ts.unix() === -5594228210n);
 ```
