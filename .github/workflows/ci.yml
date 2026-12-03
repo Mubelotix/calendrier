@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: Rust (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: mean time
+            features: ""
+          # The solar feature compiles the NOVAS C library. It needs clang, which the runner provides.
+          - name: solar time
+            features: "--features solar"
+    defaults:
+      run:
+        working-directory: rust
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+          key: ${{ matrix.name }}
+
+      - name: Run tests
+        run: cargo test --locked ${{ matrix.features }}
+
+      - name: Run clippy
+        run: cargo clippy --locked --all-targets ${{ matrix.features }}
+
+  javascript:
+    name: WebAssembly wrapper
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: js
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: js
+
+      # Only the mean time build is checked. The solar build downloads the Emscripten SDK
+      # (about 1.6 GB) to compile NOVAS for WebAssembly.
+      - name: Check the wrapper
+        run: cargo check --locked --target wasm32-unknown-unknown
