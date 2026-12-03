@@ -12,12 +12,11 @@ edition = "2024"
 
 [dependencies]
 chrono = { version = "0.4.44", features = ["serde"], optional = true }
-novas = { version = "0.1", default-features = false, optional = true }
 
 [features]
 default = ["chrono"]
 chrono = ["dep:chrono"]
-solar = ["dep:novas"]
+solar = []
 
 [dev-dependencies]
 chrono = "0.4.44"

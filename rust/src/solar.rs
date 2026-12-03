@@ -1,4 +1,6 @@
-use std::sync::{LazyLock, Mutex};
+mod astrometry;
+mod ephemeris;
+mod nutation;
 
 const UNIX_EPOCH_JD: f64 = 2440587.5;
 
@@ -69,67 +71,26 @@ pub fn delta_t(month: usize, year: isize) -> f64 {
     }
 }
 
-#[allow(unsafe_op_in_unsafe_fn)]
-unsafe fn inner_get_solar_unix_timestamp(unix_timestamp: i64) -> f64 {
+/// Converts a standard Unix timestamp (Mean Time) into a "Solar" Unix timestamp
+/// (Apparent Time) by applying the Equation of Time correction.
+pub fn get_solar_unix_timestamp(unix_timestamp: i64) -> f64 {
     let seconds_since_epoch = unix_timestamp as f64;
     let jd_utc = UNIX_EPOCH_JD + seconds_since_epoch / 86400.0;
 
-    // 1. Get the Calendar Date to calculate dynamic Delta T
-    // We can use NOVAS's own cal_date to get year/month from JD
-    let mut year = 0;
-    let mut month = 0;
-    let mut day = 0;
-    let mut hour = 0.0;
-    novas::cal_date(jd_utc, &mut year, &mut month, &mut day, &mut hour);
+    let (year, month) = astrometry::gregorian_year_month(jd_utc);
+    let jd_tt = jd_utc + delta_t(month, year) / 86400.0;
+    let (gast, sun_ra) = astrometry::sidereal_time_and_sun_ra(jd_utc, jd_tt);
 
-    // 2. Calculate Delta T using your polynomial function
-    let dt = delta_t(month as usize, year as isize);
-
-    // 3. Set up Julian Dates for NOVAS
-    let jd_ut1 = jd_utc; 
-    let jd_tt = jd_utc + dt / 86400.0;
-    let jd_high = jd_ut1.floor();
-    let jd_low = jd_ut1 - jd_high;
-
-    // 4. Calculate Sun's Apparent Right Ascension
-    let mut sun_ra = 0.0;
-    let mut sun_dec = 0.0;
-    let mut sun_dis = 0.0;
-
-    let mut sun_obj = core::mem::zeroed::<novas::object>();
-    sun_obj.type_ = 0;
-    sun_obj.number = 10; // Sun
-
-    // Attempt high-precision (requires ephemeris for dates outside 1900-2100)
-    let sun_status = novas::app_planet(jd_tt, &mut sun_obj, 1, &mut sun_ra, &mut sun_dec, &mut sun_dis);
-
-    if sun_status != 0 {
-        // Fallback: Use internal analytic theory (valid for a much wider range, e.g., 1793)
-        let mut sun_pos = [0.0f64; 3];
-        let mut sun_vel = [0.0f64; 3];
-
-        // body: 0 = Sun, origin: 1 = Earth.
-        novas::sys::solarsystem(jd_tt, 0, 1, sun_pos.as_mut_ptr(), sun_vel.as_mut_ptr());
-        // Convert the position vector [x, y, z] back to RA/Dec
-        novas::sys::vector2radec(sun_pos.as_mut_ptr(), &mut sun_ra, &mut sun_dec);
-    }
-
-    // 5. Calculate Sidereal Time (GAST)
-    let mut gast = 0.0;
-    let sidereal_status = novas::sidereal_time(jd_high, jd_low, dt, 1, 1, 0, &mut gast);
-    assert_eq!(sidereal_status, 0, "sidereal_time failed");
-
-    // 6. Calculate Equation of Time (EoT)
     // Mean Solar Time (at Greenwich) is derived from UTC
     let utc_hours = (seconds_since_epoch / 3600.0).rem_euclid(24.0);
-    
+
     // Apparent Solar Time (at Greenwich) = GAST - RA + 12h
     // GAST and RA are in hours.
     let apparent_solar_time = (gast - sun_ra + 12.0).rem_euclid(24.0);
-    
+
     // EoT is the signed difference in hours
     let mut eot_hours = apparent_solar_time - utc_hours;
-    
+
     // Normalize the difference to [-12, 12] range to handle the midnight wrap
     if eot_hours > 12.0 {
         eot_hours -= 24.0;
@@ -137,26 +98,7 @@ unsafe fn inner_get_solar_unix_timestamp(unix_timestamp: i64) -> f64 {
         eot_hours += 24.0;
     }
 
-    // 7. Return corrected Unix timestamp
     seconds_since_epoch + (eot_hours * 3600.0)
-}
-
-/// Converts a standard Unix timestamp (Mean Time) into a "Solar" Unix timestamp 
-/// (Apparent Time) by applying the Equation of Time correction.
-pub fn get_solar_unix_timestamp(unix_timestamp: i64) -> f64 {
-    static NOVAS_LOCK: LazyLock<Mutex<()>> = LazyLock::new(|| Mutex::new(()));
-    
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        let _guard = NOVAS_LOCK.lock().unwrap();
-        unsafe { inner_get_solar_unix_timestamp(unix_timestamp) }
-    }
-
-    #[cfg(target_arch = "wasm32")]
-    {
-        // On WASM, we skip the lock overhead entirely as it's single-threaded.
-        unsafe { inner_get_solar_unix_timestamp(unix_timestamp) }
-    }
 }
 
 pub fn get_unix_from_solar_timestamp(solar_timestamp: f64) -> i64 {
@@ -195,6 +137,34 @@ pub fn get_solar_time_speed_ratio(unix_timestamp: i64, window: usize) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn matches_novas_oracle() {
+        // Equation of Time in seconds from NOVAS C3.1 (solsys3, reduced accuracy).
+        // The large values exercise the legacy zero-RA fallback on both sides
+        // of the ephemeris; they are compatibility values, not solar predictions.
+        let cases = [
+            (-8690716800, 32862.362958908), // before the first valid emission time
+            (-8690715800, -304.350610733),
+            (-5594228280, 449.187437057), // Republican epoch
+            (-5562692126, 444.710433006),
+            (-5364662400, -227.489522934), // Delta T model changes in 1800
+            (0, -196.263068742),
+            (951868799, -742.089871049), // leap day to March 1, 2000
+            (951868800, -742.089810371),
+            (1776724770, 71.994881630),
+            (4102444800, -190.823648930),
+            (10317282200, 463.688631058),
+            (10317283200, -24158.688411713), // beyond the ephemeris after TT conversion
+        ];
+        for (unix, expected) in cases {
+            let correction = get_solar_unix_timestamp(unix) - unix as f64;
+            assert!(
+                (correction - expected).abs() < 0.00005,
+                "Unix {unix}: expected {expected} s correction, got {correction} s"
+            );
+        }
+    }
 
     #[test]
     fn test_reverse_conversion() {

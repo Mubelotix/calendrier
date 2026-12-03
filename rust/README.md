@@ -6,7 +6,7 @@ This is the most precise and correct implementation of the Republican calendar i
 
 ## Unrivaled Technical Precision
 
-To achieve historical truth, we leverage the [NOVAS (Naval Observatory Vector Astrometry Software) library](https://github.com/Mubelotix/novas). This allows us to compute precise astronomical times using simulated positions of the Sun to support Paris Apparent Solar Time.
+Paris Apparent Solar Time uses a Rust implementation of the NOVAS 3.1 solar-position and sidereal-time calculations from the U.S. Naval Observatory's Astronomical Applications Department. The solar ephemeris covers approximately 1694–2296; use mean time for dates outside that span.
 
 Without accounting for the Equation of Time, errors in equinox transitions can exceed 20 minutes, leading to incorrect date rollovers. Because apparent solar time is based on the actual position of the sun, the length of a "day" varies slightly throughout the year; consequently, **not every Republican second contains the same amount of SI time when this mode is active**.
 

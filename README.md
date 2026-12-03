@@ -8,7 +8,7 @@ There is also a [website](https://calendrier.dera.page) showing the current date
 ## Unrivaled Technical Precision
 
 While most libraries approximate dates using the never-adopted Romme reform or fixed leap-year rules, this project uses high-precision astronomical calculations to adhere strictly to the original law of the Convention.
-To achieve historical truth, we leverage the [NOVAS](https://github.com/Mubelotix/novas) library. This allows us to compute precise astronomical times using simulated positions of the Sun to support Paris Apparent Solar Time.
+Paris Apparent Solar Time uses a Rust implementation of the U.S. Naval Observatory's NOVAS 3.1 solar-position and sidereal-time calculations.
 
 Our implementation has been rigorously validated against historical records, matching precise event timings from 1792 and 1793 with an accuracy better than 90 seconds. It provides correct dates from 1583 to 2999.
 

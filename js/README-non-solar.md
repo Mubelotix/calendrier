@@ -10,7 +10,7 @@ This is the most precise and correct implementation of the Republican calendar i
 
 ## Reliable Mean Time Precision
 
-While the underlying Rust library can compute precise astronomical times using the [NOVAS (Naval Observatory Vector Astrometry Software) library](https://github.com/Mubelotix/novas) to support Paris Apparent Solar Time, **this particular package relies on Mean Time**.
+This package uses Paris Mean Time for calendar conversions.
 
 Because apparent solar time length variations can complicate digital systems, Mean Time ensures consistent, stable second durations for applications that prioritize steady time intervals over strict astronomical adherence.
 
