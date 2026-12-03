@@ -1,4 +1,6 @@
 use crate::*;
+#[cfg(feature = "alloc")]
+use alloc::string::String;
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Date {
@@ -32,9 +34,9 @@ impl Date {
     /// - day is not in [1, 30].
     pub fn from_ymd(year: i64, month: i64, day: i64) -> Self {
         let year0 = match year.cmp(&0) {
-            std::cmp::Ordering::Greater => year - 1,
-            std::cmp::Ordering::Less => year,
-            std::cmp::Ordering::Equal => panic!("year cannot be 0"),
+            core::cmp::Ordering::Greater => year - 1,
+            core::cmp::Ordering::Less => year,
+            core::cmp::Ordering::Equal => panic!("year cannot be 0"),
         };
         assert!((1..=13).contains(&month), "month must be in [1, 13]");
         assert!((1..=30).contains(&day), "day must be in [1, 30]");
@@ -173,7 +175,10 @@ impl Date {
         }
     }
 
-    fn fmt_default(&self, f: &mut impl std::io::Write) -> std::io::Result<()> {
+    /// Writes the date in the default format, for example `Primidi 1 Vendémiaire 1`.
+    ///
+    /// This function does not allocate. Use it when the `alloc` feature is disabled.
+    pub fn write_default(&self, f: &mut impl core::fmt::Write) -> core::fmt::Result {
         write!(
             f,
             "{} {} {} {}",
@@ -184,11 +189,14 @@ impl Date {
         )
     }
 
-    fn fmt_traditional(&self, f: &mut impl std::io::Write) -> std::io::Result<()> {
+    /// Writes the date in the traditional format, with the year in Roman numerals,
+    /// for example `Primidi 1 Vendémiaire an I`.
+    ///
+    /// This function does not allocate. Use it when the `alloc` feature is disabled.
+    pub fn write_traditional(&self, f: &mut impl core::fmt::Write) -> core::fmt::Result {
         let mut remaining_years = self.year();
         let thousand_years = remaining_years.div_euclid(1000);
         remaining_years -= thousand_years * 1000;
-        let thousand_years = "M".repeat(thousand_years as usize);
         let five_hundred_years = remaining_years.div_euclid(500);
         remaining_years -= five_hundred_years * 500;
         let five_hundred_years = match five_hundred_years {
@@ -240,13 +248,13 @@ impl Date {
             _ => unreachable!(),
         };
 
+        write!(f, "{} {} {} an ", self.decade_day(), self.day(), self.month())?;
+        for _ in 0..thousand_years {
+            f.write_char('M')?;
+        }
         write!(
             f,
-            "{} {} {} an {}{}{}{}{}{}{}",
-            self.decade_day(),
-            self.day(),
-            self.month(),
-            thousand_years,
+            "{}{}{}{}{}{}",
             five_hundred_years,
             hundred_years,
             fifty_years,
@@ -256,15 +264,19 @@ impl Date {
         )
     }
 
+    #[cfg(feature = "alloc")]
     pub fn to_string_default(&self) -> String {
-        let mut s = Vec::new();
-        self.fmt_default(&mut s).unwrap();
-        String::from_utf8(s).unwrap()
+        let mut s = String::new();
+        self.write_default(&mut s)
+            .expect("writing to a String does not fail");
+        s
     }
 
+    #[cfg(feature = "alloc")]
     pub fn to_string_traditional(&self) -> String {
-        let mut s = Vec::new();
-        self.fmt_traditional(&mut s).unwrap();
-        String::from_utf8(s).unwrap()
+        let mut s = String::new();
+        self.write_traditional(&mut s)
+            .expect("writing to a String does not fail");
+        s
     }
 }

@@ -90,6 +90,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "chrono")]
     fn hour_converter() {
         let hours = vec![
             (8, 0, 0),
