@@ -1,3 +1,7 @@
+// The `i18n!` call must come before the modules that use `t!`.
+#[cfg(feature = "i18n")]
+include!(concat!(env!("OUT_DIR"), "/i18n_configuration.rs"));
+
 pub mod date;
 pub mod datetime;
 pub mod day;
@@ -15,6 +19,10 @@ pub mod day_names;
 pub mod equinoxes;
 pub use day_names::*;
 pub use equinoxes::*;
+#[cfg(feature = "i18n")]
+pub mod i18n;
+#[cfg(feature = "i18n")]
+pub use i18n::*;
 #[cfg(feature = "solar")]
 pub use solar::*;
 pub use years::*;

@@ -58,4 +58,83 @@ fn main() {
         format!("pub const TIMESTAMPS: &[i64] = &[\n{timestamps_as_string}\n];"),
     )
     .expect("Could not write {path}");
+
+    if std::env::var_os("CARGO_FEATURE_I18N").is_some() {
+        generate_i18n(&outdir);
+    }
+}
+
+/// Months of the calendar: the `Month` variant, the key in the locale files
+/// and the number of days.
+const MONTHS: [(&str, &str, u32); 13] = [
+    ("Vendémiaire", "vendemiaire", 30),
+    ("Brumaire", "brumaire", 30),
+    ("Frimaire", "frimaire", 30),
+    ("Nivôse", "nivose", 30),
+    ("Pluviôse", "pluviose", 30),
+    ("Ventôse", "ventose", 30),
+    ("Germinal", "germinal", 30),
+    ("Floréal", "floreal", 30),
+    ("Prairial", "prairial", 30),
+    ("Messidor", "messidor", 30),
+    ("Thermidor", "thermidor", 30),
+    ("Fructidor", "fructidor", 30),
+    ("Sansculotides", "sansculotides", 6),
+];
+
+/// Generates the code of the `i18n` feature.
+///
+/// - `i18n_configuration.rs` holds the `i18n!` call. French is always
+///   embedded, and each `i18n-<locale>` feature embeds one more locale.
+///   `i18n!` only accepts literals, so the list of locales is written here.
+///   The fallback is French, whose file has no day names: a day name that is
+///   missing from a language file is thus a compile error.
+/// - `day_keys.rs` holds the `translated_day_name!` macro. `t!` only accepts
+///   literal keys, so the macro contains one `t!` call for each day and form.
+fn generate_i18n(outdir: &str) {
+    println!("cargo:rerun-if-changed=locales");
+
+    let mut locales: Vec<String> = std::env::vars()
+        .filter_map(|(name, _)| {
+            let locale = name.strip_prefix("CARGO_FEATURE_I18N_")?;
+            Some(locale.to_lowercase().replace('_', "-"))
+        })
+        .collect();
+    locales.sort();
+    locales.insert(0, String::from("fr"));
+    let locales = locales
+        .iter()
+        .map(|locale| format!("{locale:?}"))
+        .collect::<Vec<_>>()
+        .join(", ");
+    let path = format!("{outdir}/i18n_configuration.rs");
+    std::fs::write(
+        &path,
+        format!(
+            "embedded_i18n::i18n!(\"locales\", default_locale = \"fr\", \
+             available_locales = [{locales}], fallback = \"fr\");\n"
+        ),
+    )
+    .unwrap_or_else(|_| panic!("Could not write {path}"));
+
+    // The macro is unused when no language feature is enabled.
+    let mut code = String::from("#[allow(unused_macros)]\nmacro_rules! translated_day_name {\n");
+    for form in ["name", "article"] {
+        code += &format!(
+            "    ({form}, $month:expr, $num:expr, $locale:tt) => {{\n        match ($month, $num) {{\n"
+        );
+        for (variant, key, days) in MONTHS {
+            for day in 1..=days {
+                code += &format!(
+                    "            (crate::Month::{variant}, {day}) => \
+                     embedded_i18n::t!(\"{key}.{day}.{form}\", locale = $locale),\n"
+                );
+            }
+        }
+        code +=
+            "            (_, num) => panic!(\"Invalid day number: {}\", num),\n        }\n    };\n";
+    }
+    code += "}\n";
+    let path = format!("{outdir}/day_keys.rs");
+    std::fs::write(&path, code).unwrap_or_else(|_| panic!("Could not write {path}"));
 }
