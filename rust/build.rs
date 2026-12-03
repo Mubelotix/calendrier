@@ -41,21 +41,57 @@ fn main() {
         .collect();
 
     // Generate equinoxes.rs
-    let timestamps = (1583..=2999)
+    let timestamps: Vec<i64> = (1583..=2999)
         .map(|gregorian_year| {
-            equinoxes.get(&gregorian_year).unwrap_or_else(|| {
+            *equinoxes.get(&gregorian_year).unwrap_or_else(|| {
                 panic!("Could not find equinox for year (gregorian {gregorian_year})")
             })
         })
-        .map(|ts| format!("    {ts},"))
-        .collect::<Vec<_>>();
+        .collect();
+
+    // Compact model: instant(i) = BASE + i * STEP + OFFSETS[i].
+    // The equinoxes are almost evenly spaced (one tropical year), so the
+    // offsets are small and fit in 16 bits instead of 64. STEP is the
+    // integer part of the mean spacing. BASE is chosen so that the smallest
+    // offset is zero. Integer arithmetic only.
+    let last_index = timestamps.len() as i64 - 1;
+    let step = (timestamps[last_index as usize] - timestamps[0]) / last_index;
+    let base = timestamps
+        .iter()
+        .enumerate()
+        .map(|(i, ts)| ts - i as i64 * step)
+        .min()
+        .unwrap();
+    let offsets: Vec<u16> = timestamps
+        .iter()
+        .enumerate()
+        .map(|(i, ts)| {
+            let offset = ts - base - i as i64 * step;
+            u16::try_from(offset).unwrap_or_else(|_| {
+                panic!("Equinox offset {offset} at index {i} does not fit in u16: the linear model is too coarse")
+            })
+        })
+        .collect();
+    for (i, ts) in timestamps.iter().enumerate() {
+        let rebuilt = base + i as i64 * step + offsets[i] as i64;
+        assert_eq!(rebuilt, *ts, "Equinox reconstruction is not exact at index {i}");
+    }
+
+    let offsets_as_string = offsets
+        .iter()
+        .map(|o| format!("    {o},"))
+        .collect::<Vec<_>>()
+        .join("\n");
 
     let outdir = std::env::var("OUT_DIR").expect("Could not get OUT_DIR");
-    let timestamps_as_string = timestamps.join("\n");
     let path = format!("{outdir}/equinoxes.rs");
     std::fs::write(
-        path,
-        format!("pub const TIMESTAMPS: &[i64] = &[\n{timestamps_as_string}\n];"),
+        &path,
+        format!(
+            "const BASE: i64 = {base};\nconst STEP: i64 = {step};\n\
+             const OFFSETS: [u16; {len}] = [\n{offsets_as_string}\n];\n",
+            len = offsets.len()
+        ),
     )
-    .expect("Could not write {path}");
+    .unwrap_or_else(|e| panic!("Could not write {path}: {e}"));
 }

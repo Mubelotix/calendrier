@@ -1,11 +1,14 @@
-use crate::{equinoxes::TIMESTAMPS, REPUBLICAN_SECONDS_PER_DAY};
+use crate::{
+    equinoxes::{equinox_at, EQUINOX_COUNT},
+    REPUBLICAN_SECONDS_PER_DAY,
+};
 
 fn try_year_starts0(republican_year0: i64) -> Option<i64> {
     let index = republican_year0 + 209;
-    if index < 0 || index as usize >= TIMESTAMPS.len() {
+    if index < 0 || index as usize >= EQUINOX_COUNT {
         None
     } else {
-        let ts = TIMESTAMPS[index as usize];
+        let ts = equinox_at(index as usize);
         Some(ts - ts.rem_euclid(REPUBLICAN_SECONDS_PER_DAY))
     }
 }
