@@ -10,15 +10,34 @@ fn try_year_starts0(republican_year0: i64) -> Option<i64> {
     }
 }
 
+/// Returns the timestamp of the first second of a year.
+///
+/// Years are numbered from 1: year 1 follows year -1. Year 0 does not exist.
+///
+/// # Panics
+///
+/// Panics if the year is 0.
 pub fn get_year_start(republican_year: i64) -> i64 {
     get_year_start0(republican_year0(republican_year))
 }
 
-fn republican_year0(republican_year: i64) -> i64 {
+/// Converts a year to a year counted from 0.
+///
+/// Returns `None` for year 0, because year 0 does not exist.
+pub(crate) const fn try_republican_year0(republican_year: i64) -> Option<i64> {
     if republican_year > 0 {
-        republican_year - 1
+        Some(republican_year - 1)
+    } else if republican_year < 0 {
+        Some(republican_year)
     } else {
-        republican_year
+        None
+    }
+}
+
+fn republican_year0(republican_year: i64) -> i64 {
+    match try_republican_year0(republican_year) {
+        Some(republican_year0) => republican_year0,
+        None => panic!("year cannot be 0"),
     }
 }
 
@@ -38,11 +57,18 @@ pub fn get_year_start0(republican_year0: i64) -> i64 {
     })
 }
 
+/// Returns the number of days in a year: 365, or 366 for a sextile year.
+///
+/// Years are numbered from 1: year 1 follows year -1. Year 0 does not exist.
+///
+/// # Panics
+///
+/// Panics if the year is 0.
 pub fn get_day_count(republican_year: i64) -> i64 {
     get_day_count0(republican_year0(republican_year))
 }
 
-fn get_day_count0(republican_year0: i64) -> i64 {
+pub(crate) fn get_day_count0(republican_year0: i64) -> i64 {
     let year_start = get_year_start0(republican_year0);
     let next_year_start = get_year_start0(republican_year0 + 1);
     (next_year_start - year_start) / REPUBLICAN_SECONDS_PER_DAY
@@ -81,6 +107,18 @@ pub fn ts_to_year(ts: i64) -> i64 {
     } else {
         year0
     }
+}
+
+#[test]
+#[should_panic(expected = "year cannot be 0")]
+fn test_year_start_year_zero() {
+    get_year_start(0);
+}
+
+#[test]
+#[should_panic(expected = "year cannot be 0")]
+fn test_day_count_year_zero() {
+    get_day_count(0);
 }
 
 #[test]
