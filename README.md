@@ -26,6 +26,8 @@ let ts = date.timestamp();
 assert_eq!(ts.to_unix(), -5594228280);
 ```
 
+The crate also works in `no_std` environments, without the `solar` feature. See the [Rust README](rust/README.md#features) for the list of features.
+
 ## JavaScript / WebAssembly Usage
 
 The Javascript port is a WebAssembly wrapper around the Rust implementation.

@@ -1,6 +1,8 @@
 use crate::*;
+#[cfg(feature = "alloc")]
+use alloc::string::String;
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Date {
     year0: i64,
     month0: i64,
@@ -32,9 +34,9 @@ impl Date {
     /// - day is not in [1, 30].
     pub fn from_ymd(year: i64, month: i64, day: i64) -> Self {
         let year0 = match year.cmp(&0) {
-            std::cmp::Ordering::Greater => year - 1,
-            std::cmp::Ordering::Less => year,
-            std::cmp::Ordering::Equal => panic!("year cannot be 0"),
+            core::cmp::Ordering::Greater => year - 1,
+            core::cmp::Ordering::Less => year,
+            core::cmp::Ordering::Equal => panic!("year cannot be 0"),
         };
         assert!((1..=13).contains(&month), "month must be in [1, 13]");
         assert!((1..=30).contains(&day), "day must be in [1, 30]");
@@ -173,7 +175,10 @@ impl Date {
         }
     }
 
-    fn fmt_default(&self, f: &mut impl std::io::Write) -> std::io::Result<()> {
+    /// Writes the date in the default format, for example `Primidi 1 Vendémiaire 1`.
+    ///
+    /// This function does not allocate. Use it when the `alloc` feature is disabled.
+    pub fn write_default(&self, f: &mut impl core::fmt::Write) -> core::fmt::Result {
         write!(
             f,
             "{} {} {} {}",
@@ -184,11 +189,14 @@ impl Date {
         )
     }
 
-    fn fmt_traditional(&self, f: &mut impl std::io::Write) -> std::io::Result<()> {
+    /// Writes the date in the traditional format, with the year in Roman numerals,
+    /// for example `Primidi 1 Vendémiaire an I`.
+    ///
+    /// This function does not allocate. Use it when the `alloc` feature is disabled.
+    pub fn write_traditional(&self, f: &mut impl core::fmt::Write) -> core::fmt::Result {
         let mut remaining_years = self.year();
         let thousand_years = remaining_years.div_euclid(1000);
         remaining_years -= thousand_years * 1000;
-        let thousand_years = "M".repeat(thousand_years as usize);
         let five_hundred_years = remaining_years.div_euclid(500);
         remaining_years -= five_hundred_years * 500;
         let five_hundred_years = match five_hundred_years {
@@ -240,13 +248,13 @@ impl Date {
             _ => unreachable!(),
         };
 
+        write!(f, "{} {} {} an ", self.decade_day(), self.day(), self.month())?;
+        for _ in 0..thousand_years {
+            f.write_char('M')?;
+        }
         write!(
             f,
-            "{} {} {} an {}{}{}{}{}{}{}",
-            self.decade_day(),
-            self.day(),
-            self.month(),
-            thousand_years,
+            "{}{}{}{}{}{}",
             five_hundred_years,
             hundred_years,
             fifty_years,
@@ -256,15 +264,64 @@ impl Date {
         )
     }
 
+    #[cfg(feature = "alloc")]
     pub fn to_string_default(&self) -> String {
-        let mut s = Vec::new();
-        self.fmt_default(&mut s).unwrap();
-        String::from_utf8(s).unwrap()
+        let mut s = String::new();
+        self.write_default(&mut s)
+            .expect("writing to a String does not fail");
+        s
     }
 
+    #[cfg(feature = "alloc")]
     pub fn to_string_traditional(&self) -> String {
-        let mut s = Vec::new();
-        self.fmt_traditional(&mut s).unwrap();
-        String::from_utf8(s).unwrap()
+        let mut s = String::new();
+        self.write_traditional(&mut s)
+            .expect("writing to a String does not fail");
+        s
+    }
+}
+
+/// Formats the date in the default format, the same as [`Date::write_default`].
+impl core::fmt::Display for Date {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        self.write_default(f)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use core::fmt::Write;
+
+    /// A fixed-size buffer, to test `Display` without `alloc`.
+    struct Buffer {
+        bytes: [u8; 64],
+        length: usize,
+    }
+
+    impl Write for Buffer {
+        fn write_str(&mut self, s: &str) -> core::fmt::Result {
+            let end = self.length + s.len();
+            self.bytes
+                .get_mut(self.length..end)
+                .ok_or(core::fmt::Error)?
+                .copy_from_slice(s.as_bytes());
+            self.length = end;
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn test_display() {
+        let date = Date::from_timestamp(Timestamp { seconds: 0 });
+        let mut buffer = Buffer {
+            bytes: [0; 64],
+            length: 0,
+        };
+        write!(buffer, "{date}").unwrap();
+        assert_eq!(
+            core::str::from_utf8(&buffer.bytes[..buffer.length]).unwrap(),
+            "Primidi 1 Vendémiaire 1"
+        );
     }
 }
