@@ -17,6 +17,7 @@
 //! | Feature   | Language |
 //! | --------- | -------- |
 //! | `i18n-en` | English  |
+//! | `i18n-de` | German   |
 //!
 //! The names come from the `locales` directory of the crate, and are compiled
 //! into the binary as string literals by
@@ -57,6 +58,8 @@ pub fn day_name_in(month: Month, num: i64, locale: &str) -> &'static str {
     match embedded_locale(locale) {
         #[cfg(feature = "i18n-en")]
         "en" => translated_day_name!(name, month, num, "en"),
+        #[cfg(feature = "i18n-de")]
+        "de" => translated_day_name!(name, month, num, "de"),
         _ => day_name(month, num),
     }
 }
@@ -75,6 +78,8 @@ pub fn day_name_with_article_in(month: Month, num: i64, locale: &str) -> &'stati
     match embedded_locale(locale) {
         #[cfg(feature = "i18n-en")]
         "en" => translated_day_name!(article, month, num, "en"),
+        #[cfg(feature = "i18n-de")]
+        "de" => translated_day_name!(article, month, num, "de"),
         _ => day_name_with_article(month, num),
     }
 }
@@ -151,6 +156,12 @@ mod tests {
     }
 
     #[test]
+    #[cfg(not(feature = "i18n-de"))]
+    fn german_without_its_feature_gives_french() {
+        assert_eq!(day_name_in(Month::Brumaire, 1, "de"), "Pomme");
+    }
+
+    #[test]
     fn date_methods() {
         let date = Date::from_ymd(1, 1, 1);
         assert_eq!(date.day_name_in("fr"), "Raisin");
@@ -195,5 +206,49 @@ mod tests {
                 format!("{article} {name}")
             );
         }
+    }
+
+    #[test]
+    #[cfg(feature = "i18n-de")]
+    fn german() {
+        assert_eq!(day_name_in(Month::Vendémiaire, 1, "de"), "Traube");
+        assert_eq!(day_name_in(Month::Vendémiaire, 1, "de-AT"), "Traube");
+        assert_eq!(
+            day_name_with_article_in(Month::Vendémiaire, 1, "de-AT"),
+            "der Traube"
+        );
+        assert_eq!(
+            day_name_with_article_in(Month::Vendémiaire, 5, "de"),
+            "des Pferdes"
+        );
+        assert_eq!(
+            day_name_with_article_in(Month::Vendémiaire, 2, "de-DE"),
+            "des Safrans"
+        );
+        assert_eq!(day_name_in(Month::Sansculotides, 1, "de"), "Tugend");
+        assert_eq!(
+            day_name_with_article_in(Month::Sansculotides, 6, "de"),
+            "der Revolution"
+        );
+        assert_eq!(DateTime::from_ymd(1, 1, 1).day_name_in("de"), "Traube");
+        for (month, day) in days() {
+            let name = day_name_in(month, day, "de");
+            let article = day_name_with_article_in(month, day, "de");
+            assert!(!name.is_empty());
+            assert!(!article.is_empty());
+            // The article is the genitive: it starts with a German article.
+            assert!(
+                article.starts_with("der ") || article.starts_with("des "),
+                "{article}"
+            );
+        }
+    }
+
+    #[test]
+    #[cfg(all(feature = "i18n-en", feature = "i18n-de"))]
+    fn english_and_german_together() {
+        assert_eq!(day_name_in(Month::Vendémiaire, 1, "en"), "Grape");
+        assert_eq!(day_name_in(Month::Vendémiaire, 1, "de"), "Traube");
+        assert_eq!(day_name_in(Month::Vendémiaire, 1, "fr"), "Raisin");
     }
 }

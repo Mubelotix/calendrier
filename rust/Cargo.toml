@@ -22,6 +22,7 @@ solar = []
 i18n = ["dep:embedded-i18n"]
 # One feature for each language: `i18n-<locale>` embeds `locales/<locale>.toml`.
 i18n-en = ["i18n"]
+i18n-de = ["i18n"]
 
 [dev-dependencies]
 chrono = "0.4.44"
