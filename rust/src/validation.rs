@@ -55,6 +55,18 @@ impl fmt::Display for InvalidDate {
     }
 }
 
+/// Returns the value, or panics with the reason of the error.
+///
+/// With `#[track_caller]`, the panic location is the caller of the public constructor.
+/// A closure passed to `unwrap_or_else` would report a location in this crate instead.
+#[track_caller]
+pub(crate) fn unwrap_valid<T>(result: Result<T, InvalidDate>) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("{error}"),
+    }
+}
+
 /// Returns the number of days in a month: 30, or 5 or 6 for the Sansculottides.
 ///
 /// The month must be in [0, 12].

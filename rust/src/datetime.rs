@@ -1,4 +1,4 @@
-use crate::validation::{InvalidDate, validate_month_day, validate_time};
+use crate::validation::{InvalidDate, unwrap_valid, validate_month_day, validate_time};
 use crate::years::try_republican_year0;
 use crate::*;
 
@@ -68,8 +68,7 @@ impl DateTime {
         minute: i64,
         second: i64,
     ) -> Self {
-        Self::checked_from_ymd_hms(year, month, day, hour, minute, second)
-            .unwrap_or_else(|error| panic!("{error}"))
+        unwrap_valid(Self::checked_from_ymd_hms(year, month, day, hour, minute, second))
     }
 
     /// Creates a date and time from a year, a month, a day, an hour, a minute and a second.
@@ -135,8 +134,7 @@ impl DateTime {
         minute: i64,
         second: i64,
     ) -> Self {
-        Self::checked_from_ymd_hms0(year0, month0, day0, hour, minute, second)
-            .unwrap_or_else(|error| panic!("{error}"))
+        unwrap_valid(Self::checked_from_ymd_hms0(year0, month0, day0, hour, minute, second))
     }
 
     /// Creates a date and time from a year, a month, a day, an hour, a minute and a second.

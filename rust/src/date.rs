@@ -1,4 +1,4 @@
-use crate::validation::{InvalidDate, validate_month_day};
+use crate::validation::{InvalidDate, unwrap_valid, validate_month_day};
 use crate::years::try_republican_year0;
 use crate::*;
 
@@ -43,7 +43,7 @@ impl Date {
     /// Use [`Date::try_from_ymd`] to get `None` instead of a panic.
     #[track_caller]
     pub fn from_ymd(year: i64, month: i64, day: i64) -> Self {
-        Self::checked_from_ymd(year, month, day).unwrap_or_else(|error| panic!("{error}"))
+        unwrap_valid(Self::checked_from_ymd(year, month, day))
     }
 
     /// Creates a date from a year, a month and a day, all counted from 1.
@@ -79,7 +79,7 @@ impl Date {
     /// Use [`Date::try_from_ymd0`] to get `None` instead of a panic.
     #[track_caller]
     pub fn from_ymd0(year0: i64, month0: i64, day0: i64) -> Self {
-        Self::checked_from_ymd0(year0, month0, day0).unwrap_or_else(|error| panic!("{error}"))
+        unwrap_valid(Self::checked_from_ymd0(year0, month0, day0))
     }
 
     /// Creates a date from a year, a month and a day, all counted from 0.
