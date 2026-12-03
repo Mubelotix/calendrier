@@ -1,3 +1,5 @@
+use crate::validation::{InvalidDate, validate_month_day};
+use crate::years::try_republican_year0;
 use crate::*;
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -24,42 +26,76 @@ impl Date {
         }
     }
 
+    /// Creates a date from a year, a month and a day, all counted from 1.
+    ///
+    /// Year 1 follows year -1. Year 0 does not exist.
+    /// The 13th month has 5 days, or 6 days in a sextile year.
+    ///
     /// # Panics
     ///
     /// Panics if:
     /// - year is 0,
     /// - month is not in [1, 13],
-    /// - day is not in [1, 30].
+    /// - day is not in [1, 30] for months 1 to 12,
+    /// - day is not in [1, 5] for month 13 of a year with 365 days,
+    /// - day is not in [1, 6] for month 13 of a year with 366 days.
+    ///
+    /// Use [`Date::try_from_ymd`] to get `None` instead of a panic.
+    #[track_caller]
     pub fn from_ymd(year: i64, month: i64, day: i64) -> Self {
-        let year0 = match year.cmp(&0) {
-            std::cmp::Ordering::Greater => year - 1,
-            std::cmp::Ordering::Less => year,
-            std::cmp::Ordering::Equal => panic!("year cannot be 0"),
-        };
-        assert!((1..=13).contains(&month), "month must be in [1, 13]");
-        assert!((1..=30).contains(&day), "day must be in [1, 30]");
-        let month0 = month - 1;
-        let day0 = day - 1;
-        Self {
-            year0,
-            month0,
-            day0,
-        }
+        Self::checked_from_ymd(year, month, day).unwrap_or_else(|error| panic!("{error}"))
     }
 
+    /// Creates a date from a year, a month and a day, all counted from 1.
+    ///
+    /// Returns `None` in the cases where [`Date::from_ymd`] panics.
+    pub fn try_from_ymd(year: i64, month: i64, day: i64) -> Option<Self> {
+        Self::checked_from_ymd(year, month, day).ok()
+    }
+
+    fn checked_from_ymd(year: i64, month: i64, day: i64) -> Result<Self, InvalidDate> {
+        let year0 = try_republican_year0(year).ok_or(InvalidDate::YearZero)?;
+        validate_month_day(year0, month, day, 1)?;
+        Ok(Self {
+            year0,
+            month0: month - 1,
+            day0: day - 1,
+        })
+    }
+
+    /// Creates a date from a year, a month and a day, all counted from 0.
+    ///
+    /// Year0 0 is year 1, and year0 -1 is year -1.
+    /// The month0 12 has 5 days, or 6 days in a sextile year.
+    ///
     /// # Panics
     ///
     /// Panics if:
-    /// - month is not in [0, 12],
-    /// - day is not in [0, 29].
+    /// - month0 is not in [0, 12],
+    /// - day0 is not in [0, 29] for months 0 to 11,
+    /// - day0 is not in [0, 4] for month0 12 of a year with 365 days,
+    /// - day0 is not in [0, 5] for month0 12 of a year with 366 days.
+    ///
+    /// Use [`Date::try_from_ymd0`] to get `None` instead of a panic.
+    #[track_caller]
     pub fn from_ymd0(year0: i64, month0: i64, day0: i64) -> Self {
-        assert!((0..=12).contains(&month0), "month0 must be in [0, 12]");
-        assert!((0..=29).contains(&day0), "day0 must be in [0, 29]");
-        Self {
+        Self::checked_from_ymd0(year0, month0, day0).unwrap_or_else(|error| panic!("{error}"))
+    }
+
+    /// Creates a date from a year, a month and a day, all counted from 0.
+    ///
+    /// Returns `None` in the cases where [`Date::from_ymd0`] panics.
+    pub fn try_from_ymd0(year0: i64, month0: i64, day0: i64) -> Option<Self> {
+        Self::checked_from_ymd0(year0, month0, day0).ok()
+    }
+
+    fn checked_from_ymd0(year0: i64, month0: i64, day0: i64) -> Result<Self, InvalidDate> {
+        validate_month_day(year0, month0, day0, 0)?;
+        Ok(Self {
             year0,
             month0,
             day0,
-        }
+        })
     }
 
     /// Returns the franciade number starting from 0.
@@ -266,5 +302,174 @@ impl Date {
         let mut s = Vec::new();
         self.fmt_traditional(&mut s).unwrap();
         String::from_utf8(s).unwrap()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Year 1 has 365 days, so 5 complementary days. Year 3 is sextile: it has 366 days, so 6.
+
+    #[test]
+    fn test_last_complementary_day_of_a_year_with_365_days() {
+        let date = Date::from_ymd(1, 13, 5);
+        assert_eq!(date.day_name(), "Récompenses");
+        assert_eq!(
+            date.timestamp().seconds,
+            get_year_start(2) - SECONDS_PER_DAY
+        );
+        assert_eq!(Date::from_timestamp(date.timestamp()), date);
+        assert_eq!(Date::try_from_ymd(1, 13, 5), Some(date));
+    }
+
+    #[test]
+    fn test_last_complementary_day_of_a_sextile_year() {
+        let date = Date::from_ymd(3, 13, 6);
+        assert_eq!(date.day_name(), "Révolution");
+        assert_eq!(
+            date.timestamp().seconds,
+            get_year_start(4) - SECONDS_PER_DAY
+        );
+        assert_eq!(Date::from_timestamp(date.timestamp()), date);
+        assert_eq!(Date::from_ymd0(2, 12, 5), date);
+        assert_eq!(Date::try_from_ymd(3, 13, 6), Some(date));
+    }
+
+    #[test]
+    fn test_try_from_ymd_rejects_invalid_input() {
+        assert_eq!(Date::try_from_ymd(0, 1, 1), None);
+        assert_eq!(Date::try_from_ymd(1, 0, 1), None);
+        assert_eq!(Date::try_from_ymd(1, 14, 1), None);
+        assert_eq!(Date::try_from_ymd(1, 1, 0), None);
+        assert_eq!(Date::try_from_ymd(1, 1, 31), None);
+        assert_eq!(Date::try_from_ymd(1, 12, 31), None);
+        assert_eq!(Date::try_from_ymd(1, 13, 0), None);
+        assert_eq!(Date::try_from_ymd(1, 13, 6), None);
+        assert_eq!(Date::try_from_ymd(1, 13, 7), None);
+        assert_eq!(Date::try_from_ymd(1, 13, 30), None);
+        assert_eq!(Date::try_from_ymd(3, 13, 7), None);
+        assert_eq!(Date::try_from_ymd(3, 13, 30), None);
+        assert_eq!(Date::try_from_ymd(-1, 13, 6), None);
+    }
+
+    #[test]
+    fn test_try_from_ymd0_rejects_invalid_input() {
+        assert_eq!(Date::try_from_ymd0(0, -1, 0), None);
+        assert_eq!(Date::try_from_ymd0(0, 13, 0), None);
+        assert_eq!(Date::try_from_ymd0(0, 0, -1), None);
+        assert_eq!(Date::try_from_ymd0(0, 0, 30), None);
+        assert_eq!(Date::try_from_ymd0(0, 12, -1), None);
+        assert_eq!(Date::try_from_ymd0(0, 12, 5), None);
+        assert_eq!(Date::try_from_ymd0(0, 12, 29), None);
+        assert_eq!(Date::try_from_ymd0(2, 12, 6), None);
+        assert!(Date::try_from_ymd0(0, 12, 4).is_some());
+        assert!(Date::try_from_ymd0(2, 12, 5).is_some());
+    }
+
+    #[test]
+    fn test_only_days_inside_the_year_are_valid() {
+        for year in (-300..=-1).chain(1..=300).chain(1300..=1310) {
+            let year_start = get_year_start(year);
+            let year_end = get_year_start(year + if year == -1 { 2 } else { 1 });
+            for month in 0..=14 {
+                for day in 0..=31 {
+                    let days_in_month = if month == 13 {
+                        get_day_count(year) - 360
+                    } else {
+                        30
+                    };
+                    let valid = (1..=13).contains(&month) && (1..=days_in_month).contains(&day);
+                    let date = Date::try_from_ymd(year, month, day);
+                    assert_eq!(date.is_some(), valid, "{year}-{month}-{day}");
+                    if let Some(date) = date {
+                        let seconds = date.timestamp().seconds;
+                        assert!((year_start..year_end).contains(&seconds));
+                        assert_eq!(Date::from_timestamp(date.timestamp()), date);
+                        // These calls must not panic.
+                        date.day_name();
+                        date.to_string_default();
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    #[should_panic(expected = "year cannot be 0")]
+    fn test_from_ymd_year_zero() {
+        Date::from_ymd(0, 1, 1);
+    }
+
+    #[test]
+    #[should_panic(expected = "month must be in [1, 13]")]
+    fn test_from_ymd_month_zero() {
+        Date::from_ymd(1, 0, 1);
+    }
+
+    #[test]
+    #[should_panic(expected = "month must be in [1, 13]")]
+    fn test_from_ymd_month_fourteen() {
+        Date::from_ymd(1, 14, 1);
+    }
+
+    #[test]
+    #[should_panic(expected = "day must be in [1, 30] for month 1 of year 1")]
+    fn test_from_ymd_day_zero() {
+        Date::from_ymd(1, 1, 0);
+    }
+
+    #[test]
+    #[should_panic(expected = "day must be in [1, 30] for month 12 of year 1")]
+    fn test_from_ymd_day_thirty_one() {
+        Date::from_ymd(1, 12, 31);
+    }
+
+    #[test]
+    #[should_panic(expected = "day must be in [1, 5] for month 13 of year 1")]
+    fn test_from_ymd_sixth_complementary_day_of_a_year_with_365_days() {
+        Date::from_ymd(1, 13, 6);
+    }
+
+    #[test]
+    #[should_panic(expected = "day must be in [1, 5] for month 13 of year 1")]
+    fn test_from_ymd_day_thirty_of_complementary_days() {
+        Date::from_ymd(1, 13, 30);
+    }
+
+    #[test]
+    #[should_panic(expected = "day must be in [1, 6] for month 13 of year 3")]
+    fn test_from_ymd_seventh_complementary_day_of_a_sextile_year() {
+        Date::from_ymd(3, 13, 7);
+    }
+
+    #[test]
+    #[should_panic(expected = "month0 must be in [0, 12]")]
+    fn test_from_ymd0_month0_thirteen() {
+        Date::from_ymd0(0, 13, 0);
+    }
+
+    #[test]
+    #[should_panic(expected = "month0 must be in [0, 12]")]
+    fn test_from_ymd0_month0_negative() {
+        Date::from_ymd0(0, -1, 0);
+    }
+
+    #[test]
+    #[should_panic(expected = "day0 must be in [0, 29] for month0 0 of year0 0")]
+    fn test_from_ymd0_day0_thirty() {
+        Date::from_ymd0(0, 0, 30);
+    }
+
+    #[test]
+    #[should_panic(expected = "day0 must be in [0, 4] for month0 12 of year0 0")]
+    fn test_from_ymd0_sixth_complementary_day_of_a_year_with_365_days() {
+        Date::from_ymd0(0, 12, 5);
+    }
+
+    #[test]
+    #[should_panic(expected = "day0 must be in [0, 5] for month0 12 of year0 2")]
+    fn test_from_ymd0_seventh_complementary_day_of_a_sextile_year() {
+        Date::from_ymd0(2, 12, 6);
     }
 }
