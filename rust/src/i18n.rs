@@ -10,6 +10,10 @@
 //! 2. the language with the same language subtag (`"en-GB"` selects `"en"`);
 //! 3. French.
 //!
+//! The Chinese names are in simplified characters. A locale with the
+//! traditional script, such as `"zh-Hant"` or `"zh-TW"`, selects them too,
+//! because the crate has no traditional Chinese locale.
+//!
 //! French is always embedded, and gives the names of [`day_name`] and
 //! [`day_name_with_article`]. Each other language has a Cargo feature, which
 //! adds its names to the binary:
@@ -17,6 +21,7 @@
 //! | Feature   | Language |
 //! | --------- | -------- |
 //! | `i18n-en` | English  |
+//! | `i18n-zh` | Chinese  |
 //!
 //! The names come from the `locales` directory of the crate, and are compiled
 //! into the binary as string literals by
@@ -57,13 +62,15 @@ pub fn day_name_in(month: Month, num: i64, locale: &str) -> &'static str {
     match embedded_locale(locale) {
         #[cfg(feature = "i18n-en")]
         "en" => translated_day_name!(name, month, num, "en"),
+        #[cfg(feature = "i18n-zh")]
+        "zh" => translated_day_name!(name, month, num, "zh"),
         _ => day_name(month, num),
     }
 }
 
 /// Returns the name of a day in the language of `locale`, in the form that
 /// follows the word "day": `"du Raisin"` in French, `"of the Grape"` in
-/// English.
+/// English. Chinese has no article, so the form is the name itself.
 ///
 /// See the [module documentation](self) for how `locale` selects a language.
 ///
@@ -75,6 +82,8 @@ pub fn day_name_with_article_in(month: Month, num: i64, locale: &str) -> &'stati
     match embedded_locale(locale) {
         #[cfg(feature = "i18n-en")]
         "en" => translated_day_name!(article, month, num, "en"),
+        #[cfg(feature = "i18n-zh")]
+        "zh" => translated_day_name!(article, month, num, "zh"),
         _ => day_name_with_article(month, num),
     }
 }
@@ -151,6 +160,13 @@ mod tests {
     }
 
     #[test]
+    #[cfg(not(feature = "i18n-zh"))]
+    fn chinese_without_its_feature_gives_french() {
+        assert_eq!(day_name_in(Month::Brumaire, 1, "zh"), "Pomme");
+        assert_eq!(day_name_in(Month::Brumaire, 1, "zh-CN"), "Pomme");
+    }
+
+    #[test]
     fn date_methods() {
         let date = Date::from_ymd(1, 1, 1);
         assert_eq!(date.day_name_in("fr"), "Raisin");
@@ -194,6 +210,31 @@ mod tests {
                 day_name_with_article_in(month, day, "en"),
                 format!("{article} {name}")
             );
+        }
+    }
+
+    #[test]
+    #[cfg(feature = "i18n-zh")]
+    fn chinese() {
+        assert_eq!(day_name_in(Month::Vendémiaire, 1, "zh"), "葡萄");
+        assert_eq!(day_name_in(Month::Vendémiaire, 5, "zh"), "马");
+        assert_eq!(day_name_in(Month::Brumaire, 1, "zh"), "苹果");
+        assert_eq!(day_name_in(Month::Nivôse, 5, "zh"), "犬");
+        // Couvoir (incubator) and Greffoir (grafting knife).
+        assert_eq!(day_name_in(Month::Germinal, 10, "zh"), "孵蛋器");
+        assert_eq!(day_name_in(Month::Germinal, 30, "zh"), "嫁接刀");
+        assert_eq!(day_name_in(Month::Messidor, 10, "zh"), "镰刀");
+        assert_eq!(day_name_in(Month::Sansculotides, 6, "zh"), "革命");
+        // The script and the region select the same Chinese names.
+        for locale in ["zh-CN", "zh-Hans", "zh-Hans-CN", "zh_cn", "zh-Hant", "zh-TW"] {
+            assert_eq!(day_name_in(Month::Vendémiaire, 1, locale), "葡萄");
+        }
+        assert_eq!(DateTime::from_ymd(1, 1, 1).day_name_in("zh"), "葡萄");
+        for (month, day) in days() {
+            let name = day_name_in(month, day, "zh");
+            assert!(!name.is_empty());
+            // Chinese has no article: the two forms are equal.
+            assert_eq!(day_name_with_article_in(month, day, "zh"), name);
         }
     }
 }
