@@ -38,6 +38,20 @@ pub fn get_year_start0(republican_year0: i64) -> i64 {
     })
 }
 
+/// Returns the franciade number of a year, counted from 0 for the first franciade.
+///
+/// A franciade is a period of 4 years. The first franciade ends in year 3.
+/// Year 0 does not exist, so the first franciade contains years -1, 1, 2 and 3.
+/// The next franciades start in years 4, 8, 12 and so on.
+/// Franciade -1 contains years -5 to -2, franciade -2 contains years -9 to -6, and so on.
+///
+/// This definition is arithmetic. It does not depend on the real sextile years,
+/// which do not follow a strict 4-year cycle.
+/// Not all franciades are `365*4+1` days long.
+pub(crate) fn franciade0_of_year0(year0: i64) -> i64 {
+    (year0 + 1).div_euclid(4)
+}
+
 pub fn get_day_count(republican_year: i64) -> i64 {
     get_day_count0(republican_year0(republican_year))
 }
@@ -138,5 +152,99 @@ fn test_year_start() {
     assert_eq!(1, ts_to_year(1));
     for year0 in -10000..=10000 {
         assert_eq!(year0, ts_to_year0(get_year_start0(year0)));
+    }
+}
+
+#[cfg(test)]
+mod franciade_tests {
+    use crate::{Date, DateTime};
+
+    /// Returns the franciade number (starting from 1) of the first day of `year`, for `Date`.
+    fn date_franciade(year: i64) -> (i64, i64) {
+        let date = Date::from_ymd(year, 1, 1);
+        (date.franciade0(), date.franciade())
+    }
+
+    /// Returns the franciade number (starting from 1) of the first day of `year`, for `DateTime`.
+    fn datetime_franciade(year: i64) -> (i64, i64) {
+        let datetime = DateTime::from_ymd(year, 1, 1);
+        (datetime.franciade0(), datetime.franciade())
+    }
+
+    #[test]
+    fn date_and_datetime_agree() {
+        for year in (-2000..=2000).filter(|year| *year != 0) {
+            assert_eq!(
+                date_franciade(year),
+                datetime_franciade(year),
+                "year {year}"
+            );
+        }
+    }
+
+    #[test]
+    fn positive_years() {
+        for (year, franciade) in [
+            (1, 1),
+            (2, 1),
+            (3, 1),
+            (4, 2),
+            (5, 2),
+            (6, 2),
+            (7, 2),
+            (8, 3),
+            (11, 3),
+            (12, 4),
+        ] {
+            assert_eq!(
+                date_franciade(year),
+                (franciade - 1, franciade),
+                "year {year}"
+            );
+            assert_eq!(
+                datetime_franciade(year),
+                (franciade - 1, franciade),
+                "year {year}"
+            );
+        }
+    }
+
+    #[test]
+    fn negative_years() {
+        // (year, franciade0, franciade)
+        for (year, franciade0, franciade) in [
+            (-1, 0, 1),
+            (-2, -1, -1),
+            (-5, -1, -1),
+            (-6, -2, -2),
+            (-9, -2, -2),
+            (-10, -3, -3),
+        ] {
+            assert_eq!(date_franciade(year), (franciade0, franciade), "year {year}");
+            assert_eq!(
+                datetime_franciade(year),
+                (franciade0, franciade),
+                "year {year}"
+            );
+        }
+    }
+
+    #[test]
+    fn every_franciade_contains_four_years() {
+        // Years in chronological order. Year 0 does not exist.
+        let franciades: Vec<i64> = (-2001..=2000)
+            .filter(|year| *year != 0)
+            .map(|year| date_franciade(year).0)
+            .collect();
+        let mut count = 1;
+        for pair in franciades.windows(2) {
+            if pair[1] == pair[0] {
+                count += 1;
+            } else {
+                assert_eq!(pair[1], pair[0] + 1, "franciades must follow each other");
+                assert_eq!(count, 4, "franciade0 {} must contain 4 years", pair[0]);
+                count = 1;
+            }
+        }
     }
 }
