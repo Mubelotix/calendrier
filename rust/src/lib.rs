@@ -1,6 +1,13 @@
+#![cfg_attr(not(any(feature = "std", test)), no_std)]
+
+#[cfg(feature = "alloc")]
+extern crate alloc;
+
 pub mod date;
 pub mod datetime;
 pub mod day;
+#[cfg(feature = "solar")]
+mod equation_of_time;
 pub mod months;
 #[cfg(feature = "solar")]
 pub mod solar;
