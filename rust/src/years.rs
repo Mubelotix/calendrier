@@ -38,20 +38,6 @@ pub fn get_year_start0(republican_year0: i64) -> i64 {
     })
 }
 
-/// Returns the franciade number of a year, counted from 0 for the first franciade.
-///
-/// A franciade is a period of 4 years. The first franciade ends in year 3.
-/// Year 0 does not exist, so the first franciade contains years -1, 1, 2 and 3.
-/// The next franciades start in years 4, 8, 12 and so on.
-/// Franciade -1 contains years -5 to -2, franciade -2 contains years -9 to -6, and so on.
-///
-/// This definition is arithmetic. It does not depend on the real sextile years,
-/// which do not follow a strict 4-year cycle.
-/// Not all franciades are `365*4+1` days long.
-pub(crate) fn franciade0_of_year0(year0: i64) -> i64 {
-    (year0 + 1).div_euclid(4)
-}
-
 pub fn get_day_count(republican_year: i64) -> i64 {
     get_day_count0(republican_year0(republican_year))
 }
@@ -226,6 +212,14 @@ mod franciade_tests {
                 (franciade0, franciade),
                 "year {year}"
             );
+        }
+    }
+
+    #[test]
+    fn extreme_zero_based_years() {
+        for (year0, expected) in [(i64::MIN, i64::MIN / 4), (i64::MAX, i64::MAX / 4 + 1)] {
+            assert_eq!(Date::from_ymd0(year0, 0, 0).franciade0(), expected);
+            assert_eq!(DateTime::from_ymd0(year0, 0, 0).franciade0(), expected);
         }
     }
 

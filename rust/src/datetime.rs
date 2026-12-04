@@ -131,10 +131,10 @@ impl DateTime {
     /// A franciade is defined as 4 years, the first franciade ending in year 3.
     /// It is *not* defined as a period of years ending with a sextile year.
     /// Not all franciades are `365*4+1` days long.
-    /// Year 0 does not exist, so the first franciade contains years -1, 1, 2 and 3.
+    /// In Republican year numbering (`year()`), the first franciade contains years -1, 1, 2 and 3.
     /// Franciade -1 contains years -5 to -2.
     pub fn franciade0(&self) -> i64 {
-        crate::years::franciade0_of_year0(self.year0)
+        (i128::from(self.year0) + 1).div_euclid(4) as i64
     }
 
     /// Returns the franciade number starting from 1.
