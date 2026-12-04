@@ -185,75 +185,14 @@ impl Date {
     }
 
     fn fmt_traditional(&self, f: &mut impl std::io::Write) -> std::io::Result<()> {
-        let mut remaining_years = self.year();
-        let thousand_years = remaining_years.div_euclid(1000);
-        remaining_years -= thousand_years * 1000;
-        let thousand_years = "M".repeat(thousand_years as usize);
-        let five_hundred_years = remaining_years.div_euclid(500);
-        remaining_years -= five_hundred_years * 500;
-        let five_hundred_years = match five_hundred_years {
-            0 => "",
-            1 => "D",
-            _ => unreachable!(),
-        };
-        let hundred_years = remaining_years.div_euclid(100);
-        remaining_years -= hundred_years * 100;
-        let hundred_years = match hundred_years {
-            0 => "",
-            1 => "C",
-            2 => "CC",
-            3 => "CCC",
-            4 => "CD",
-            _ => unreachable!(),
-        };
-        let fifty_years = remaining_years.div_euclid(50);
-        remaining_years -= fifty_years * 50;
-        let fifty_years = match fifty_years {
-            0 => "",
-            1 => "L",
-            _ => unreachable!(),
-        };
-        let ten_years = remaining_years.div_euclid(10);
-        remaining_years -= ten_years * 10;
-        let ten_years = match ten_years {
-            0 => "",
-            1 => "X",
-            2 => "XX",
-            3 => "XXX",
-            4 => "XL",
-            _ => unreachable!(),
-        };
-        let five_years = remaining_years.div_euclid(5);
-        remaining_years -= five_years * 5;
-        let five_years = match five_years {
-            0 => "",
-            1 => "V",
-            _ => unreachable!(),
-        };
-        let one_year = remaining_years;
-        let one_year = match one_year {
-            0 => "",
-            1 => "I",
-            2 => "II",
-            3 => "III",
-            4 => "IV",
-            _ => unreachable!(),
-        };
-
         write!(
             f,
-            "{} {} {} an {}{}{}{}{}{}{}",
+            "{} {} {} an ",
             self.decade_day(),
             self.day(),
             self.month(),
-            thousand_years,
-            five_hundred_years,
-            hundred_years,
-            fifty_years,
-            ten_years,
-            five_years,
-            one_year
-        )
+        )?;
+        crate::roman::write_roman_year(f, self.year())
     }
 
     pub fn to_string_default(&self) -> String {
@@ -266,5 +205,49 @@ impl Date {
         let mut s = Vec::new();
         self.fmt_traditional(&mut s).unwrap();
         String::from_utf8(s).unwrap()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const ROMAN_NUMERAL_CASES: [(i64, &str); 12] = [
+        (1, "I"),
+        (4, "IV"),
+        (9, "IX"),
+        (14, "XIV"),
+        (40, "XL"),
+        (49, "XLIX"),
+        (90, "XC"),
+        (94, "XCIV"),
+        (400, "CD"),
+        (900, "CM"),
+        (1999, "MCMXCIX"),
+        (3999, "MMMCMXCIX"),
+    ];
+
+    #[test]
+    fn test_to_string_traditional_roman_numerals() {
+        for (year, expected) in ROMAN_NUMERAL_CASES {
+            let text = Date::from_ymd(year, 1, 1).to_string_traditional();
+            assert!(
+                text.ends_with(&format!(" an {expected}")),
+                "year {year} gives {text:?}, expected suffix {expected:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_to_string_traditional_without_roman_numeral() {
+        // Roman numerals have no zero, no negative numbers and no standard form above 3999.
+        // The text uses Arabic digits for these years.
+        for year in [-1, -4, -1999, 4000, 1_000_000, i64::MAX] {
+            let text = Date::from_ymd(year, 1, 1).to_string_traditional();
+            assert!(
+                text.ends_with(&format!(" an {year}")),
+                "year {year} gives {text:?}"
+            );
+        }
     }
 }

@@ -2,6 +2,7 @@ pub mod date;
 pub mod datetime;
 pub mod day;
 pub mod months;
+mod roman;
 #[cfg(feature = "solar")]
 pub mod solar;
 pub mod timestamp;
