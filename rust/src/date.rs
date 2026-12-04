@@ -67,8 +67,9 @@ impl Date {
     /// A franciade is defined as 4 years, the first franciade ending in year 3.
     /// It is *not* defined as a period of years ending with a sextile year.
     /// Not all franciades are `365*4+1` days long.
+    /// The first franciade spans `year0()` values -1 through 2.
     pub fn franciade0(&self) -> i64 {
-        ((self.year0 + 2) / 4) - 1
+        (i128::from(self.year0) + 1).div_euclid(4) as i64
     }
 
     /// Returns the franciade number starting from 1.

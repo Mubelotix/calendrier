@@ -140,3 +140,78 @@ fn test_year_start() {
         assert_eq!(year0, ts_to_year0(get_year_start0(year0)));
     }
 }
+
+#[cfg(test)]
+mod franciade_tests {
+    use crate::{Date, DateTime};
+
+    fn date_franciade(year: i64) -> (i64, i64) {
+        let date = Date::from_ymd(year, 1, 1);
+        (date.franciade0(), date.franciade())
+    }
+
+    fn datetime_franciade(year: i64) -> (i64, i64) {
+        let datetime = DateTime::from_ymd(year, 1, 1);
+        (datetime.franciade0(), datetime.franciade())
+    }
+
+    #[test]
+    fn known_franciades() {
+        for (year, franciade0, franciade) in [
+            (-10, -3, -3),
+            (-9, -2, -2),
+            (-6, -2, -2),
+            (-5, -1, -1),
+            (-2, -1, -1),
+            (-1, 0, 1),
+            (1, 0, 1),
+            (2, 0, 1),
+            (3, 0, 1),
+            (4, 1, 2),
+            (5, 1, 2),
+            (6, 1, 2),
+            (7, 1, 2),
+            (8, 2, 3),
+            (11, 2, 3),
+            (12, 3, 4),
+        ] {
+            assert_eq!(date_franciade(year), (franciade0, franciade), "year {year}");
+            assert_eq!(
+                datetime_franciade(year),
+                (franciade0, franciade),
+                "year {year}"
+            );
+        }
+    }
+
+    #[test]
+    fn extreme_zero_based_years() {
+        for (year0, expected) in [(i64::MIN, i64::MIN / 4), (i64::MAX, i64::MAX / 4 + 1)] {
+            assert_eq!(Date::from_ymd0(year0, 0, 0).franciade0(), expected);
+            assert_eq!(DateTime::from_ymd0(year0, 0, 0).franciade0(), expected);
+        }
+    }
+
+    #[test]
+    fn every_franciade_contains_four_years() {
+        // Years in chronological order. Year 0 does not exist.
+        let franciades: Vec<i64> = (-2001..=2000)
+            .filter(|year| *year != 0)
+            .map(|year| {
+                let franciade = date_franciade(year);
+                assert_eq!(franciade, datetime_franciade(year), "year {year}");
+                franciade.0
+            })
+            .collect();
+        let mut count = 1;
+        for pair in franciades.windows(2) {
+            if pair[1] == pair[0] {
+                count += 1;
+            } else {
+                assert_eq!(pair[1], pair[0] + 1, "franciades must follow each other");
+                assert_eq!(count, 4, "franciade0 {} must contain 4 years", pair[0]);
+                count = 1;
+            }
+        }
+    }
+}
