@@ -12,11 +12,17 @@ edition = "2024"
 
 [dependencies]
 chrono = { version = "0.4.44", features = ["serde"], optional = true }
+embedded-i18n = { version = "0.2.0", default-features = false, features = ["backend-toml"], optional = true }
 
 [features]
 default = ["chrono"]
 chrono = ["dep:chrono"]
 solar = []
+# Day names in other languages. French is always available.
+i18n = ["dep:embedded-i18n"]
+# One feature for each language: `i18n-<locale>` embeds `locales/<locale>.toml`.
+i18n-en = ["i18n"]
+i18n-de = ["i18n"]
 
 [dev-dependencies]
 chrono = "0.4.44"

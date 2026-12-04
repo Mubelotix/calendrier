@@ -1,0 +1,428 @@
+# English names of the days, used by the `i18n-en` feature.
+#
+# Source: the table of day names in
+# https://en.wikipedia.org/wiki/French_Republican_calendar
+# and its list of complementary days (Sansculotides).
+#
+# Rules:
+# - `name` is the English name that the source gives, as written there.
+#   When the source keeps a French word, `name` keeps it too.
+#   When the source gives two names ("Arugula or Rocket"), `name` is the first one.
+# - `article` is the form that follows "Day" in "Day of the Grape":
+#   "of the", then `name`. It has the role of the French "du Raisin".
+#   The first five complementary days are abstract nouns, so they take
+#   "of" without "the": "Day of Virtue".
+#
+# Exceptions: these days do not use the name of the source, because the
+# source translates a different French word or a different plant. Romme,
+# "Annuaire du cultivateur" (1794), describes the plant of each day:
+# https://archive.org/details/annuaireducultiv00romm
+# - Ventôse 3 (Violier): "Wallflower" (Erysimum cheiri, Wikidata Q159370).
+#   Romme describes the Violier as the "Giroflée jaune", the wallflower. The
+#   source gives "Matthiola", the plant of Messidor 13. Floréal 13
+#   (Bâton-d'or) is a variety of the same plant, so the two days have the
+#   same English name.
+# - Messidor 13 (Giroflée): "Hoary stock" (Matthiola incana, Wikidata
+#   Q30063). Romme describes a garden plant from the south of Europe, with
+#   white, red or violet flowers. The source gives "Clove", the translation
+#   of "Girofle", a later spelling of the list.
+# - Floréal 14 (Chamérisier): "Fly honeysuckle" (Lonicera xylosteum, Wikidata
+#   Q162760, English Wikipedia article "Lonicera xylosteum"). The source
+#   gives "Fan Palm tree", the translation of "Chamerops", a palm.
+# - Germinal 27 (Anémone): "Anemone" (the genus, Wikidata Q158286). The source
+#   gives "Wood Anemone", the plant of Ventôse 27 (Sylvie).
+
+# The tag of this file, see `fr.toml`.
+locale = "en"
+
+[vendemiaire]
+1 = { name = "Grape", article = "of the Grape" }
+2 = { name = "Saffron", article = "of the Saffron" }
+3 = { name = "Chestnut", article = "of the Chestnut" }
+4 = { name = "Autumn Crocus", article = "of the Autumn Crocus" }
+5 = { name = "Horse", article = "of the Horse" }
+6 = { name = "Impatiens", article = "of the Impatiens" }
+7 = { name = "Carrot", article = "of the Carrot" }
+8 = { name = "Amaranth", article = "of the Amaranth" }
+9 = { name = "Parsnip", article = "of the Parsnip" }
+10 = { name = "Vat", article = "of the Vat" }
+11 = { name = "Potato", article = "of the Potato" }
+12 = { name = "Strawflower", article = "of the Strawflower" }
+13 = { name = "Winter squash", article = "of the Winter squash" }
+14 = { name = "Mignonette", article = "of the Mignonette" }
+15 = { name = "Donkey", article = "of the Donkey" }
+16 = { name = "Four o'clock flower", article = "of the Four o'clock flower" }
+17 = { name = "Pumpkin", article = "of the Pumpkin" }
+18 = { name = "Buckwheat", article = "of the Buckwheat" }
+19 = { name = "Sunflower", article = "of the Sunflower" }
+20 = { name = "Winepress", article = "of the Winepress" }
+21 = { name = "Hemp", article = "of the Hemp" }
+22 = { name = "Peach", article = "of the Peach" }
+23 = { name = "Turnip", article = "of the Turnip" }
+24 = { name = "Amaryllis", article = "of the Amaryllis" }
+25 = { name = "Ox", article = "of the Ox" }
+26 = { name = "Eggplant", article = "of the Eggplant" }
+27 = { name = "Chili pepper", article = "of the Chili pepper" }
+28 = { name = "Tomato", article = "of the Tomato" }
+29 = { name = "Barley", article = "of the Barley" }
+30 = { name = "Barrel", article = "of the Barrel" }
+
+[brumaire]
+1 = { name = "Apple", article = "of the Apple" }
+2 = { name = "Celery", article = "of the Celery" }
+3 = { name = "Pear", article = "of the Pear" }
+4 = { name = "Beetroot", article = "of the Beetroot" }
+5 = { name = "Goose", article = "of the Goose" }
+6 = { name = "Heliotrope", article = "of the Heliotrope" }
+7 = { name = "Common fig", article = "of the Common fig" }
+8 = { name = "Black Salsify", article = "of the Black Salsify" }
+9 = { name = "Chequer Tree", article = "of the Chequer Tree" }
+10 = { name = "Plough", article = "of the Plough" }
+11 = { name = "Salsify", article = "of the Salsify" }
+12 = { name = "Water caltrop", article = "of the Water caltrop" }
+13 = { name = "Jerusalem artichoke", article = "of the Jerusalem artichoke" }
+14 = { name = "Endive", article = "of the Endive" }
+15 = { name = "Turkey", article = "of the Turkey" }
+16 = { name = "Skirret", article = "of the Skirret" }
+17 = { name = "Watercress", article = "of the Watercress" }
+18 = { name = "Leadworts", article = "of the Leadworts" }
+19 = { name = "Pomegranate", article = "of the Pomegranate" }
+20 = { name = "Harrow", article = "of the Harrow" }
+21 = { name = "Baccharis", article = "of the Baccharis" }
+22 = { name = "Azarole", article = "of the Azarole" }
+23 = { name = "Madder", article = "of the Madder" }
+24 = { name = "Orange", article = "of the Orange" }
+25 = { name = "Pheasant", article = "of the Pheasant" }
+26 = { name = "Pistachio Nut", article = "of the Pistachio Nut" }
+27 = { name = "Tuberous pea", article = "of the Tuberous pea" }
+28 = { name = "Quince", article = "of the Quince" }
+29 = { name = "Service tree", article = "of the Service tree" }
+30 = { name = "Roller", article = "of the Roller" }
+
+[frimaire]
+1 = { name = "Rampion", article = "of the Rampion" }
+2 = { name = "Cattle turnip", article = "of the Cattle turnip" }
+3 = { name = "Chicory", article = "of the Chicory" }
+4 = { name = "Medlar", article = "of the Medlar" }
+5 = { name = "Pig", article = "of the Pig" }
+6 = { name = "Lamb's lettuce", article = "of the Lamb's lettuce" }
+7 = { name = "Cauliflower", article = "of the Cauliflower" }
+8 = { name = "Honey", article = "of the Honey" }
+9 = { name = "Juniper", article = "of the Juniper" }
+10 = { name = "Pickaxe", article = "of the Pickaxe" }
+11 = { name = "Wax", article = "of the Wax" }
+12 = { name = "Horseradish", article = "of the Horseradish" }
+13 = { name = "Cedar tree", article = "of the Cedar tree" }
+14 = { name = "Fir", article = "of the Fir" }
+15 = { name = "Roe deer", article = "of the Roe deer" }
+16 = { name = "Gorse", article = "of the Gorse" }
+17 = { name = "Cypress Tree", article = "of the Cypress Tree" }
+18 = { name = "Ivy", article = "of the Ivy" }
+19 = { name = "Savin Juniper", article = "of the Savin Juniper" }
+20 = { name = "Fork hoe", article = "of the Fork hoe" }
+21 = { name = "Sugar Maple", article = "of the Sugar Maple" }
+22 = { name = "Heather", article = "of the Heather" }
+23 = { name = "Reed plant", article = "of the Reed plant" }
+24 = { name = "Sorrel", article = "of the Sorrel" }
+25 = { name = "Cricket", article = "of the Cricket" }
+26 = { name = "Pine nut", article = "of the Pine nut" }
+27 = { name = "Cork", article = "of the Cork" }
+28 = { name = "Truffle", article = "of the Truffle" }
+29 = { name = "Olive", article = "of the Olive" }
+30 = { name = "Shovel", article = "of the Shovel" }
+
+[nivose]
+1 = { name = "Peat", article = "of the Peat" }
+2 = { name = "Coal", article = "of the Coal" }
+3 = { name = "Bitumen", article = "of the Bitumen" }
+4 = { name = "Sulphur", article = "of the Sulphur" }
+5 = { name = "Dog", article = "of the Dog" }
+6 = { name = "Lava", article = "of the Lava" }
+7 = { name = "Topsoil", article = "of the Topsoil" }
+8 = { name = "Manure", article = "of the Manure" }
+9 = { name = "Saltpeter", article = "of the Saltpeter" }
+10 = { name = "Flail", article = "of the Flail" }
+11 = { name = "Granite", article = "of the Granite" }
+12 = { name = "Clay", article = "of the Clay" }
+13 = { name = "Slate", article = "of the Slate" }
+14 = { name = "Sandstone", article = "of the Sandstone" }
+15 = { name = "Rabbit", article = "of the Rabbit" }
+16 = { name = "Flint", article = "of the Flint" }
+17 = { name = "Marl", article = "of the Marl" }
+18 = { name = "Limestone", article = "of the Limestone" }
+19 = { name = "Marble", article = "of the Marble" }
+20 = { name = "Winnowing fan", article = "of the Winnowing fan" }
+21 = { name = "Gypsum", article = "of the Gypsum" }
+22 = { name = "Salt", article = "of the Salt" }
+23 = { name = "Iron", article = "of the Iron" }
+24 = { name = "Copper", article = "of the Copper" }
+25 = { name = "Cat", article = "of the Cat" }
+26 = { name = "Tin", article = "of the Tin" }
+27 = { name = "Lead", article = "of the Lead" }
+28 = { name = "Zinc", article = "of the Zinc" }
+29 = { name = "Mercury", article = "of the Mercury" }
+30 = { name = "Sieve", article = "of the Sieve" }
+
+[pluviose]
+1 = { name = "Spurge-laurel", article = "of the Spurge-laurel" }
+2 = { name = "Moss", article = "of the Moss" }
+3 = { name = "Butcher's Broom", article = "of the Butcher's Broom" }
+4 = { name = "Snowdrop", article = "of the Snowdrop" }
+5 = { name = "Bull", article = "of the Bull" }
+6 = { name = "Laurustinus", article = "of the Laurustinus" }
+7 = { name = "Tinder polypore", article = "of the Tinder polypore" }
+8 = { name = "Daphne mezereum", article = "of the Daphne mezereum" }
+9 = { name = "Poplar", article = "of the Poplar" }
+10 = { name = "Axe", article = "of the Axe" }
+11 = { name = "Hellebore", article = "of the Hellebore" }
+12 = { name = "Broccoli", article = "of the Broccoli" }
+13 = { name = "Bay laurel", article = "of the Bay laurel" }
+14 = { name = "Filbert", article = "of the Filbert" }
+15 = { name = "Cow", article = "of the Cow" }
+16 = { name = "Box Tree", article = "of the Box Tree" }
+17 = { name = "Lichen", article = "of the Lichen" }
+18 = { name = "Yew tree", article = "of the Yew tree" }
+19 = { name = "Lungwort", article = "of the Lungwort" }
+20 = { name = "Billhook", article = "of the Billhook" }
+21 = { name = "Pennycress", article = "of the Pennycress" }
+22 = { name = "Rose Daphne", article = "of the Rose Daphne" }
+23 = { name = "Couch grass", article = "of the Couch grass" }
+24 = { name = "Common Knotgrass", article = "of the Common Knotgrass" }
+25 = { name = "Hare", article = "of the Hare" }
+26 = { name = "Woad", article = "of the Woad" }
+27 = { name = "Hazel", article = "of the Hazel" }
+28 = { name = "Cyclamen", article = "of the Cyclamen" }
+29 = { name = "Celandine", article = "of the Celandine" }
+30 = { name = "Sleigh", article = "of the Sleigh" }
+
+[ventose]
+1 = { name = "Coltsfoot", article = "of the Coltsfoot" }
+2 = { name = "Dogwood", article = "of the Dogwood" }
+3 = { name = "Wallflower", article = "of the Wallflower" }
+4 = { name = "Privet", article = "of the Privet" }
+5 = { name = "Billygoat", article = "of the Billygoat" }
+6 = { name = "Wild Ginger", article = "of the Wild Ginger" }
+7 = { name = "Italian Buckthorn", article = "of the Italian Buckthorn" }
+8 = { name = "Violet", article = "of the Violet" }
+9 = { name = "Goat Willow", article = "of the Goat Willow" }
+10 = { name = "Spade", article = "of the Spade" }
+11 = { name = "Narcissus", article = "of the Narcissus" }
+12 = { name = "Elm", article = "of the Elm" }
+13 = { name = "Common fumitory", article = "of the Common fumitory" }
+14 = { name = "Hedge mustard", article = "of the Hedge mustard" }
+15 = { name = "Goat", article = "of the Goat" }
+16 = { name = "Spinach", article = "of the Spinach" }
+17 = { name = "Doronicum", article = "of the Doronicum" }
+18 = { name = "Pimpernel", article = "of the Pimpernel" }
+19 = { name = "Chervil", article = "of the Chervil" }
+20 = { name = "Twine", article = "of the Twine" }
+21 = { name = "Mandrake", article = "of the Mandrake" }
+22 = { name = "Parsley", article = "of the Parsley" }
+23 = { name = "Scurvy-grass", article = "of the Scurvy-grass" }
+24 = { name = "Daisy", article = "of the Daisy" }
+25 = { name = "Tuna", article = "of the Tuna" }
+26 = { name = "Dandelion", article = "of the Dandelion" }
+27 = { name = "Wood Anemone", article = "of the Wood Anemone" }
+28 = { name = "Maidenhair fern", article = "of the Maidenhair fern" }
+29 = { name = "Ash tree", article = "of the Ash tree" }
+30 = { name = "Dibber", article = "of the Dibber" }
+
+[germinal]
+1 = { name = "Primrose", article = "of the Primrose" }
+2 = { name = "Plane Tree", article = "of the Plane Tree" }
+3 = { name = "Asparagus", article = "of the Asparagus" }
+4 = { name = "Tulip", article = "of the Tulip" }
+5 = { name = "Hen", article = "of the Hen" }
+6 = { name = "Chard", article = "of the Chard" }
+7 = { name = "Birch", article = "of the Birch" }
+8 = { name = "Daffodil", article = "of the Daffodil" }
+9 = { name = "Alder", article = "of the Alder" }
+10 = { name = "Incubator", article = "of the Incubator" }
+11 = { name = "Periwinkle", article = "of the Periwinkle" }
+12 = { name = "Hornbeam", article = "of the Hornbeam" }
+13 = { name = "Morel", article = "of the Morel" }
+14 = { name = "Beech Tree", article = "of the Beech Tree" }
+15 = { name = "Bee", article = "of the Bee" }
+16 = { name = "Lettuce", article = "of the Lettuce" }
+17 = { name = "Larch", article = "of the Larch" }
+18 = { name = "Hemlock", article = "of the Hemlock" }
+19 = { name = "Radish", article = "of the Radish" }
+20 = { name = "Beehive", article = "of the Beehive" }
+21 = { name = "Judas tree", article = "of the Judas tree" }
+22 = { name = "Romaine lettuce", article = "of the Romaine lettuce" }
+23 = { name = "Horse chestnut", article = "of the Horse chestnut" }
+24 = { name = "Arugula", article = "of the Arugula" }
+25 = { name = "Pigeon", article = "of the Pigeon" }
+26 = { name = "Lilac", article = "of the Lilac" }
+27 = { name = "Anemone", article = "of the Anemone" }
+28 = { name = "Pansy", article = "of the Pansy" }
+29 = { name = "Bilberry", article = "of the Bilberry" }
+30 = { name = "Grafting knife", article = "of the Grafting knife" }
+
+[floreal]
+1 = { name = "Rose", article = "of the Rose" }
+2 = { name = "Oak Tree", article = "of the Oak Tree" }
+3 = { name = "Fern", article = "of the Fern" }
+4 = { name = "Hawthorn", article = "of the Hawthorn" }
+5 = { name = "Nightingale", article = "of the Nightingale" }
+6 = { name = "Common Columbine", article = "of the Common Columbine" }
+7 = { name = "Lily of the valley", article = "of the Lily of the valley" }
+8 = { name = "Button mushroom", article = "of the Button mushroom" }
+9 = { name = "Hyacinth", article = "of the Hyacinth" }
+10 = { name = "Rake", article = "of the Rake" }
+11 = { name = "Rhubarb", article = "of the Rhubarb" }
+12 = { name = "Sainfoin", article = "of the Sainfoin" }
+13 = { name = "Wallflower", article = "of the Wallflower" }
+14 = { name = "Fly honeysuckle", article = "of the Fly honeysuckle" }
+15 = { name = "Silkworm", article = "of the Silkworm" }
+16 = { name = "Comfrey", article = "of the Comfrey" }
+17 = { name = "Salad burnet", article = "of the Salad burnet" }
+18 = { name = "Basket of Gold", article = "of the Basket of Gold" }
+19 = { name = "Orache", article = "of the Orache" }
+20 = { name = "Weeding hoe", article = "of the Weeding hoe" }
+21 = { name = "Sea thrift", article = "of the Sea thrift" }
+22 = { name = "Fritillary", article = "of the Fritillary" }
+23 = { name = "Borage", article = "of the Borage" }
+24 = { name = "Valerian", article = "of the Valerian" }
+25 = { name = "Carp", article = "of the Carp" }
+26 = { name = "Euonymus", article = "of the Euonymus" }
+27 = { name = "Chives", article = "of the Chives" }
+28 = { name = "Bugloss", article = "of the Bugloss" }
+29 = { name = "White mustard", article = "of the White mustard" }
+30 = { name = "Shepherd's crook", article = "of the Shepherd's crook" }
+
+[prairial]
+1 = { name = "Lucerne", article = "of the Lucerne" }
+2 = { name = "Daylily", article = "of the Daylily" }
+3 = { name = "Clover", article = "of the Clover" }
+4 = { name = "Garden Angelica", article = "of the Garden Angelica" }
+5 = { name = "Duck", article = "of the Duck" }
+6 = { name = "Lemon balm", article = "of the Lemon balm" }
+7 = { name = "Oat grass", article = "of the Oat grass" }
+8 = { name = "Martagon lily", article = "of the Martagon lily" }
+9 = { name = "Wild Thyme", article = "of the Wild Thyme" }
+10 = { name = "Scythe", article = "of the Scythe" }
+11 = { name = "Strawberry", article = "of the Strawberry" }
+12 = { name = "Betony", article = "of the Betony" }
+13 = { name = "Pea", article = "of the Pea" }
+14 = { name = "Acacia", article = "of the Acacia" }
+15 = { name = "Quail", article = "of the Quail" }
+16 = { name = "Carnation", article = "of the Carnation" }
+17 = { name = "Elderberry", article = "of the Elderberry" }
+18 = { name = "Poppy plant", article = "of the Poppy plant" }
+19 = { name = "Linden", article = "of the Linden" }
+20 = { name = "Pitchfork", article = "of the Pitchfork" }
+21 = { name = "Cornflower", article = "of the Cornflower" }
+22 = { name = "Camomile", article = "of the Camomile" }
+23 = { name = "Honeysuckle", article = "of the Honeysuckle" }
+24 = { name = "Bedstraw", article = "of the Bedstraw" }
+25 = { name = "Tench", article = "of the Tench" }
+26 = { name = "Jasmine", article = "of the Jasmine" }
+27 = { name = "Vervain", article = "of the Vervain" }
+28 = { name = "Thyme", article = "of the Thyme" }
+29 = { name = "Peony", article = "of the Peony" }
+30 = { name = "Handcart", article = "of the Handcart" }
+
+[messidor]
+1 = { name = "Rye", article = "of the Rye" }
+2 = { name = "Oat", article = "of the Oat" }
+3 = { name = "Onion", article = "of the Onion" }
+4 = { name = "Speedwell", article = "of the Speedwell" }
+5 = { name = "Mule", article = "of the Mule" }
+6 = { name = "Rosemary", article = "of the Rosemary" }
+7 = { name = "Cucumber", article = "of the Cucumber" }
+8 = { name = "Shallot", article = "of the Shallot" }
+9 = { name = "Wormwood", article = "of the Wormwood" }
+10 = { name = "Sickle", article = "of the Sickle" }
+11 = { name = "Coriander", article = "of the Coriander" }
+12 = { name = "Artichoke", article = "of the Artichoke" }
+13 = { name = "Hoary stock", article = "of the Hoary stock" }
+14 = { name = "Lavender", article = "of the Lavender" }
+15 = { name = "Chamois", article = "of the Chamois" }
+16 = { name = "Tobacco", article = "of the Tobacco" }
+17 = { name = "Redcurrant", article = "of the Redcurrant" }
+18 = { name = "Hairy Vetchling", article = "of the Hairy Vetchling" }
+19 = { name = "Cherry", article = "of the Cherry" }
+20 = { name = "Livestock pen", article = "of the Livestock pen" }
+21 = { name = "Mint", article = "of the Mint" }
+22 = { name = "Cumin", article = "of the Cumin" }
+23 = { name = "Bean", article = "of the Bean" }
+24 = { name = "Alkanet", article = "of the Alkanet" }
+25 = { name = "Guineafowl", article = "of the Guineafowl" }
+26 = { name = "Sage", article = "of the Sage" }
+27 = { name = "Garlic", article = "of the Garlic" }
+28 = { name = "Tare", article = "of the Tare" }
+29 = { name = "Wheat", article = "of the Wheat" }
+30 = { name = "Shawm", article = "of the Shawm" }
+
+[thermidor]
+1 = { name = "Spelt", article = "of the Spelt" }
+2 = { name = "Common mullein", article = "of the Common mullein" }
+3 = { name = "Melon", article = "of the Melon" }
+4 = { name = "Ryegrass", article = "of the Ryegrass" }
+5 = { name = "Ram", article = "of the Ram" }
+6 = { name = "Horsetail", article = "of the Horsetail" }
+7 = { name = "Mugwort", article = "of the Mugwort" }
+8 = { name = "Safflower", article = "of the Safflower" }
+9 = { name = "Blackberry", article = "of the Blackberry" }
+10 = { name = "Watering can", article = "of the Watering can" }
+11 = { name = "Foxtail millet", article = "of the Foxtail millet" }
+12 = { name = "Common Glasswort", article = "of the Common Glasswort" }
+13 = { name = "Apricot", article = "of the Apricot" }
+14 = { name = "Basil", article = "of the Basil" }
+15 = { name = "Ewe", article = "of the Ewe" }
+16 = { name = "Marshmallow", article = "of the Marshmallow" }
+17 = { name = "Flax", article = "of the Flax" }
+18 = { name = "Almond", article = "of the Almond" }
+19 = { name = "Gentian", article = "of the Gentian" }
+20 = { name = "Lock", article = "of the Lock" }
+21 = { name = "Carline thistle", article = "of the Carline thistle" }
+22 = { name = "Caper", article = "of the Caper" }
+23 = { name = "Lentil", article = "of the Lentil" }
+24 = { name = "Inula", article = "of the Inula" }
+25 = { name = "Otter", article = "of the Otter" }
+26 = { name = "Myrtle", article = "of the Myrtle" }
+27 = { name = "Rapeseed", article = "of the Rapeseed" }
+28 = { name = "Lupin", article = "of the Lupin" }
+29 = { name = "Cotton", article = "of the Cotton" }
+30 = { name = "Mill", article = "of the Mill" }
+
+[fructidor]
+1 = { name = "Plum", article = "of the Plum" }
+2 = { name = "Millet", article = "of the Millet" }
+3 = { name = "Puffball", article = "of the Puffball" }
+4 = { name = "Six-row Barley", article = "of the Six-row Barley" }
+5 = { name = "Salmon", article = "of the Salmon" }
+6 = { name = "Tuberose", article = "of the Tuberose" }
+7 = { name = "Winter Barley", article = "of the Winter Barley" }
+8 = { name = "Apocynum", article = "of the Apocynum" }
+9 = { name = "Liquorice", article = "of the Liquorice" }
+10 = { name = "Ladder", article = "of the Ladder" }
+11 = { name = "Watermelon", article = "of the Watermelon" }
+12 = { name = "Fennel", article = "of the Fennel" }
+13 = { name = "European Barberry", article = "of the European Barberry" }
+14 = { name = "Walnut", article = "of the Walnut" }
+15 = { name = "Trout", article = "of the Trout" }
+16 = { name = "Lemon", article = "of the Lemon" }
+17 = { name = "Teasel", article = "of the Teasel" }
+18 = { name = "Buckthorn", article = "of the Buckthorn" }
+19 = { name = "Mexican Marigold", article = "of the Mexican Marigold" }
+20 = { name = "Harvesting basket", article = "of the Harvesting basket" }
+21 = { name = "Wild Rose", article = "of the Wild Rose" }
+22 = { name = "Hazelnut", article = "of the Hazelnut" }
+23 = { name = "Hops", article = "of the Hops" }
+24 = { name = "Sorghum", article = "of the Sorghum" }
+25 = { name = "Crayfish", article = "of the Crayfish" }
+26 = { name = "Bitter orange", article = "of the Bitter orange" }
+27 = { name = "Goldenrod", article = "of the Goldenrod" }
+28 = { name = "Maize", article = "of the Maize" }
+29 = { name = "Sweet Chestnut", article = "of the Sweet Chestnut" }
+30 = { name = "Pack Basket", article = "of the Pack Basket" }
+
+[sansculotides]
+1 = { name = "Virtue", article = "of Virtue" }
+2 = { name = "Talent", article = "of Talent" }
+3 = { name = "Labour", article = "of Labour" }
+4 = { name = "Convictions", article = "of Convictions" }
+5 = { name = "Honours", article = "of Honours" }
+6 = { name = "Revolution", article = "of the Revolution" }
