@@ -41,7 +41,7 @@ console.log(date.to_string_traditional());   // "1 Vendémiaire 1"
 
 const ts = date.timestamp(); // Seconds since republican epoch
 console.assert(ts.seconds === 0n);
-console.assert(ts.to_unix() === -5594228280n);
+console.assert(ts.to_unix() === -5594228210n);
 ```
 
 ### Node.js
