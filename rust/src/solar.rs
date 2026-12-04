@@ -108,7 +108,7 @@ pub fn get_unix_from_solar_timestamp(solar_timestamp: f64) -> i64 {
     // Iteratively refine the estimate
     for _ in 0..3 {
         // Calculate what the solar time would be for our current estimate
-        let solar_at_estimate = get_solar_unix_timestamp(estimate_unix_f64 as i64);
+        let solar_at_estimate = get_solar_unix_timestamp(estimate_unix_f64.round() as i64);
         
         // Calculate the error (difference)
         let error = solar_at_estimate - solar_timestamp;

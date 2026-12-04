@@ -13,10 +13,10 @@ Without accounting for the Equation of Time, errors in equinox transitions can e
 Due to the complexity of non-linear time, the solar time implementation is provided as an opt-in via the `solar` Rust feature. By default, the crate uses Mean Time to ensure consistent second durations for applications that prioritize stable time intervals over strict astronomical adherence.
 
 Our implementation has been rigorously validated against historical records:
-- **Accuracy**: Our results match precise event timings from the pivotal years 1792 and 1793 with an accuracy better than 90 seconds, far better than alernatives, most of which are off by a day, and the best of them being off by 15 minutes.
+- **Accuracy**: Our results match precise event timings from the pivotal years 1792 and 1793 with an accuracy better than 90 seconds, far better than alternatives, most of which are off by a day, and the best of them being off by 15 minutes.
 - **Range**: It provides correct dates from 1583 to 2999 (years whose equinoxes are astronomically verified). Outside of this range, years will begin to shift by one day every few years because it's impossible to predict where the sun will be.
 
-The equinoxe dates [were collected and computed](https://www.imcce.fr/newsletter/docs/Equinoxe_automne_1583_2999.pdf) by the Observatoire de Paris.
+The equinox dates [were collected and computed](https://www.imcce.fr/newsletter/docs/Equinoxe_automne_1583_2999.pdf) by the Observatoire de Paris.
 
 [See this crate in action](https://calendrier.dera.page)
 
@@ -30,14 +30,15 @@ To use it in a library, here is an example:
 use calendrier::*;
 
 let date = DateTime::from_ymd(1, 1, 1); // Calendar starts on september 22nd, 1792
-let date_fmt = date.to_string();
-assert_eq!(date_fmt.as_str(), "1 Vendémiaire 1");
+assert_eq!(date.to_string_default(), "Primidi 1 Vendémiaire 1");
+assert_eq!(date.to_string_traditional(), "Primidi 1 Vendémiaire an I");
 
 let ts = date.timestamp(); // Convert to timestamp, number of seconds since republican epoch
 assert_eq!(ts, Timestamp { seconds: 0 }); // Timestamps are encapsulated in a struct so that you don't confuse them with unix timestamps
 
-let ts_unix = ts.to_unix(); // Convert to unix timestamp
-assert_eq!(ts_unix, -5594228280);
+// Convert to unix timestamp (this value is for mean time, the default)
+# #[cfg(not(feature = "solar"))]
+assert_eq!(ts.to_unix(), -5594227761);
 ```
 
 ## Calendar specification
