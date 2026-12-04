@@ -1,0 +1,479 @@
+# Polish names of the days, used by the `i18n-pl` feature.
+#
+# Source: the section "Nazwy dni" and the section "Dni Sankiulotów" of
+# https://pl.wikipedia.org/wiki/Kalendarz_republika%C5%84ski
+# (page title "Francuski kalendarz rewolucyjny").
+#
+# Rules:
+# - `name` is the Polish name that the source gives, in the nominative case,
+#   as written there. The source gives some names in the plural ("Kocanki")
+#   and some names as a family or a Latin genus ("Ołownicowate", "Agaricus").
+#   `name` keeps them as they are.
+# - `article` is the form that follows "Dzień" in "Dzień Winorośli". Polish has
+#   no article, so this form is the genitive case of `name`. It has the role of
+#   the French "du Raisin".
+#   - Each word that must change takes the genitive ("Szafran uprawny" gives
+#     "Szafranu uprawnego"). A name of two nouns, such as "Bylica piołun",
+#     changes both nouns ("Bylicy piołunu"). A second part that is a compound
+#     word or an adjective with a noun stays unchanged, as in the usage of the
+#     Polish Wikipedia: "Wawrzynka wilczełyko", "Glistnika jaskółcze ziele".
+#   - A plural name takes the genitive plural ("Kocanki" gives "Kocanek").
+#   - A Latin genus name stays unchanged ("Agaricus", "Tuber", "Morchella",
+#     "Polyporus", "Lycoperdon", "Thymele").
+# - The complementary days are "Święto Cnoty" and so on in the source. The
+#   source form already is the genitive, so `article` is the source word and
+#   `name` is its nominative ("Cnota"). These days take "Święto" and not
+#   "Dzień": "Święto Cnoty".
+#
+# Exceptions: these days do not use the name of the source, because the
+# source translates a different French word or names a different plant,
+# animal or object. Romme, "Annuaire du cultivateur" (1794), describes the
+# plant or the object of each day:
+# https://archive.org/details/annuaireducultiv00romm
+# - Vendémiaire 4 (Colchique): "Zimowit jesienny" (Colchicum autumnale,
+#   Wikidata Q152553). The source gives "Szafran", the plant of Vendémiaire 2.
+# - Vendémiaire 24 (Amaryllis): "Amarylis" (Wikidata Q161577). The source
+#   gives "Lilia", a lily.
+# - Brumaire 21 (Bacchante): "Komarnik" (Baccharis, Polish Wikipedia article
+#   "Komarnik"). The source gives "Menady", the women of the cult of Bacchus.
+# - Brumaire 29 (Cormier): "Jarząb domowy" (Sorbus domestica, Wikidata
+#   Q159558). Romme gives "Sorbier domestique". The source gives "Jarząb
+#   pospolity", a different Sorbus.
+# - Frimaire 19 (Sabine): "Jałowiec sabiński" (Juniperus sabina, Polish
+#   Wikipedia article "Jałowiec sabiński"). The source gives "Świerk", a
+#   spruce.
+# - Frimaire 26 (Pignon): "Orzeszki piniowe" (pine nut, Wikidata Q212933).
+#   Romme describes the seed of the stone pine. The source gives "Szyszka",
+#   the cone.
+# - Nivôse 7 (Terre végétale): "Poziom próchniczny" (topsoil, Wikidata
+#   Q1247456). The source gives "Okres wegetacyjny", the growing season.
+# - Pluviôse 15 (Vache): "Krowa" (Polish Wikipedia article "Krowa"). The
+#   source gives "Cielę", a calf.
+# - Ventôse 3 (Violier) and Messidor 13 (Giroflée): Romme describes the
+#   Violier as the "Giroflée jaune", the wallflower, and the Giroflée as a
+#   garden plant with white, red or violet flowers, the stock. Ventôse 3 is
+#   "Lak pospolity" (Erysimum cheiri, Wikidata Q159370). Messidor 13 is
+#   "Lewkonia" (Matthiola, Wikidata Q27961). The source gives "Lewkonia" for
+#   Ventôse 3 and "Czapetka pachnąca" for "Girofle", a later spelling.
+# - Ventôse 5 (Bouc): "Kozioł" (English Wiktionary entry "billy goat"). The
+#   source gives "Koziorożec alpejski", the ibex.
+# - Ventôse 14 (Vélar): "Stulisz lekarski" (Sisymbrium officinale, Wikidata
+#   Q157698). Romme gives "Tortelle", this plant. The source gives "Pszonak",
+#   the plant of Floréal 13.
+# - Floréal 14 (Chamérisier): "Wiciokrzew pospolity" (Lonicera xylosteum,
+#   Wikidata Q162760). The source gives "Arekowce", the translation of
+#   "Chamerops", a palm.
+# - Floréal 26 (Fusain): "Trzmielina" (Euonymus, Polish Wikipedia article
+#   "Trzmielina"). The source gives "Węgiel drzewny", charcoal.
+# - Prairial 21 (Barbeau): "Chaber bławatek" (Centaurea cyanus, Wikidata
+#   Q156921). The day is a flower. The source gives "Brzana pospolita", a
+#   fish.
+# - Messidor 20 (Parc): "Koszar" (livestock pen, Wikidata Q858177). Romme
+#   describes an enclosure for sheep in the fields. The source gives "Park".
+# - Thermidor 5 (Bélier): "Baran" (Polish Wikipedia page "Baran"). The source
+#   gives "Owca domowa", the name of Thermidor 15 (Brebis).
+# - Fructidor 2 (Millet): "Proso zwyczajne" (Panicum miliaceum, Wikidata
+#   Q165196). The source gives "Prosownica", a different grass.
+# - Fructidor 8 (Apocyn): "Toina" (Apocynum, Wikidata Q133242). The source
+#   gives "Trojeściowate", a different family.
+# - Fructidor 20 (Hotte): "Kosz" (Polish Wikipedia article "Kosz
+#   (pojemnik)"). The hotte is a basket that a person carries on the back. No
+#   source gives a more specific Polish word, so the name is the same as for
+#   Fructidor 30 (Panier). The source gives "Geastrum", a fungus.
+# - Fructidor 22 (Noisette): "Orzech laskowy" (hazelnut, Wikidata Q578307).
+#   The source gives "Orzech", the name of Fructidor 14 (Noix).
+
+# The tag of this file, see `fr.toml`.
+locale = "pl"
+
+[vendemiaire]
+1 = { name = "Winorośl", article = "Winorośli" }
+2 = { name = "Szafran uprawny", article = "Szafranu uprawnego" }
+3 = { name = "Kasztan jadalny", article = "Kasztana jadalnego" }
+4 = { name = "Zimowit jesienny", article = "Zimowitu jesiennego" }
+5 = { name = "Koń", article = "Konia" }
+6 = { name = "Niecierpek", article = "Niecierpka" }
+7 = { name = "Marchew zwyczajna", article = "Marchwi zwyczajnej" }
+8 = { name = "Szarłat", article = "Szarłatu" }
+9 = { name = "Pasternak zwyczajny", article = "Pasternaku zwyczajnego" }
+10 = { name = "Beczka", article = "Beczki" }
+11 = { name = "Ziemniak", article = "Ziemniaka" }
+12 = { name = "Kocanki", article = "Kocanek" }
+13 = { name = "Dynia olbrzymia", article = "Dyni olbrzymiej" }
+14 = { name = "Rezeda", article = "Rezedy" }
+15 = { name = "Osioł", article = "Osła" }
+16 = { name = "Dziwaczek jalapa", article = "Dziwaczka jalapy" }
+17 = { name = "Dynia", article = "Dyni" }
+18 = { name = "Gryka", article = "Gryki" }
+19 = { name = "Słonecznik", article = "Słonecznika" }
+20 = { name = "Prasa do owoców", article = "Prasy do owoców" }
+21 = { name = "Konopie siewne", article = "Konopi siewnych" }
+22 = { name = "Brzoskwinia", article = "Brzoskwini" }
+23 = { name = "Rzepa", article = "Rzepy" }
+24 = { name = "Amarylis", article = "Amarylisa" }
+25 = { name = "Bydło", article = "Bydła" }
+26 = { name = "Psianka podłużna", article = "Psianki podłużnej" }
+27 = { name = "Papryka", article = "Papryki" }
+28 = { name = "Pomidor", article = "Pomidora" }
+29 = { name = "Jęczmień", article = "Jęczmienia" }
+30 = { name = "Baryłka", article = "Baryłki" }
+
+[brumaire]
+1 = { name = "Jabłoń", article = "Jabłoni" }
+2 = { name = "Selery zwyczajne", article = "Selerów zwyczajnych" }
+3 = { name = "Grusza", article = "Gruszy" }
+4 = { name = "Burak zwyczajny", article = "Buraka zwyczajnego" }
+5 = { name = "Gęsi", article = "Gęsi" }
+6 = { name = "Heliotrop", article = "Heliotropu" }
+7 = { name = "Figowiec pospolity", article = "Figowca pospolitego" }
+8 = { name = "Wężymord", article = "Wężymordu" }
+9 = { name = "Jarząb mączny", article = "Jarzębu mącznego" }
+10 = { name = "Pług", article = "Pługa" }
+11 = { name = "Kozibród", article = "Kozibrodu" }
+12 = { name = "Kotewka orzech wodny", article = "Kotewki orzecha wodnego" }
+13 = { name = "Słonecznik bulwiasty", article = "Słonecznika bulwiastego" }
+14 = { name = "Cykoria endywia", article = "Cykorii endywii" }
+15 = { name = "Indyk zwyczajny", article = "Indyka zwyczajnego" }
+16 = { name = "Marek", article = "Marka" }
+17 = { name = "Rukiew wodna", article = "Rukwi wodnej" }
+18 = { name = "Ołownicowate", article = "Ołownicowatych" }
+19 = { name = "Granat", article = "Granatu" }
+20 = { name = "Brona", article = "Brony" }
+21 = { name = "Komarnik", article = "Komarnika" }
+22 = { name = "Głóg dwuszyjkowy", article = "Głogu dwuszyjkowego" }
+23 = { name = "Marzanowate", article = "Marzanowatych" }
+24 = { name = "Pomarańcza", article = "Pomarańczy" }
+25 = { name = "Bażant zwyczajny", article = "Bażanta zwyczajnego" }
+26 = { name = "Pistacja właściwa", article = "Pistacji właściwej" }
+27 = { name = "Groszek bulwiasty", article = "Groszku bulwiastego" }
+28 = { name = "Pigwa pospolita", article = "Pigwy pospolitej" }
+29 = { name = "Jarząb domowy", article = "Jarzębu domowego" }
+30 = { name = "Wał", article = "Wału" }
+
+[frimaire]
+1 = { name = "Zerwa", article = "Zerwy" }
+2 = { name = "Kapusta właściwa polna", article = "Kapusty właściwej polnej" }
+3 = { name = "Cykoria", article = "Cykorii" }
+4 = { name = "Nieszpułka", article = "Nieszpułki" }
+5 = { name = "Świnia domowa", article = "Świni domowej" }
+6 = { name = "Roszpunka warzywna", article = "Roszpunki warzywnej" }
+7 = { name = "Kalafior", article = "Kalafiora" }
+8 = { name = "Miód", article = "Miodu" }
+9 = { name = "Jałowiec", article = "Jałowca" }
+10 = { name = "Kilof", article = "Kilofa" }
+11 = { name = "Woski", article = "Wosków" }
+12 = { name = "Chrzan", article = "Chrzanu" }
+13 = { name = "Cedr", article = "Cedru" }
+14 = { name = "Jodła", article = "Jodły" }
+15 = { name = "Sarna", article = "Sarny" }
+16 = { name = "Kolcolist zachodni", article = "Kolcolistu zachodniego" }
+17 = { name = "Cyprys", article = "Cyprysu" }
+18 = { name = "Bluszcz", article = "Bluszczu" }
+19 = { name = "Jałowiec sabiński", article = "Jałowca sabińskiego" }
+20 = { name = "Motyka", article = "Motyki" }
+21 = { name = "Klon", article = "Klonu" }
+22 = { name = "Wrzos zwyczajny", article = "Wrzosu zwyczajnego" }
+23 = { name = "Trzcina pospolita", article = "Trzciny pospolitej" }
+24 = { name = "Szczaw", article = "Szczawiu" }
+25 = { name = "Świerszczowate", article = "Świerszczowatych" }
+26 = { name = "Orzeszki piniowe", article = "Orzeszków piniowych" }
+27 = { name = "Korek", article = "Korka" }
+28 = { name = "Tuber", article = "Tuber" }
+29 = { name = "Oliwka europejska", article = "Oliwki europejskiej" }
+30 = { name = "Łopata", article = "Łopaty" }
+
+[nivose]
+1 = { name = "Torf", article = "Torfu" }
+2 = { name = "Węgiel kamienny", article = "Węgla kamiennego" }
+3 = { name = "Smoła", article = "Smoły" }
+4 = { name = "Siarka", article = "Siarki" }
+5 = { name = "Pies domowy", article = "Psa domowego" }
+6 = { name = "Lawa", article = "Lawy" }
+7 = { name = "Poziom próchniczny", article = "Poziomu próchnicznego" }
+8 = { name = "Obornik", article = "Obornika" }
+9 = { name = "Azotan potasu", article = "Azotanu potasu" }
+10 = { name = "Cep", article = "Cepa" }
+11 = { name = "Granit", article = "Granitu" }
+12 = { name = "Glina", article = "Gliny" }
+13 = { name = "Łupek", article = "Łupka" }
+14 = { name = "Piaskowiec", article = "Piaskowca" }
+15 = { name = "Królik europejski", article = "Królika europejskiego" }
+16 = { name = "Krzemień", article = "Krzemienia" }
+17 = { name = "Margiel", article = "Margla" }
+18 = { name = "Wapień", article = "Wapienia" }
+19 = { name = "Marmur", article = "Marmuru" }
+20 = { name = "Przesiewacz", article = "Przesiewacza" }
+21 = { name = "Gips", article = "Gipsu" }
+22 = { name = "Chlorek sodu", article = "Chlorku sodu" }
+23 = { name = "Żelazo", article = "Żelaza" }
+24 = { name = "Miedź", article = "Miedzi" }
+25 = { name = "Kot domowy", article = "Kota domowego" }
+26 = { name = "Cyna", article = "Cyny" }
+27 = { name = "Ołów", article = "Ołowiu" }
+28 = { name = "Cynk", article = "Cynku" }
+29 = { name = "Rtęć", article = "Rtęci" }
+30 = { name = "Sito", article = "Sita" }
+
+[pluviose]
+1 = { name = "Wawrzynek", article = "Wawrzynka" }
+2 = { name = "Mchy", article = "Mchów" }
+3 = { name = "Myszopłoch kolczasty", article = "Myszopłochu kolczastego" }
+4 = { name = "Śnieżyczka", article = "Śnieżyczki" }
+5 = { name = "Buhaj", article = "Buhaja" }
+6 = { name = "Kalina", article = "Kaliny" }
+7 = { name = "Polyporus", article = "Polyporus" }
+8 = { name = "Wawrzynek wilczełyko", article = "Wawrzynka wilczełyko" }
+9 = { name = "Topola", article = "Topoli" }
+10 = { name = "Topór", article = "Topora" }
+11 = { name = "Ciemiernik", article = "Ciemiernika" }
+12 = { name = "Brokuł", article = "Brokuła" }
+13 = { name = "Wawrzyn szlachetny", article = "Wawrzynu szlachetnego" }
+14 = { name = "Leszczyna południowa", article = "Leszczyny południowej" }
+15 = { name = "Krowa", article = "Krowy" }
+16 = { name = "Bukszpan wieczniezielony", article = "Bukszpanu wieczniezielonego" }
+17 = { name = "Porosty", article = "Porostów" }
+18 = { name = "Cis", article = "Cisa" }
+19 = { name = "Miodunka", article = "Miodunki" }
+20 = { name = "Sierpak", article = "Sierpaka" }
+21 = { name = "Tobołki", article = "Tobołków" }
+22 = { name = "Thymele", article = "Thymele" }
+23 = { name = "Perz", article = "Perzu" }
+24 = { name = "Rdest ptasi", article = "Rdestu ptasiego" }
+25 = { name = "Zającowate", article = "Zającowatych" }
+26 = { name = "Urzet barwierski", article = "Urzetu barwierskiego" }
+27 = { name = "Leszczyna pospolita", article = "Leszczyny pospolitej" }
+28 = { name = "Cyklamen perski", article = "Cyklamenu perskiego" }
+29 = { name = "Glistnik jaskółcze ziele", article = "Glistnika jaskółcze ziele" }
+30 = { name = "Sanie", article = "Sani" }
+
+[ventose]
+1 = { name = "Podbiał pospolity", article = "Podbiału pospolitego" }
+2 = { name = "Dereń", article = "Derenia" }
+3 = { name = "Lak pospolity", article = "Laku pospolitego" }
+4 = { name = "Ligustr", article = "Ligustru" }
+5 = { name = "Kozioł", article = "Kozła" }
+6 = { name = "Kopytnik", article = "Kopytnika" }
+7 = { name = "Szakłak wieczniezielony", article = "Szakłaku wieczniezielonego" }
+8 = { name = "Fiołek", article = "Fiołka" }
+9 = { name = "Wierzba iwa", article = "Wierzby iwy" }
+10 = { name = "Szpadel", article = "Szpadla" }
+11 = { name = "Narcyz", article = "Narcyza" }
+12 = { name = "Wiąz", article = "Wiązu" }
+13 = { name = "Dymnica", article = "Dymnicy" }
+14 = { name = "Stulisz lekarski", article = "Stulisza lekarskiego" }
+15 = { name = "Koza domowa", article = "Kozy domowej" }
+16 = { name = "Szpinak", article = "Szpinaku" }
+17 = { name = "Omieg", article = "Omiegu" }
+18 = { name = "Kurzyślad", article = "Kurzyśladu" }
+19 = { name = "Trybula leśna", article = "Trybuli leśnej" }
+20 = { name = "Lina", article = "Liny" }
+21 = { name = "Mandragora", article = "Mandragory" }
+22 = { name = "Pietruszka zwyczajna", article = "Pietruszki zwyczajnej" }
+23 = { name = "Warzucha", article = "Warzuchy" }
+24 = { name = "Stokrotka pospolita", article = "Stokrotki pospolitej" }
+25 = { name = "Tuńczyki", article = "Tuńczyków" }
+26 = { name = "Mniszek", article = "Mniszka" }
+27 = { name = "Zawilec gajowy", article = "Zawilca gajowego" }
+28 = { name = "Niekropień", article = "Niekropienia" }
+29 = { name = "Jesion", article = "Jesionu" }
+30 = { name = "Kołek", article = "Kołka" }
+
+[germinal]
+1 = { name = "Pierwiosnek", article = "Pierwiosnka" }
+2 = { name = "Platan", article = "Platanu" }
+3 = { name = "Szparag", article = "Szparaga" }
+4 = { name = "Tulipan", article = "Tulipana" }
+5 = { name = "Kura domowa", article = "Kury domowej" }
+6 = { name = "Burak liściowy", article = "Buraka liściowego" }
+7 = { name = "Brzoza", article = "Brzozy" }
+8 = { name = "Narcyz żonkil", article = "Narcyza żonkila" }
+9 = { name = "Olsza", article = "Olszy" }
+10 = { name = "Wylęgarnia", article = "Wylęgarni" }
+11 = { name = "Barwinek", article = "Barwinka" }
+12 = { name = "Grab", article = "Grabu" }
+13 = { name = "Morchella", article = "Morchella" }
+14 = { name = "Buk", article = "Buka" }
+15 = { name = "Pszczoła", article = "Pszczoły" }
+16 = { name = "Sałata", article = "Sałaty" }
+17 = { name = "Modrzew", article = "Modrzewia" }
+18 = { name = "Cykuta", article = "Cykuty" }
+19 = { name = "Rzodkiew", article = "Rzodkwi" }
+20 = { name = "Ul", article = "Ula" }
+21 = { name = "Judaszowiec", article = "Judaszowca" }
+22 = { name = "Sałata rzymska", article = "Sałaty rzymskiej" }
+23 = { name = "Kasztanowiec pospolity", article = "Kasztanowca pospolitego" }
+24 = { name = "Rokietta siewna", article = "Rokietty siewnej" }
+25 = { name = "Gołębiowate", article = "Gołębiowatych" }
+26 = { name = "Lilak pospolity", article = "Lilaka pospolitego" }
+27 = { name = "Zawilec", article = "Zawilca" }
+28 = { name = "Fiołek ogrodowy", article = "Fiołka ogrodowego" }
+29 = { name = "Borówka czarna", article = "Borówki czarnej" }
+30 = { name = "Nóż", article = "Noża" }
+
+[floreal]
+1 = { name = "Róża", article = "Róży" }
+2 = { name = "Dąb", article = "Dębu" }
+3 = { name = "Paprocie", article = "Paproci" }
+4 = { name = "Głóg jednoszyjkowy", article = "Głogu jednoszyjkowego" }
+5 = { name = "Słowik rdzawy", article = "Słowika rdzawego" }
+6 = { name = "Orlik", article = "Orlika" }
+7 = { name = "Konwalia majowa", article = "Konwalii majowej" }
+8 = { name = "Agaricus", article = "Agaricus" }
+9 = { name = "Hiacynt", article = "Hiacyntu" }
+10 = { name = "Grabie", article = "Grabi" }
+11 = { name = "Rabarbar", article = "Rabarbaru" }
+12 = { name = "Sparceta siewna", article = "Sparcety siewnej" }
+13 = { name = "Pszonak", article = "Pszonaka" }
+14 = { name = "Wiciokrzew pospolity", article = "Wiciokrzewu pospolitego" }
+15 = { name = "Jedwabnik morwowy", article = "Jedwabnika morwowego" }
+16 = { name = "Żywokost", article = "Żywokostu" }
+17 = { name = "Krwiściąg mniejszy", article = "Krwiściągu mniejszego" }
+18 = { name = "Smagliczka", article = "Smagliczki" }
+19 = { name = "Łoboda", article = "Łobody" }
+20 = { name = "Graca", article = "Gracy" }
+21 = { name = "Zawciąg", article = "Zawciągu" }
+22 = { name = "Szachownica", article = "Szachownicy" }
+23 = { name = "Ogórecznik", article = "Ogórecznika" }
+24 = { name = "Kozłek", article = "Kozłka" }
+25 = { name = "Karp", article = "Karpia" }
+26 = { name = "Trzmielina", article = "Trzmieliny" }
+27 = { name = "Szczypiorek", article = "Szczypiorku" }
+28 = { name = "Farbownik", article = "Farbownika" }
+29 = { name = "Gorczyca biała", article = "Gorczycy białej" }
+30 = { name = "Kij pasterski", article = "Kija pasterskiego" }
+
+[prairial]
+1 = { name = "Lucerna siewna", article = "Lucerny siewnej" }
+2 = { name = "Liliowiec", article = "Liliowca" }
+3 = { name = "Koniczyna", article = "Koniczyny" }
+4 = { name = "Dzięgiel", article = "Dzięgla" }
+5 = { name = "Kaczki", article = "Kaczek" }
+6 = { name = "Melisa lekarska", article = "Melisy lekarskiej" }
+7 = { name = "Rajgras", article = "Rajgrasu" }
+8 = { name = "Lilia złotogłów", article = "Lilii złotogłowu" }
+9 = { name = "Macierzanka piaskowa", article = "Macierzanki piaskowej" }
+10 = { name = "Kosa", article = "Kosy" }
+11 = { name = "Truskawka", article = "Truskawki" }
+12 = { name = "Bukwica zwyczajna", article = "Bukwicy zwyczajnej" }
+13 = { name = "Groch", article = "Grochu" }
+14 = { name = "Akacja", article = "Akacji" }
+15 = { name = "Przepiórka zwyczajna", article = "Przepiórki zwyczajnej" }
+16 = { name = "Goździk", article = "Goździka" }
+17 = { name = "Bez", article = "Bzu" }
+18 = { name = "Mak", article = "Maku" }
+19 = { name = "Lipa", article = "Lipy" }
+20 = { name = "Widły", article = "Wideł" }
+21 = { name = "Chaber bławatek", article = "Chabra bławatka" }
+22 = { name = "Rumianek pospolity", article = "Rumianku pospolitego" }
+23 = { name = "Wiciokrzew", article = "Wiciokrzewu" }
+24 = { name = "Przytulia", article = "Przytulii" }
+25 = { name = "Lin", article = "Lina" }
+26 = { name = "Jaśmin", article = "Jaśminu" }
+27 = { name = "Werbena", article = "Werbeny" }
+28 = { name = "Macierzanka tymianek", article = "Macierzanki tymianku" }
+29 = { name = "Piwonia", article = "Piwonii" }
+30 = { name = "Fura", article = "Fury" }
+
+[messidor]
+1 = { name = "Żyto", article = "Żyta" }
+2 = { name = "Owies", article = "Owsa" }
+3 = { name = "Cebula zwyczajna", article = "Cebuli zwyczajnej" }
+4 = { name = "Przetacznik", article = "Przetacznika" }
+5 = { name = "Muł", article = "Muła" }
+6 = { name = "Rozmaryn lekarski", article = "Rozmarynu lekarskiego" }
+7 = { name = "Ogórek", article = "Ogórka" }
+8 = { name = "Czosnek askaloński", article = "Czosnku askalońskiego" }
+9 = { name = "Bylica piołun", article = "Bylicy piołunu" }
+10 = { name = "Sierp", article = "Sierpa" }
+11 = { name = "Kolendra siewna", article = "Kolendry siewnej" }
+12 = { name = "Karczoch zwyczajny", article = "Karczocha zwyczajnego" }
+13 = { name = "Lewkonia", article = "Lewkonii" }
+14 = { name = "Lawenda", article = "Lawendy" }
+15 = { name = "Kozica", article = "Kozicy" }
+16 = { name = "Tytoń", article = "Tytoniu" }
+17 = { name = "Porzeczka", article = "Porzeczki" }
+18 = { name = "Groszek", article = "Groszku" }
+19 = { name = "Wiśnia ptasia", article = "Wiśni ptasiej" }
+20 = { name = "Koszar", article = "Koszaru" }
+21 = { name = "Mięta", article = "Mięty" }
+22 = { name = "Kminek", article = "Kminku" }
+23 = { name = "Fasola", article = "Fasoli" }
+24 = { name = "Alkanna", article = "Alkanny" }
+25 = { name = "Perlice", article = "Perlic" }
+26 = { name = "Szałwia", article = "Szałwii" }
+27 = { name = "Czosnek pospolity", article = "Czosnku pospolitego" }
+28 = { name = "Wyka", article = "Wyki" }
+29 = { name = "Pszenica", article = "Pszenicy" }
+30 = { name = "Szałamaja", article = "Szałamai" }
+
+[thermidor]
+1 = { name = "Pszenica orkisz", article = "Pszenicy orkiszu" }
+2 = { name = "Dziewanna drobnokwiatowa", article = "Dziewanny drobnokwiatowej" }
+3 = { name = "Ogórek melon", article = "Ogórka melona" }
+4 = { name = "Życica", article = "Życicy" }
+5 = { name = "Baran", article = "Barana" }
+6 = { name = "Skrzypy", article = "Skrzypów" }
+7 = { name = "Bylica", article = "Bylicy" }
+8 = { name = "Krokosz", article = "Krokosza" }
+9 = { name = "Jeżyna", article = "Jeżyny" }
+10 = { name = "Konewka", article = "Konewki" }
+11 = { name = "Proso", article = "Prosa" }
+12 = { name = "Soliród", article = "Solirodu" }
+13 = { name = "Morela", article = "Moreli" }
+14 = { name = "Bazylia", article = "Bazylii" }
+15 = { name = "Owca domowa", article = "Owcy domowej" }
+16 = { name = "Prawoślaz lekarski", article = "Prawoślazu lekarskiego" }
+17 = { name = "Len", article = "Lnu" }
+18 = { name = "Migdałowiec pospolity", article = "Migdałowca pospolitego" }
+19 = { name = "Goryczka", article = "Goryczki" }
+20 = { name = "Śluza wodna", article = "Śluzy wodnej" }
+21 = { name = "Dziewięćsił", article = "Dziewięćsiłu" }
+22 = { name = "Kapary cierniste", article = "Kaparów ciernistych" }
+23 = { name = "Soczewica jadalna", article = "Soczewicy jadalnej" }
+24 = { name = "Oman", article = "Omanu" }
+25 = { name = "Wydry", article = "Wydr" }
+26 = { name = "Mirt", article = "Mirtu" }
+27 = { name = "Kapusta rzepak", article = "Kapusty rzepaku" }
+28 = { name = "Łubin", article = "Łubinu" }
+29 = { name = "Bawełna", article = "Bawełny" }
+30 = { name = "Młyn zbożowy", article = "Młyna zbożowego" }
+
+[fructidor]
+1 = { name = "Śliwa domowa", article = "Śliwy domowej" }
+2 = { name = "Proso zwyczajne", article = "Prosa zwyczajnego" }
+3 = { name = "Lycoperdon", article = "Lycoperdon" }
+4 = { name = "Jęczmień żytni", article = "Jęczmienia żytniego" }
+5 = { name = "Łososiowate", article = "Łososiowatych" }
+6 = { name = "Tuberoza", article = "Tuberozy" }
+7 = { name = "Jęczmień dwurzędowy", article = "Jęczmienia dwurzędowego" }
+8 = { name = "Toina", article = "Toiny" }
+9 = { name = "Lukrecja", article = "Lukrecji" }
+10 = { name = "Drabina", article = "Drabiny" }
+11 = { name = "Arbuz zwyczajny", article = "Arbuza zwyczajnego" }
+12 = { name = "Fenkuł włoski", article = "Fenkułu włoskiego" }
+13 = { name = "Berberys zwyczajny", article = "Berberysu zwyczajnego" }
+14 = { name = "Orzech", article = "Orzecha" }
+15 = { name = "Pstrąg", article = "Pstrąga" }
+16 = { name = "Cytryna zwyczajna", article = "Cytryny zwyczajnej" }
+17 = { name = "Szczeć", article = "Szczeci" }
+18 = { name = "Szakłak pospolity", article = "Szakłaku pospolitego" }
+19 = { name = "Aksamitka", article = "Aksamitki" }
+20 = { name = "Kosz", article = "Kosza" }
+21 = { name = "Róża dzika", article = "Róży dzikiej" }
+22 = { name = "Orzech laskowy", article = "Orzecha laskowego" }
+23 = { name = "Chmiel", article = "Chmielu" }
+24 = { name = "Sorgo", article = "Sorga" }
+25 = { name = "Rakowate", article = "Rakowatych" }
+26 = { name = "Pomarańcza gorzka", article = "Pomarańczy gorzkiej" }
+27 = { name = "Nawłoć pospolita", article = "Nawłoci pospolitej" }
+28 = { name = "Kukurydza zwyczajna", article = "Kukurydzy zwyczajnej" }
+29 = { name = "Kasztan", article = "Kasztana" }
+30 = { name = "Kosz", article = "Kosza" }
+
+[sansculotides]
+1 = { name = "Cnota", article = "Cnoty" }
+2 = { name = "Talent", article = "Talentu" }
+3 = { name = "Praca", article = "Pracy" }
+4 = { name = "Opinia", article = "Opinii" }
+5 = { name = "Nagrody", article = "Nagród" }
+6 = { name = "Rewolucja", article = "Rewolucji" }
