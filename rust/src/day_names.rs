@@ -469,7 +469,7 @@ pub fn day_name_with_article(month: Month, num: i64) -> &'static str {
             21 => "de la Bacchante",
             22 => "de l’Azerole",
             23 => "de la Garance",
-            24 => "de la Orange",
+            24 => "de l’Orange",
             25 => "du Faisan",
             26 => "de la Pistache",
             27 => "de la Macjonc",
@@ -528,7 +528,7 @@ pub fn day_name_with_article(month: Month, num: i64) -> &'static str {
             14 => "du Grès",
             15 => "du Lapin",
             16 => "du Silex",
-            17 => "du Marne",
+            17 => "de la Marne",
             18 => "de la Pierre à chaux",
             19 => "du Marbre",
             20 => "du Van",
@@ -817,5 +817,28 @@ pub fn day_name_with_article(month: Month, num: i64) -> &'static str {
             6 => "de la Révolution",
             _ => panic!("Invalid month number: {}", num),
         },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn article_forms_follow_french_grammar() {
+        // Vowel at the start of the name: elision.
+        assert_eq!(day_name(Brumaire, 24), "Orange");
+        assert_eq!(day_name_with_article(Brumaire, 24), "de l’Orange");
+        // "Marne" is a feminine noun.
+        assert_eq!(day_name(Nivôse, 17), "Marne");
+        assert_eq!(day_name_with_article(Nivôse, 17), "de la Marne");
+    }
+
+    #[test]
+    fn disputed_names_follow_the_1793_printed_calendar() {
+        assert_eq!(day_name(Messidor, 13), "Giroflée");
+        assert_eq!(day_name_with_article(Messidor, 13), "de la Giroflée");
+        assert_eq!(day_name(Floréal, 14), "Chamérisier");
+        assert_eq!(day_name_with_article(Floréal, 14), "du Chamérisier");
     }
 }
