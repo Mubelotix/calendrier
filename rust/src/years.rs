@@ -145,66 +145,35 @@ fn test_year_start() {
 mod franciade_tests {
     use crate::{Date, DateTime};
 
-    /// Returns the franciade number (starting from 1) of the first day of `year`, for `Date`.
     fn date_franciade(year: i64) -> (i64, i64) {
         let date = Date::from_ymd(year, 1, 1);
         (date.franciade0(), date.franciade())
     }
 
-    /// Returns the franciade number (starting from 1) of the first day of `year`, for `DateTime`.
     fn datetime_franciade(year: i64) -> (i64, i64) {
         let datetime = DateTime::from_ymd(year, 1, 1);
         (datetime.franciade0(), datetime.franciade())
     }
 
     #[test]
-    fn date_and_datetime_agree() {
-        for year in (-2000..=2000).filter(|year| *year != 0) {
-            assert_eq!(
-                date_franciade(year),
-                datetime_franciade(year),
-                "year {year}"
-            );
-        }
-    }
-
-    #[test]
-    fn positive_years() {
-        for (year, franciade) in [
-            (1, 1),
-            (2, 1),
-            (3, 1),
-            (4, 2),
-            (5, 2),
-            (6, 2),
-            (7, 2),
-            (8, 3),
-            (11, 3),
-            (12, 4),
-        ] {
-            assert_eq!(
-                date_franciade(year),
-                (franciade - 1, franciade),
-                "year {year}"
-            );
-            assert_eq!(
-                datetime_franciade(year),
-                (franciade - 1, franciade),
-                "year {year}"
-            );
-        }
-    }
-
-    #[test]
-    fn negative_years() {
-        // (year, franciade0, franciade)
+    fn known_franciades() {
         for (year, franciade0, franciade) in [
-            (-1, 0, 1),
-            (-2, -1, -1),
-            (-5, -1, -1),
-            (-6, -2, -2),
-            (-9, -2, -2),
             (-10, -3, -3),
+            (-9, -2, -2),
+            (-6, -2, -2),
+            (-5, -1, -1),
+            (-2, -1, -1),
+            (-1, 0, 1),
+            (1, 0, 1),
+            (2, 0, 1),
+            (3, 0, 1),
+            (4, 1, 2),
+            (5, 1, 2),
+            (6, 1, 2),
+            (7, 1, 2),
+            (8, 2, 3),
+            (11, 2, 3),
+            (12, 3, 4),
         ] {
             assert_eq!(date_franciade(year), (franciade0, franciade), "year {year}");
             assert_eq!(
@@ -228,7 +197,11 @@ mod franciade_tests {
         // Years in chronological order. Year 0 does not exist.
         let franciades: Vec<i64> = (-2001..=2000)
             .filter(|year| *year != 0)
-            .map(|year| date_franciade(year).0)
+            .map(|year| {
+                let franciade = date_franciade(year);
+                assert_eq!(franciade, datetime_franciade(year), "year {year}");
+                franciade.0
+            })
             .collect();
         let mut count = 1;
         for pair in franciades.windows(2) {
