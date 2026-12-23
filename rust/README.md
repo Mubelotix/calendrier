@@ -40,6 +40,27 @@ let ts_unix = ts.to_unix(); // Convert to unix timestamp
 assert_eq!(ts_unix, -5594228280);
 ```
 
+## Day names in other languages
+
+Each day of the calendar has a name, such as "Raisin" (grape). The `i18n` feature gives these names in other languages, for a locale that you choose at each call. Each language has its own feature, so your binary only contains the languages that you enable:
+
+| Feature   | Language |
+| --------- | -------- |
+| `i18n`    | French only |
+| `i18n-en` | English |
+
+```rust
+use calendrier::*;
+
+let date = DateTime::from_ymd(1, 1, 1);
+assert_eq!(date.day_name_in("en"), "Grape");
+assert_eq!(date.day_name_with_article_in("en-GB"), "of the Grape"); // As in "Day of the Grape"
+assert_eq!(date.day_name_in("fr"), "Raisin");
+assert_eq!(date.day_name_in("tlh"), "Raisin"); // Languages that are not enabled fall back to French
+```
+
+Each file in [`locales/`](locales) names its sources. Most names come from the Wikipedia article of the language. When that article translates a name that differs from the French name of this crate, the file uses the plant or object that Romme describes in the *Annuaire du cultivateur* (1794), and lists these days in its header.
+
 ## Calendar specification
 
 > Article premier.
