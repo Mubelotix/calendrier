@@ -1,0 +1,4 @@
+# French. The day names are in `src/day_names.rs`, so this file only
+# identifies the locale: `day_name_in` reads the `locale` key to know which
+# embedded locale a tag resolves to.
+locale = "fr"
