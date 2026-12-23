@@ -22,4 +22,5 @@ solar = []
 chrono = "0.4.44"
 
 [build-dependencies]
-chrono = "0.4.44"
+# The build script only converts dates. It needs no clock and no time zones.
+chrono = { version = "0.4.44", default-features = false }
