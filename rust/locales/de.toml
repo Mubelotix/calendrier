@@ -1,0 +1,460 @@
+# German names of the days, used by the `i18n-de` feature.
+#
+# Source: the table "Tagesnamen" of each month article of the German Wikipedia:
+# https://de.wikipedia.org/wiki/Vend%C3%A9miaire
+# https://de.wikipedia.org/wiki/Brumaire
+# https://de.wikipedia.org/wiki/Frimaire
+# https://de.wikipedia.org/wiki/Niv%C3%B4se
+# https://de.wikipedia.org/wiki/Pluvi%C3%B4se
+# https://de.wikipedia.org/wiki/Vent%C3%B4se
+# https://de.wikipedia.org/wiki/Germinal_(Monat)
+# https://de.wikipedia.org/wiki/Flor%C3%A9al
+# https://de.wikipedia.org/wiki/Prairial
+# https://de.wikipedia.org/wiki/Messidor
+# https://de.wikipedia.org/wiki/Thermidor
+# https://de.wikipedia.org/wiki/Fructidor
+# and the list of complementary days (Sansculotides, "Übergangstage") in
+# https://de.wikipedia.org/wiki/Franz%C3%B6sischer_Revolutionskalender
+#
+# Rules:
+# - `name` is the German name that the source gives, written like a German
+#   noun. A few names are plural in the source, such as "Alraunen". When the
+#   source gives a second name for a day, this is the original proposal of
+#   Fabre d'Eglantine. `name` is the first name, the adopted one.
+# - `article` is the form that follows "Tag" in "Tag der Traube": the genitive
+#   with its article. It has the role of the French "du Raisin". Masculine and
+#   neuter nouns take "des" and the ending -s or -es, feminine nouns and plurals
+#   take "der".
+# - The source gives no German word for the 24th day of Brumaire: it only links
+#   the fruit, "Orange". `name` is that word.
+# - The source gives the Latin name "asarum baccharis" for the 21st day of
+#   Brumaire. `name` keeps it, with a capital letter.
+# - The source gives "Anemone/Flieder" for the 26th and "Flieder/Anemone" for the
+#   27th day of Germinal. The order follows the French names of the crate:
+#   Flieder (lilac) for the 26th day and Anemone for the 27th day.
+#
+# Exceptions: these days do not use the name of the source, because the
+# source translates a different French word or a different plant. Romme,
+# "Annuaire du cultivateur" (1794), describes the plant or the tool of each
+# day: https://archive.org/details/annuaireducultiv00romm
+# - Brumaire 6 (Héliotrope): "Vanilleblume" (Heliotropium arborescens,
+#   Wikidata Q159153). Romme describes a shrub from Peru with the odour of
+#   vanilla. The source gives "Sonnenblume", the sunflower of Vendémiaire 19.
+# - Brumaire 29 (Cormier): "Speierling" (Sorbus domestica, Wikidata Q159558).
+#   Romme gives "Sorbier domestique". The source gives "Vogelbeere", a
+#   different Sorbus.
+# - Frimaire 20 (Hoyau): "Haue", from the French Wiktionary entry "hoyau".
+#   Romme describes a hoe. The source gives "Axt", an axe.
+# - Frimaire 26 (Pignon): "Pinienkern" (Wikidata Q212933). Romme describes the
+#   seed of the stone pine. The source gives "Pinienzapfen", the cone.
+# - Frimaire 27 (Liège): "Kork" (Wikidata Q49444). Romme describes the bark.
+#   The source gives "Korkeiche", the tree.
+# - Nivôse 20 (Van): "Schwinge" (Wikidata Q111280058). Romme describes a
+#   wicker basket that cleans the grain. The source gives "Pferdewagen".
+# - Ventôse 3 (Violier) and Messidor 13 (Giroflée): Romme describes the
+#   Violier as the "Giroflée jaune", the wallflower, and the Giroflée as a
+#   garden plant with white, red or violet flowers, the stock. Ventôse 3 is
+#   "Goldlack" (Erysimum cheiri, Wikidata Q159370), the same name as Floréal
+#   13 (Bâton-d'or), a variety of this plant. Messidor 13 is "Levkoje"
+#   (Matthiola, Wikidata Q27961). The source gives "Levkoje" for Ventôse 3
+#   and "Gewürznelke" (clove) for "Girofle", a later spelling.
+# - Thermidor 11 (Panic): "Kolbenhirse" (Setaria italica, Wikidata Q161211),
+#   as in the English names. The source reads "Panis" and gives "Mannstreu",
+#   a different plant.
+# - Fructidor 8 (Apocyn): "Hundsgift" (Apocynum, Wikidata Q133242). The
+#   source gives "Hundswürger", a different genus.
+
+# The tag of this file, see `fr.toml`.
+locale = "de"
+
+[vendemiaire]
+1 = { name = "Traube", article = "der Traube" }
+2 = { name = "Safran", article = "des Safrans" }
+3 = { name = "Kastanie", article = "der Kastanie" }
+4 = { name = "Herbstzeitlose", article = "der Herbstzeitlose" }
+5 = { name = "Pferd", article = "des Pferdes" }
+6 = { name = "Springkraut", article = "des Springkrauts" }
+7 = { name = "Karotte", article = "der Karotte" }
+8 = { name = "Amarant", article = "des Amarants" }
+9 = { name = "Pastinake", article = "der Pastinake" }
+10 = { name = "Bottich", article = "des Bottichs" }
+11 = { name = "Kartoffel", article = "der Kartoffel" }
+12 = { name = "Strohblume", article = "der Strohblume" }
+13 = { name = "Riesen-Kürbis", article = "des Riesen-Kürbisses" }
+14 = { name = "Reseda", article = "der Reseda" }
+15 = { name = "Esel", article = "des Esels" }
+16 = { name = "Wunderblume", article = "der Wunderblume" }
+17 = { name = "Kürbis", article = "des Kürbisses" }
+18 = { name = "Buchweizen", article = "des Buchweizens" }
+19 = { name = "Sonnenblume", article = "der Sonnenblume" }
+20 = { name = "Kelter", article = "der Kelter" }
+21 = { name = "Hanf", article = "des Hanfs" }
+22 = { name = "Pfirsich", article = "des Pfirsichs" }
+23 = { name = "Speiserübe", article = "der Speiserübe" }
+24 = { name = "Amaryllis", article = "der Amaryllis" }
+25 = { name = "Rind", article = "des Rindes" }
+26 = { name = "Aubergine", article = "der Aubergine" }
+27 = { name = "Paprika", article = "des Paprikas" }
+28 = { name = "Tomate", article = "der Tomate" }
+29 = { name = "Gerste", article = "der Gerste" }
+30 = { name = "Fass", article = "des Fasses" }
+
+[brumaire]
+1 = { name = "Apfel", article = "des Apfels" }
+2 = { name = "Sellerie", article = "des Selleries" }
+3 = { name = "Birne", article = "der Birne" }
+4 = { name = "Runkelrübe", article = "der Runkelrübe" }
+5 = { name = "Gans", article = "der Gans" }
+6 = { name = "Vanilleblume", article = "der Vanilleblume" }
+7 = { name = "Feige", article = "der Feige" }
+8 = { name = "Schwarzwurzel", article = "der Schwarzwurzel" }
+9 = { name = "Elsbeere", article = "der Elsbeere" }
+10 = { name = "Pflug", article = "des Pfluges" }
+11 = { name = "Wiesen-Bocksbart", article = "des Wiesen-Bocksbarts" }
+12 = { name = "Wassernuss", article = "der Wassernuss" }
+13 = { name = "Erdartischocke", article = "der Erdartischocke" }
+14 = { name = "Endivie", article = "der Endivie" }
+15 = { name = "Truthahn", article = "des Truthahns" }
+16 = { name = "Zuckerwurz", article = "der Zuckerwurz" }
+17 = { name = "Kresse", article = "der Kresse" }
+18 = { name = "Bleiwurz", article = "der Bleiwurz" }
+19 = { name = "Granatapfel", article = "des Granatapfels" }
+20 = { name = "Egge", article = "der Egge" }
+21 = { name = "Asarum baccharis", article = "des Asarum baccharis" }
+22 = { name = "Welsche Mispel", article = "der Welschen Mispel" }
+23 = { name = "Krapp", article = "des Krapps" }
+24 = { name = "Orange", article = "der Orange" }
+25 = { name = "Fasan", article = "des Fasans" }
+26 = { name = "Pistazie", article = "der Pistazie" }
+27 = { name = "Platterbse", article = "der Platterbse" }
+28 = { name = "Quitte", article = "der Quitte" }
+29 = { name = "Speierling", article = "des Speierlings" }
+30 = { name = "Walze", article = "der Walze" }
+
+[frimaire]
+1 = { name = "Rapunzel", article = "der Rapunzel" }
+2 = { name = "Steckrübe", article = "der Steckrübe" }
+3 = { name = "Zichorie", article = "der Zichorie" }
+4 = { name = "Mispel", article = "der Mispel" }
+5 = { name = "Schwein", article = "des Schweins" }
+6 = { name = "Feldsalat", article = "des Feldsalats" }
+7 = { name = "Blumenkohl", article = "des Blumenkohls" }
+8 = { name = "Honig", article = "des Honigs" }
+9 = { name = "Wacholder", article = "des Wacholders" }
+10 = { name = "Hacke", article = "der Hacke" }
+11 = { name = "Wachs", article = "des Wachses" }
+12 = { name = "Meerrettich", article = "des Meerrettichs" }
+13 = { name = "Zeder", article = "der Zeder" }
+14 = { name = "Tanne", article = "der Tanne" }
+15 = { name = "Reh", article = "des Rehs" }
+16 = { name = "Stechginster", article = "des Stechginsters" }
+17 = { name = "Zypresse", article = "der Zypresse" }
+18 = { name = "Efeu", article = "des Efeus" }
+19 = { name = "Sadebaum", article = "des Sadebaums" }
+20 = { name = "Haue", article = "der Haue" }
+21 = { name = "Zuckerahorn", article = "des Zuckerahorns" }
+22 = { name = "Heidekraut", article = "des Heidekrauts" }
+23 = { name = "Schilfrohr", article = "des Schilfrohrs" }
+24 = { name = "Sauerampfer", article = "des Sauerampfers" }
+25 = { name = "Grille", article = "der Grille" }
+26 = { name = "Pinienkern", article = "des Pinienkerns" }
+27 = { name = "Kork", article = "des Korks" }
+28 = { name = "Trüffel", article = "der Trüffel" }
+29 = { name = "Olive", article = "der Olive" }
+30 = { name = "Schaufel", article = "der Schaufel" }
+
+[nivose]
+1 = { name = "Torf", article = "des Torfs" }
+2 = { name = "Kohle", article = "der Kohle" }
+3 = { name = "Asphalt", article = "des Asphalts" }
+4 = { name = "Schwefel", article = "des Schwefels" }
+5 = { name = "Hund", article = "des Hundes" }
+6 = { name = "Lava", article = "der Lava" }
+7 = { name = "Humus", article = "des Humus" }
+8 = { name = "Dung", article = "des Dungs" }
+9 = { name = "Salpeter", article = "des Salpeters" }
+10 = { name = "Dreschflegel", article = "des Dreschflegels" }
+11 = { name = "Granit", article = "des Granits" }
+12 = { name = "Tonerde", article = "der Tonerde" }
+13 = { name = "Schiefer", article = "des Schiefers" }
+14 = { name = "Sandstein", article = "des Sandsteins" }
+15 = { name = "Kaninchen", article = "des Kaninchens" }
+16 = { name = "Feuerstein", article = "des Feuersteins" }
+17 = { name = "Mergel", article = "des Mergels" }
+18 = { name = "Kalkstein", article = "des Kalksteins" }
+19 = { name = "Marmor", article = "des Marmors" }
+20 = { name = "Schwinge", article = "der Schwinge" }
+21 = { name = "Gips", article = "des Gipses" }
+22 = { name = "Salz", article = "des Salzes" }
+23 = { name = "Eisen", article = "des Eisens" }
+24 = { name = "Kupfer", article = "des Kupfers" }
+25 = { name = "Katze", article = "der Katze" }
+26 = { name = "Zinn", article = "des Zinns" }
+27 = { name = "Blei", article = "des Bleis" }
+28 = { name = "Zink", article = "des Zinks" }
+29 = { name = "Quecksilber", article = "des Quecksilbers" }
+30 = { name = "Kornsieb", article = "des Kornsiebs" }
+
+[pluviose]
+1 = { name = "Lorbeer-Seidelbast", article = "des Lorbeer-Seidelbasts" }
+2 = { name = "Moos", article = "des Mooses" }
+3 = { name = "Mäusedorn", article = "des Mäusedorns" }
+4 = { name = "Schneeglöckchen", article = "des Schneeglöckchens" }
+5 = { name = "Stier", article = "des Stiers" }
+6 = { name = "Lorbeerblättriger Schneeball", article = "des Lorbeerblättrigen Schneeballs" }
+7 = { name = "Zunderschwamm", article = "des Zunderschwamms" }
+8 = { name = "Seidelbast", article = "des Seidelbasts" }
+9 = { name = "Pappel", article = "der Pappel" }
+10 = { name = "Beil", article = "des Beils" }
+11 = { name = "Nieswurz", article = "der Nieswurz" }
+12 = { name = "Brokkoli", article = "des Brokkolis" }
+13 = { name = "Lorbeer", article = "des Lorbeers" }
+14 = { name = "Lambertshasel", article = "der Lambertshasel" }
+15 = { name = "Kuh", article = "der Kuh" }
+16 = { name = "Buchsbaum", article = "des Buchsbaums" }
+17 = { name = "Flechte", article = "der Flechte" }
+18 = { name = "Eibe", article = "der Eibe" }
+19 = { name = "Lungenkraut", article = "des Lungenkrauts" }
+20 = { name = "Gartenmesser", article = "des Gartenmessers" }
+21 = { name = "Hellerkraut", article = "des Hellerkrauts" }
+22 = { name = "Daphne", article = "der Daphne" }
+23 = { name = "Quecke", article = "der Quecke" }
+24 = { name = "Wegtritt", article = "des Wegtritts" }
+25 = { name = "Hase", article = "des Hasen" }
+26 = { name = "Färberwaid", article = "des Färberwaids" }
+27 = { name = "Haselstaude", article = "der Haselstaude" }
+28 = { name = "Alpenveilchen", article = "des Alpenveilchens" }
+29 = { name = "Schöllkraut", article = "des Schöllkrauts" }
+30 = { name = "Schlitten", article = "des Schlittens" }
+
+[ventose]
+1 = { name = "Huflattich", article = "des Huflattichs" }
+2 = { name = "Kornelkirsche", article = "der Kornelkirsche" }
+3 = { name = "Goldlack", article = "des Goldlacks" }
+4 = { name = "Liguster", article = "des Ligusters" }
+5 = { name = "Ziegenbock", article = "des Ziegenbocks" }
+6 = { name = "Haselwurz", article = "der Haselwurz" }
+7 = { name = "Kreuzdorn", article = "des Kreuzdorns" }
+8 = { name = "Veilchen", article = "des Veilchens" }
+9 = { name = "Weide", article = "der Weide" }
+10 = { name = "Spaten", article = "des Spatens" }
+11 = { name = "Narzisse", article = "der Narzisse" }
+12 = { name = "Ulme", article = "der Ulme" }
+13 = { name = "Erdrauch", article = "des Erdrauchs" }
+14 = { name = "Wegrauke", article = "der Wegrauke" }
+15 = { name = "Ziege", article = "der Ziege" }
+16 = { name = "Spinat", article = "des Spinats" }
+17 = { name = "Gemswurz", article = "der Gemswurz" }
+18 = { name = "Vogelkraut", article = "des Vogelkrauts" }
+19 = { name = "Kerbel", article = "des Kerbels" }
+20 = { name = "Messschnur", article = "der Messschnur" }
+21 = { name = "Alraunen", article = "der Alraunen" }
+22 = { name = "Petersilie", article = "der Petersilie" }
+23 = { name = "Löffelkraut", article = "des Löffelkrauts" }
+24 = { name = "Gänseblümchen", article = "des Gänseblümchens" }
+25 = { name = "Thunfisch", article = "des Thunfischs" }
+26 = { name = "Löwenzahn", article = "des Löwenzahns" }
+27 = { name = "Wald-Anemone", article = "der Wald-Anemone" }
+28 = { name = "Frauenhaar", article = "des Frauenhaars" }
+29 = { name = "Esche", article = "der Esche" }
+30 = { name = "Grabstock", article = "des Grabstocks" }
+
+[germinal]
+1 = { name = "Schlüsselblume", article = "der Schlüsselblume" }
+2 = { name = "Platane", article = "der Platane" }
+3 = { name = "Spargel", article = "des Spargels" }
+4 = { name = "Tulpe", article = "der Tulpe" }
+5 = { name = "Huhn", article = "des Huhns" }
+6 = { name = "Mangold", article = "des Mangolds" }
+7 = { name = "Birke", article = "der Birke" }
+8 = { name = "Osterglocke", article = "der Osterglocke" }
+9 = { name = "Erle", article = "der Erle" }
+10 = { name = "Brutstätte", article = "der Brutstätte" }
+11 = { name = "Immergrün", article = "des Immergrüns" }
+12 = { name = "Hainbuche", article = "der Hainbuche" }
+13 = { name = "Morchel", article = "der Morchel" }
+14 = { name = "Buche", article = "der Buche" }
+15 = { name = "Biene", article = "der Biene" }
+16 = { name = "Kopfsalat", article = "des Kopfsalats" }
+17 = { name = "Lärche", article = "der Lärche" }
+18 = { name = "Hundspetersilie", article = "der Hundspetersilie" }
+19 = { name = "Radieschen", article = "des Radieschens" }
+20 = { name = "Bienenstock", article = "des Bienenstocks" }
+21 = { name = "Judasbaum", article = "des Judasbaums" }
+22 = { name = "Römersalat", article = "des Römersalats" }
+23 = { name = "Rosskastanie", article = "der Rosskastanie" }
+24 = { name = "Senfrauke", article = "der Senfrauke" }
+25 = { name = "Taube", article = "der Taube" }
+26 = { name = "Flieder", article = "des Flieders" }
+27 = { name = "Anemone", article = "der Anemone" }
+28 = { name = "Stiefmütterchen", article = "des Stiefmütterchens" }
+29 = { name = "Heidelbeere", article = "der Heidelbeere" }
+30 = { name = "Pfropfmesser", article = "des Pfropfmessers" }
+
+[floreal]
+1 = { name = "Rose", article = "der Rose" }
+2 = { name = "Eiche", article = "der Eiche" }
+3 = { name = "Farn", article = "des Farns" }
+4 = { name = "Hagedorn", article = "des Hagedorns" }
+5 = { name = "Nachtigall", article = "der Nachtigall" }
+6 = { name = "Akelei", article = "der Akelei" }
+7 = { name = "Maiglöckchen", article = "des Maiglöckchens" }
+8 = { name = "Champignon", article = "des Champignons" }
+9 = { name = "Hyazinthe", article = "der Hyazinthe" }
+10 = { name = "Harke", article = "der Harke" }
+11 = { name = "Rhabarber", article = "des Rhabarbers" }
+12 = { name = "Süßklee", article = "des Süßklees" }
+13 = { name = "Goldlack", article = "des Goldlacks" }
+14 = { name = "Heckenkirsche", article = "der Heckenkirsche" }
+15 = { name = "Seidenraupe", article = "der Seidenraupe" }
+16 = { name = "Schwarzwurz", article = "der Schwarzwurz" }
+17 = { name = "Bibernelle", article = "der Bibernelle" }
+18 = { name = "Felsensteinkraut", article = "des Felsensteinkrauts" }
+19 = { name = "Gartenmelde", article = "der Gartenmelde" }
+20 = { name = "Jäthacke", article = "der Jäthacke" }
+21 = { name = "Meerlavendel", article = "des Meerlavendels" }
+22 = { name = "Schachblume", article = "der Schachblume" }
+23 = { name = "Borretsch", article = "des Borretschs" }
+24 = { name = "Baldrian", article = "des Baldrians" }
+25 = { name = "Karpfen", article = "des Karpfens" }
+26 = { name = "Pfaffenhütchen", article = "des Pfaffenhütchens" }
+27 = { name = "Schnittlauch", article = "des Schnittlauchs" }
+28 = { name = "Ochsenzunge", article = "der Ochsenzunge" }
+29 = { name = "Ackersenf", article = "des Ackersenfs" }
+30 = { name = "Hirtenstab", article = "des Hirtenstabs" }
+
+[prairial]
+1 = { name = "Luzerne", article = "der Luzerne" }
+2 = { name = "Taglilie", article = "der Taglilie" }
+3 = { name = "Klee", article = "des Klees" }
+4 = { name = "Engelwurz", article = "der Engelwurz" }
+5 = { name = "Ente", article = "der Ente" }
+6 = { name = "Melisse", article = "der Melisse" }
+7 = { name = "Glatthafer", article = "des Glatthafers" }
+8 = { name = "Türkenbund", article = "des Türkenbunds" }
+9 = { name = "Quendel", article = "des Quendels" }
+10 = { name = "Sense", article = "der Sense" }
+11 = { name = "Erdbeere", article = "der Erdbeere" }
+12 = { name = "Betonie", article = "der Betonie" }
+13 = { name = "Erbse", article = "der Erbse" }
+14 = { name = "Akazien", article = "der Akazien" }
+15 = { name = "Wachtel", article = "der Wachtel" }
+16 = { name = "Nelke", article = "der Nelke" }
+17 = { name = "Holunder", article = "des Holunders" }
+18 = { name = "Mohn", article = "des Mohns" }
+19 = { name = "Linde", article = "der Linde" }
+20 = { name = "Heugabel", article = "der Heugabel" }
+21 = { name = "Kornblume", article = "der Kornblume" }
+22 = { name = "Kamille", article = "der Kamille" }
+23 = { name = "Geißblatt", article = "des Geißblatts" }
+24 = { name = "Labkraut", article = "des Labkrauts" }
+25 = { name = "Schleie", article = "der Schleie" }
+26 = { name = "Jasmin", article = "des Jasmins" }
+27 = { name = "Eisenkraut", article = "des Eisenkrauts" }
+28 = { name = "Thymian", article = "des Thymians" }
+29 = { name = "Pfingstrose", article = "der Pfingstrose" }
+30 = { name = "Wagen", article = "des Wagens" }
+
+[messidor]
+1 = { name = "Roggen", article = "des Roggens" }
+2 = { name = "Hafer", article = "des Hafers" }
+3 = { name = "Zwiebel", article = "der Zwiebel" }
+4 = { name = "Ehrenpreis", article = "des Ehrenpreises" }
+5 = { name = "Maultier", article = "des Maultiers" }
+6 = { name = "Rosmarin", article = "des Rosmarins" }
+7 = { name = "Gurke", article = "der Gurke" }
+8 = { name = "Schalotten", article = "der Schalotten" }
+9 = { name = "Wermut", article = "des Wermuts" }
+10 = { name = "Sichel", article = "der Sichel" }
+11 = { name = "Koriander", article = "des Korianders" }
+12 = { name = "Artischocke", article = "der Artischocke" }
+13 = { name = "Levkoje", article = "der Levkoje" }
+14 = { name = "Lavendel", article = "des Lavendels" }
+15 = { name = "Gemse", article = "der Gemse" }
+16 = { name = "Tabak", article = "des Tabaks" }
+17 = { name = "Johannisbeere", article = "der Johannisbeere" }
+18 = { name = "Platterbse", article = "der Platterbse" }
+19 = { name = "Kirsche", article = "der Kirsche" }
+20 = { name = "Pferch", article = "des Pferchs" }
+21 = { name = "Minze", article = "der Minze" }
+22 = { name = "Kreuzkümmel", article = "des Kreuzkümmels" }
+23 = { name = "Bohnen", article = "der Bohnen" }
+24 = { name = "Schminkwurz", article = "der Schminkwurz" }
+25 = { name = "Perlhuhn", article = "des Perlhuhns" }
+26 = { name = "Salbei", article = "des Salbeis" }
+27 = { name = "Knoblauch", article = "des Knoblauchs" }
+28 = { name = "Wicke", article = "der Wicke" }
+29 = { name = "Weizen", article = "des Weizens" }
+30 = { name = "Schalmei", article = "der Schalmei" }
+
+[thermidor]
+1 = { name = "Dinkel", article = "des Dinkels" }
+2 = { name = "Königskerze", article = "der Königskerze" }
+3 = { name = "Melone", article = "der Melone" }
+4 = { name = "Weidelgras", article = "des Weidelgrases" }
+5 = { name = "Widder", article = "des Widders" }
+6 = { name = "Schachtelhalm", article = "des Schachtelhalms" }
+7 = { name = "Beifuß", article = "des Beifußes" }
+8 = { name = "Färberdistel", article = "der Färberdistel" }
+9 = { name = "Brombeere", article = "der Brombeere" }
+10 = { name = "Gießkanne", article = "der Gießkanne" }
+11 = { name = "Kolbenhirse", article = "der Kolbenhirse" }
+12 = { name = "Queller", article = "des Quellers" }
+13 = { name = "Aprikose", article = "der Aprikose" }
+14 = { name = "Basilikum", article = "des Basilikums" }
+15 = { name = "Schaf", article = "des Schafs" }
+16 = { name = "Eibisch", article = "des Eibischs" }
+17 = { name = "Flachs", article = "des Flachses" }
+18 = { name = "Mandel", article = "der Mandel" }
+19 = { name = "Enzian", article = "des Enzians" }
+20 = { name = "Schleuse", article = "der Schleuse" }
+21 = { name = "Silberdistel", article = "der Silberdistel" }
+22 = { name = "Kapernstrauch", article = "des Kapernstrauchs" }
+23 = { name = "Linse", article = "der Linse" }
+24 = { name = "Alant", article = "des Alants" }
+25 = { name = "Otter", article = "des Otters" }
+26 = { name = "Myrte", article = "der Myrte" }
+27 = { name = "Raps", article = "des Rapses" }
+28 = { name = "Lupine", article = "der Lupine" }
+29 = { name = "Baumwolle", article = "der Baumwolle" }
+30 = { name = "Mühle", article = "der Mühle" }
+
+[fructidor]
+1 = { name = "Pflaume", article = "der Pflaume" }
+2 = { name = "Hirse", article = "der Hirse" }
+3 = { name = "Stäubling", article = "des Stäublings" }
+4 = { name = "Futtergerste", article = "der Futtergerste" }
+5 = { name = "Lachs", article = "des Lachses" }
+6 = { name = "Tuberose", article = "der Tuberose" }
+7 = { name = "Wintergerste", article = "der Wintergerste" }
+8 = { name = "Hundsgift", article = "des Hundsgifts" }
+9 = { name = "Lakritze", article = "der Lakritze" }
+10 = { name = "Leiter", article = "der Leiter" }
+11 = { name = "Wassermelone", article = "der Wassermelone" }
+12 = { name = "Fenchel", article = "des Fenchels" }
+13 = { name = "Berberitze", article = "der Berberitze" }
+14 = { name = "Walnuss", article = "der Walnuss" }
+15 = { name = "Forelle", article = "der Forelle" }
+16 = { name = "Zitrone", article = "der Zitrone" }
+17 = { name = "Karde", article = "der Karde" }
+18 = { name = "Kreuzdorn", article = "des Kreuzdorns" }
+19 = { name = "Studentenblume", article = "der Studentenblume" }
+20 = { name = "Tragkorb", article = "des Tragkorbs" }
+21 = { name = "Heckenrose", article = "der Heckenrose" }
+22 = { name = "Haselnuss", article = "der Haselnuss" }
+23 = { name = "Hopfen", article = "des Hopfens" }
+24 = { name = "Sorghum", article = "des Sorghums" }
+25 = { name = "Krebs", article = "des Krebses" }
+26 = { name = "Pomeranze", article = "der Pomeranze" }
+27 = { name = "Goldraute", article = "der Goldraute" }
+28 = { name = "Mais", article = "des Maises" }
+29 = { name = "Esskastanie", article = "der Esskastanie" }
+30 = { name = "Korb", article = "des Korbs" }
+
+[sansculotides]
+1 = { name = "Tugend", article = "der Tugend" }
+2 = { name = "Geist", article = "des Geistes" }
+3 = { name = "Arbeit", article = "der Arbeit" }
+4 = { name = "Meinung", article = "der Meinung" }
+5 = { name = "Belohnung", article = "der Belohnung" }
+6 = { name = "Revolution", article = "der Revolution" }
