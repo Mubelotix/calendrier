@@ -1215,7 +1215,6 @@
 
         let repViewingYear = 1;
         let repViewingMonth = 1;
-        let repViewingMonthName = "";
 
         const monthNamesFr = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
         const ephemerisPromise = fetch('./ephemeris.json').then(response => {
@@ -1235,7 +1234,6 @@
             let repDate = new calendrierModule.DateTime(repTimestamp);
             repViewingYear = Number(repDate.year);
             repViewingMonth = Number(repDate.num_month);
-            repViewingMonthName = repDate.month;
         }
 
         function syncGregViewingToTs(ts) {
@@ -1303,9 +1301,80 @@
             return el;
         }
 
+        function editableTitle(id, calendar, months, minYear, maxYear, navigate) {
+            const title = document.getElementById(id);
+            const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+            let month, year;
+
+            function field(label, commit) {
+                const el = document.createElement('span');
+                el.contentEditable = 'plaintext-only';
+                el.spellcheck = false;
+                el.setAttribute('role', 'textbox');
+                el.setAttribute('aria-label', `${label} du calendrier ${calendar}`);
+                el.addEventListener('focus', () => window.getSelection().selectAllChildren(el));
+                el.addEventListener('mousedown', event => {
+                    if (event.button === 0 && document.activeElement !== el) {
+                        event.preventDefault();
+                        el.focus();
+                    }
+                });
+                el.addEventListener('keydown', event => {
+                    if (event.isComposing || !['Enter', 'Escape'].includes(event.key)) return;
+                    event.preventDefault();
+                    if (event.key === 'Escape') display(month, year);
+                    el.blur();
+                });
+                el.addEventListener('blur', () => {
+                    const value = el.textContent.trim();
+                    display(month, year);
+                    commit(value);
+                });
+                return el;
+            }
+
+            const monthField = field('Mois', value => {
+                const index = /^\d{1,2}$/.test(value) ? Number(value) - 1
+                    : months.findIndex(name => normalize(name) === normalize(value));
+                if (index >= 0 && index < months.length && index !== month) navigate(index, year);
+            });
+            const yearField = field('Année', value => {
+                const next = Number(value);
+                if (/^-?\d+$/.test(value) && next !== 0 && next >= minYear && next <= maxYear && next !== year) {
+                    navigate(month, next);
+                }
+            });
+            yearField.inputMode = 'numeric';
+            title.replaceChildren(monthField, ' ', yearField);
+
+            function display(index, number) {
+                month = index;
+                year = number;
+                monthField.textContent = months[month];
+                yearField.textContent = year;
+            }
+            return display;
+        }
+
+        let showGregTitle, showRepTitle;
+        function setupCalendarTitles() {
+            const { DateTime } = getActiveCalendrier();
+            const republicanMonths = Array.from({ length: 13 }, (_, index) =>
+                DateTime.from_ymd_hms(1n, BigInt(index + 1), 1n, 5n, 0n, 0n).month);
+            showGregTitle = editableTitle('greg-title', 'grégorien', monthNamesFr, 1583, 2999, (month, year) => {
+                gregViewingMonth = month;
+                gregViewingYear = year;
+                renderGregorianCalendar();
+            });
+            showRepTitle = editableTitle('rep-title', 'républicain', republicanMonths, -209, 1208, (month, year) => {
+                repViewingMonth = month + 1;
+                repViewingYear = year;
+                renderRepublicanCalendar();
+            });
+        }
+
         function renderGregorianCalendar() {
-            const title = document.getElementById('greg-title');
-            title.textContent = `${monthNamesFr[gregViewingMonth]} ${gregViewingYear}`;
+            showGregTitle(gregViewingMonth, gregViewingYear);
 
             const grid = document.getElementById('greg-grid');
             grid.innerHTML = '';
@@ -1330,11 +1399,11 @@
 
                 grid.appendChild(createDayElement(d, ts, isSelected, 'greg'));
             }
+            setupHoverSync(grid);
         }
 
         function renderRepublicanCalendar() {
-            const title = document.getElementById('rep-title');
-            title.textContent = `${repViewingMonthName || ''} ${repViewingYear}`;
+            showRepTitle(repViewingMonth - 1, repViewingYear);
 
             const grid = document.getElementById('rep-grid');
             grid.innerHTML = '';
@@ -1347,7 +1416,7 @@
                     BigInt(repViewingYear), 1n, 1n, 5n, 0n, 0n
                 );
                 const nextYearStart = calendrierModule.DateTime.from_ymd_hms(
-                    BigInt(repViewingYear + 1), 1n, 1n, 5n, 0n, 0n
+                    BigInt(repViewingYear + 1 || 1), 1n, 1n, 5n, 0n, 0n
                 );
                 const yearLength = nextYearStart.timestamp.seconds - yearStart.timestamp.seconds;
                 daysInMonth = Number(yearLength / 100000n) - 12 * 30;
@@ -1377,6 +1446,7 @@
 
                 grid.appendChild(createDayElement(d, ts, isSelected, 'rep'));
             }
+            setupHoverSync(grid);
         }
 
         function animateCalendarChange(direction, target, renderFn) {
@@ -1384,7 +1454,6 @@
                 // Skips transition if staying in same month, or as fallback
                 delete document.documentElement.dataset.calDir;
                 renderFn();
-                setupHoverSync();
                 return;
             }
 
@@ -1419,7 +1488,6 @@
             t.finished.then(() => {
                 delete document.documentElement.dataset.calDir;
                 removeTargetClasses();
-                setupHoverSync();
             });
         }
 
@@ -1437,26 +1505,18 @@
 
         document.getElementById('rep-prev').addEventListener('click', () => {
             repViewingMonth--;
-            if (repViewingMonth < 1) { repViewingMonth = 13; repViewingYear--; }
-            try {
-                const dt = getActiveCalendrier().DateTime.from_ymd_hms(BigInt(repViewingYear), BigInt(repViewingMonth), BigInt(1), BigInt(5), BigInt(0), BigInt(0));
-                repViewingMonthName = dt.month;
-            } catch (e) { }
+            if (repViewingMonth < 1) { repViewingMonth = 13; repViewingYear = repViewingYear - 1 || -1; }
             animateCalendarChange(-1, 'rep', renderRepublicanCalendar);
         });
 
         document.getElementById('rep-next').addEventListener('click', () => {
             repViewingMonth++;
-            if (repViewingMonth > 13) { repViewingMonth = 1; repViewingYear++; }
-            try {
-                const dt = getActiveCalendrier().DateTime.from_ymd_hms(BigInt(repViewingYear), BigInt(repViewingMonth), BigInt(1), BigInt(5), BigInt(0), BigInt(0));
-                repViewingMonthName = dt.month;
-            } catch (e) { }
+            if (repViewingMonth > 13) { repViewingMonth = 1; repViewingYear = repViewingYear + 1 || 1; }
             animateCalendarChange(1, 'rep', renderRepublicanCalendar);
         });
 
-        function setupHoverSync() {
-            document.querySelectorAll('.calendar-day').forEach(el => {
+        function setupHoverSync(grid) {
+            grid.querySelectorAll('.calendar-day').forEach(el => {
                 el.addEventListener('mouseenter', (e) => {
                     const ts = e.target.dataset.ts;
                     if (!ts) return;
@@ -1541,10 +1601,10 @@
         run = async function () {
             await originalRun();
 
+            setupCalendarTitles();
             syncRepViewingToTs(selectedUnixTs);
             renderGregorianCalendar();
             renderRepublicanCalendar();
-            setupHoverSync();
             await updateSelectedDayDetails();
         };
 
