@@ -37,7 +37,7 @@ let ts = date.timestamp(); // Convert to timestamp, number of seconds since repu
 assert_eq!(ts, Timestamp { seconds: 0 }); // Timestamps are encapsulated in a struct so that you don't confuse them with unix timestamps
 
 let ts_unix = ts.to_unix(); // Convert to unix timestamp
-assert_eq!(ts_unix, -5594228280);
+assert_eq!(ts_unix, -5594227761);
 ```
 
 ## Calendar specification
