@@ -37,11 +37,11 @@ await init();
 
 const date = DateTime.from_ymd(1n, 1n, 1n); // Calendar starts on september 22nd, 1792
 console.log(date.to_string_default());       // "Primidi 1 Vendémiaire 1"
-console.log(date.to_string_traditional());   // "1 Vendémiaire 1"
+console.log(date.to_string_traditional());   // "Primidi 1 Vendémiaire an I"
 
-const ts = date.timestamp(); // Seconds since republican epoch
+const ts = date.timestamp; // Seconds since republican epoch
 console.assert(ts.seconds === 0n);
-console.assert(ts.to_unix() === -5594228280n);
+console.assert(ts.unix() === -5594227761n);
 ```
 
 ### Node.js
