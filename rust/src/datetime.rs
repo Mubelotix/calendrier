@@ -12,8 +12,7 @@ pub struct DateTime {
 
 impl DateTime {
     pub fn from_timestamp(timestamp: Timestamp) -> Self {
-        let year0 = ts_to_year0(timestamp.seconds);
-        let seconds_in_year = timestamp.seconds - get_year_start0(year0);
+        let (year0, seconds_in_year) = locate_year(timestamp.seconds);
 
         let month0 = seconds_in_year.div_euclid(SECONDS_PER_MONTH);
         let seconds_in_month = seconds_in_year.rem_euclid(SECONDS_PER_MONTH);
@@ -248,12 +247,14 @@ impl DateTime {
     /// Returns the timestamp
     pub fn timestamp(&self) -> Timestamp {
         Timestamp {
-            seconds: get_year_start0(self.year0)
-                + self.month0 * SECONDS_PER_MONTH
-                + self.day0 * SECONDS_PER_DAY
-                + self.hour * 10000
-                + self.minute * 100
-                + self.second,
+            seconds: year_start0_plus(
+                self.year0,
+                self.month0 as i128 * SECONDS_PER_MONTH as i128
+                    + self.day0 as i128 * SECONDS_PER_DAY as i128
+                    + self.hour as i128 * 10000
+                    + self.minute as i128 * 100
+                    + self.second as i128,
+            ),
         }
     }
 

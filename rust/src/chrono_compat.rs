@@ -148,3 +148,26 @@ impl TryFrom<chrono::NaiveDate> for Date {
         Ok(Self::from_timestamp(ts))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use chrono::Utc;
+
+    #[test]
+    fn chrono_limits_convert_to_valid_dates() {
+        for limit in [
+            chrono::DateTime::<Utc>::MIN_UTC,
+            chrono::DateTime::<Utc>::MAX_UTC,
+        ] {
+            let datetime = DateTime::from(limit);
+            assert!((0..=12).contains(&datetime.num_month0()));
+            assert!((0..30).contains(&datetime.day0()));
+            // Formatting panics when the month is invalid.
+            let _ = datetime.to_string_default();
+            let date = Date::from(limit);
+            assert_eq!(datetime.year0(), date.year0());
+            assert_eq!(datetime.num_month0(), date.num_month0());
+        }
+    }
+}
