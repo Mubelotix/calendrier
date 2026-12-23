@@ -11,12 +11,21 @@ edition = "2024"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-chrono = { version = "0.4.44", features = ["serde"], optional = true }
+chrono = { version = "0.4.44", default-features = false, features = ["serde"], optional = true }
 
 [features]
-default = ["chrono"]
+default = ["std", "chrono"]
+# Links the standard library. Without this feature, the crate is `no_std`.
+std = ["alloc", "chrono?/default"]
+# Enables the functions that return a `String`. Requires a global allocator.
+alloc = []
 chrono = ["dep:chrono"]
-solar = []
+# The solar computations use `f64` methods of the standard library.
+solar = ["std"]
+
+[[example]]
+name = "today"
+required-features = ["alloc"]
 
 [dev-dependencies]
 chrono = "0.4.44"
