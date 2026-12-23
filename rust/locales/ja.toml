@@ -1,0 +1,443 @@
+# Japanese names of the days, used by the `i18n-ja` feature.
+#
+# Source: the section "各日の名称" (names of the days) and the section
+# "年末の休日名" (names of the complementary days) of
+# https://ja.wikipedia.org/wiki/%E3%83%95%E3%83%A9%E3%83%B3%E3%82%B9%E9%9D%A9%E5%91%BD%E6%9A%A6
+#
+# Rules:
+# - `name` is the Japanese name that the source gives in parentheses after the
+#   French name, without the wiki markup.
+#   For a complementary day, `name` is the part of the source phrase before
+#   "の日", for example "美徳" for "美徳の日".
+# - Japanese has no article, and the word for day comes after the name:
+#   "ブドウの日". No form of the name follows the word for day.
+#   `article` is thus equal to `name`.
+# - Germinal 10 and 30: the source table lists "Greffoir" (接木ナイフ) at day 10
+#   and "Couvoir" (孵卵器) at day 30. The French names of the crate are the
+#   other way round (`src/day_names.rs`), so the two Japanese names follow
+#   the French names, not the position in the source table.
+#
+# Exceptions: these days do not use the name of the source, because the
+# source translates a different French word or a different plant. Romme,
+# "Annuaire du cultivateur" (1794), describes the plant or the object of each
+# day: https://archive.org/details/annuaireducultiv00romm
+# - Frimaire 26 (Pignon): "松の実" (pine nut, Wikidata Q212933). Romme
+#   describes the seed of the stone pine. The source gives "カサマツ", the tree.
+# - Ventôse 3 (Violier) and Messidor 13 (Giroflée): Romme describes the
+#   Violier as the "Giroflée jaune", the wallflower, and the Giroflée as a
+#   garden plant with white, red or violet flowers, the stock. Ventôse 3 is
+#   "ウォールフラワー" (Erysimum cheiri, Wikidata Q159370). Messidor 13 is
+#   "紫羅欄花" (Matthiola incana, Japanese Wikipedia article "アラセイトウ属").
+#   The source gives "紫羅欄花" for Ventôse 3 and "丁子の木" (clove) for
+#   "Girofle", a later spelling.
+# - Ventôse 14 (Vélar): "カキネガラシ" (Sisymbrium officinale, Japanese
+#   Wikipedia article "アブラナ科"). Romme gives "Tortelle", this plant. The
+#   source gives "エリシマム", the plant of Floréal 13.
+# - Floréal 14 (Chamérisier): "Lonicera xylosteum" (Wikidata Q162760), the
+#   scientific name, because no source gives a Japanese name for this plant.
+#   The source gives "チャボトウジュロ", the translation of "Chamerops", a palm.
+# - Messidor 20 (Parc): "家畜囲い" (livestock pen, Wikidata Q858177). Romme
+#   describes an enclosure for sheep in the fields. The source gives "公園".
+# - Messidor 28 (Vesce): "オオヤハズエンドウ" (Vicia sativa, Wikidata
+#   Q157071). The source gives "ソラマメ", the broad bean.
+# - Thermidor 11 (Panic): "アワ" (Setaria italica, Wikidata Q161211), as in
+#   the English names. The source gives "キビ", the name of Fructidor 2
+#   (Millet).
+# - Fructidor 8 (Apocyn): "ラフマ" (Apocynum venetum, Wikidata Q9359004). The
+#   source gives "キョウチクトウ", the oleander, a different plant of the same
+#   family.
+
+# The tag of this file, see `fr.toml`.
+locale = "ja"
+
+[vendemiaire]
+1 = { name = "ブドウ", article = "ブドウ" }
+2 = { name = "サフラン", article = "サフラン" }
+3 = { name = "クリ", article = "クリ" }
+4 = { name = "イヌサフラン", article = "イヌサフラン" }
+5 = { name = "ウマ", article = "ウマ" }
+6 = { name = "ツリフネソウ", article = "ツリフネソウ" }
+7 = { name = "ニンジン", article = "ニンジン" }
+8 = { name = "アマランサス", article = "アマランサス" }
+9 = { name = "パースニップ", article = "パースニップ" }
+10 = { name = "桶", article = "桶" }
+11 = { name = "ジャガイモ", article = "ジャガイモ" }
+12 = { name = "ムギワラギク", article = "ムギワラギク" }
+13 = { name = "西洋カボチャ", article = "西洋カボチャ" }
+14 = { name = "モクセイソウ", article = "モクセイソウ" }
+15 = { name = "ロバ", article = "ロバ" }
+16 = { name = "オシロイバナ", article = "オシロイバナ" }
+17 = { name = "カボチャ", article = "カボチャ" }
+18 = { name = "ソバ", article = "ソバ" }
+19 = { name = "ヒマワリ", article = "ヒマワリ" }
+20 = { name = "搾汁機", article = "搾汁機" }
+21 = { name = "アサ", article = "アサ" }
+22 = { name = "モモ", article = "モモ" }
+23 = { name = "カブ", article = "カブ" }
+24 = { name = "アマリリス", article = "アマリリス" }
+25 = { name = "ウシ", article = "ウシ" }
+26 = { name = "ナス", article = "ナス" }
+27 = { name = "唐辛子", article = "唐辛子" }
+28 = { name = "トマト", article = "トマト" }
+29 = { name = "大麦", article = "大麦" }
+30 = { name = "ワイン樽", article = "ワイン樽" }
+
+[brumaire]
+1 = { name = "リンゴ", article = "リンゴ" }
+2 = { name = "セロリ", article = "セロリ" }
+3 = { name = "ナシ", article = "ナシ" }
+4 = { name = "甜菜", article = "甜菜" }
+5 = { name = "ガチョウ", article = "ガチョウ" }
+6 = { name = "ヘリオトロープ", article = "ヘリオトロープ" }
+7 = { name = "イチジク", article = "イチジク" }
+8 = { name = "フタナミソウ", article = "フタナミソウ" }
+9 = { name = "ナナカマド", article = "ナナカマド" }
+10 = { name = "プラウ", article = "プラウ" }
+11 = { name = "バラモンジン", article = "バラモンジン" }
+12 = { name = "ヒシ", article = "ヒシ" }
+13 = { name = "キクイモ", article = "キクイモ" }
+14 = { name = "エンダイブ", article = "エンダイブ" }
+15 = { name = "シチメンチョウ", article = "シチメンチョウ" }
+16 = { name = "ムカゴニンジン", article = "ムカゴニンジン" }
+17 = { name = "クレソン", article = "クレソン" }
+18 = { name = "ルリマツリ", article = "ルリマツリ" }
+19 = { name = "ザクロ", article = "ザクロ" }
+20 = { name = "馬鍬", article = "馬鍬" }
+21 = { name = "ハマベノキ", article = "ハマベノキ" }
+22 = { name = "アセロラ", article = "アセロラ" }
+23 = { name = "セイヨウアカネ", article = "セイヨウアカネ" }
+24 = { name = "オレンジ", article = "オレンジ" }
+25 = { name = "キジ", article = "キジ" }
+26 = { name = "ピスタチオ", article = "ピスタチオ" }
+27 = { name = "キュウコンエンドウ", article = "キュウコンエンドウ" }
+28 = { name = "マルメロ", article = "マルメロ" }
+29 = { name = "オウシュウナナカマド", article = "オウシュウナナカマド" }
+30 = { name = "農業用ローラー", article = "農業用ローラー" }
+
+[frimaire]
+1 = { name = "沙参", article = "沙参" }
+2 = { name = "マンゲルワーゼル", article = "マンゲルワーゼル" }
+3 = { name = "チコリ", article = "チコリ" }
+4 = { name = "セイヨウカリン", article = "セイヨウカリン" }
+5 = { name = "豚", article = "豚" }
+6 = { name = "ノヂシャ", article = "ノヂシャ" }
+7 = { name = "カリフラワー", article = "カリフラワー" }
+8 = { name = "蜂蜜", article = "蜂蜜" }
+9 = { name = "セイヨウネズ", article = "セイヨウネズ" }
+10 = { name = "つるはし", article = "つるはし" }
+11 = { name = "蝋", article = "蝋" }
+12 = { name = "セイヨウワサビ", article = "セイヨウワサビ" }
+13 = { name = "ヒマラヤスギ", article = "ヒマラヤスギ" }
+14 = { name = "樅", article = "樅" }
+15 = { name = "ノロジカ", article = "ノロジカ" }
+16 = { name = "ハリエニシダ", article = "ハリエニシダ" }
+17 = { name = "イトスギ", article = "イトスギ" }
+18 = { name = "ツタ", article = "ツタ" }
+19 = { name = "サビナ", article = "サビナ" }
+20 = { name = "鍬", article = "鍬" }
+21 = { name = "サトウカエデ", article = "サトウカエデ" }
+22 = { name = "ヒース", article = "ヒース" }
+23 = { name = "葦", article = "葦" }
+24 = { name = "スイバ", article = "スイバ" }
+25 = { name = "コオロギ", article = "コオロギ" }
+26 = { name = "松の実", article = "松の実" }
+27 = { name = "コルク", article = "コルク" }
+28 = { name = "トリュフ", article = "トリュフ" }
+29 = { name = "オリーヴ", article = "オリーヴ" }
+30 = { name = "シャベル", article = "シャベル" }
+
+[nivose]
+1 = { name = "泥炭", article = "泥炭" }
+2 = { name = "石炭", article = "石炭" }
+3 = { name = "瀝青", article = "瀝青" }
+4 = { name = "硫黄", article = "硫黄" }
+5 = { name = "犬", article = "犬" }
+6 = { name = "溶岩", article = "溶岩" }
+7 = { name = "腐植土", article = "腐植土" }
+8 = { name = "堆肥", article = "堆肥" }
+9 = { name = "硝石", article = "硝石" }
+10 = { name = "殻竿", article = "殻竿" }
+11 = { name = "花崗岩", article = "花崗岩" }
+12 = { name = "粘土", article = "粘土" }
+13 = { name = "粘板岩", article = "粘板岩" }
+14 = { name = "砂岩", article = "砂岩" }
+15 = { name = "ウサギ", article = "ウサギ" }
+16 = { name = "燧石", article = "燧石" }
+17 = { name = "泥灰土", article = "泥灰土" }
+18 = { name = "石灰石", article = "石灰石" }
+19 = { name = "大理石", article = "大理石" }
+20 = { name = "唐箕", article = "唐箕" }
+21 = { name = "石膏", article = "石膏" }
+22 = { name = "塩", article = "塩" }
+23 = { name = "鉄", article = "鉄" }
+24 = { name = "銅", article = "銅" }
+25 = { name = "猫", article = "猫" }
+26 = { name = "錫", article = "錫" }
+27 = { name = "鉛", article = "鉛" }
+28 = { name = "亜鉛", article = "亜鉛" }
+29 = { name = "水銀", article = "水銀" }
+30 = { name = "篩", article = "篩" }
+
+[pluviose]
+1 = { name = "ローレルジンチョウゲ", article = "ローレルジンチョウゲ" }
+2 = { name = "苔", article = "苔" }
+3 = { name = "梛筏", article = "梛筏" }
+4 = { name = "スノードロップ", article = "スノードロップ" }
+5 = { name = "雄牛", article = "雄牛" }
+6 = { name = "ビバーナム・ティヌス", article = "ビバーナム・ティヌス" }
+7 = { name = "ツリガネタケ", article = "ツリガネタケ" }
+8 = { name = "セイヨウオニシバリ", article = "セイヨウオニシバリ" }
+9 = { name = "ポプラ", article = "ポプラ" }
+10 = { name = "斧", article = "斧" }
+11 = { name = "ヘレボルス", article = "ヘレボルス" }
+12 = { name = "ブロッコリー", article = "ブロッコリー" }
+13 = { name = "月桂樹", article = "月桂樹" }
+14 = { name = "セイヨウハシバミ", article = "セイヨウハシバミ" }
+15 = { name = "雌牛", article = "雌牛" }
+16 = { name = "ツゲ", article = "ツゲ" }
+17 = { name = "地衣類", article = "地衣類" }
+18 = { name = "イチイ", article = "イチイ" }
+19 = { name = "ヒメムラサキ", article = "ヒメムラサキ" }
+20 = { name = "小鉈鎌", article = "小鉈鎌" }
+21 = { name = "グンバイナズナ", article = "グンバイナズナ" }
+22 = { name = "ダフネ・グニディウム", article = "ダフネ・グニディウム" }
+23 = { name = "シバムギ", article = "シバムギ" }
+24 = { name = "ミチヤナギ", article = "ミチヤナギ" }
+25 = { name = "野ウサギ", article = "野ウサギ" }
+26 = { name = "細葉大青", article = "細葉大青" }
+27 = { name = "ハシバミ", article = "ハシバミ" }
+28 = { name = "シクラメン", article = "シクラメン" }
+29 = { name = "クサノオウ", article = "クサノオウ" }
+30 = { name = "橇", article = "橇" }
+
+[ventose]
+1 = { name = "フキタンポポ", article = "フキタンポポ" }
+2 = { name = "ミズキ", article = "ミズキ" }
+3 = { name = "ウォールフラワー", article = "ウォールフラワー" }
+4 = { name = "イボタノキ", article = "イボタノキ" }
+5 = { name = "雄ヤギ", article = "雄ヤギ" }
+6 = { name = "カンアオイ", article = "カンアオイ" }
+7 = { name = "セイヨウイソノキ", article = "セイヨウイソノキ" }
+8 = { name = "スミレ", article = "スミレ" }
+9 = { name = "山猫柳", article = "山猫柳" }
+10 = { name = "鋤", article = "鋤" }
+11 = { name = "水仙", article = "水仙" }
+12 = { name = "ニレ", article = "ニレ" }
+13 = { name = "唐草華鬘", article = "唐草華鬘" }
+14 = { name = "カキネガラシ", article = "カキネガラシ" }
+15 = { name = "ヤギ", article = "ヤギ" }
+16 = { name = "ホウレンソウ", article = "ホウレンソウ" }
+17 = { name = "ドロニクム", article = "ドロニクム" }
+18 = { name = "ルリハコベ", article = "ルリハコベ" }
+19 = { name = "チャービル", article = "チャービル" }
+20 = { name = "紐", article = "紐" }
+21 = { name = "マンドラゴラ", article = "マンドラゴラ" }
+22 = { name = "パセリ", article = "パセリ" }
+23 = { name = "友知草", article = "友知草" }
+24 = { name = "ヒナギク", article = "ヒナギク" }
+25 = { name = "マグロ", article = "マグロ" }
+26 = { name = "セイヨウタンポポ", article = "セイヨウタンポポ" }
+27 = { name = "ヤブイチゲ", article = "ヤブイチゲ" }
+28 = { name = "ホウライシダ", article = "ホウライシダ" }
+29 = { name = "セイヨウトネリコ", article = "セイヨウトネリコ" }
+30 = { name = "苗挿し", article = "苗挿し" }
+
+[germinal]
+1 = { name = "桜草", article = "桜草" }
+2 = { name = "プラタナス", article = "プラタナス" }
+3 = { name = "アスパラガス", article = "アスパラガス" }
+4 = { name = "チューリップ", article = "チューリップ" }
+5 = { name = "雌鳥", article = "雌鳥" }
+6 = { name = "フダンソウ", article = "フダンソウ" }
+7 = { name = "カバノキ", article = "カバノキ" }
+8 = { name = "キズイセン", article = "キズイセン" }
+9 = { name = "ハンノキ", article = "ハンノキ" }
+10 = { name = "孵卵器", article = "孵卵器" }
+11 = { name = "ツルニチニチソウ", article = "ツルニチニチソウ" }
+12 = { name = "クマシデ", article = "クマシデ" }
+13 = { name = "アミガサタケ", article = "アミガサタケ" }
+14 = { name = "ブナ", article = "ブナ" }
+15 = { name = "ミツバチ", article = "ミツバチ" }
+16 = { name = "レタス", article = "レタス" }
+17 = { name = "ヨーロッパカラマツ", article = "ヨーロッパカラマツ" }
+18 = { name = "ドクニンジン", article = "ドクニンジン" }
+19 = { name = "ハツカダイコン", article = "ハツカダイコン" }
+20 = { name = "巣箱", article = "巣箱" }
+21 = { name = "ハナズオウ", article = "ハナズオウ" }
+22 = { name = "ロメインレタス", article = "ロメインレタス" }
+23 = { name = "マロニエ", article = "マロニエ" }
+24 = { name = "ルッコラ", article = "ルッコラ" }
+25 = { name = "鳩", article = "鳩" }
+26 = { name = "ライラック", article = "ライラック" }
+27 = { name = "アネモネ", article = "アネモネ" }
+28 = { name = "パンジー", article = "パンジー" }
+29 = { name = "ブルーベリー", article = "ブルーベリー" }
+30 = { name = "接木ナイフ", article = "接木ナイフ" }
+
+[floreal]
+1 = { name = "バラ", article = "バラ" }
+2 = { name = "樫", article = "樫" }
+3 = { name = "シダ", article = "シダ" }
+4 = { name = "サンザシ", article = "サンザシ" }
+5 = { name = "サヨナキドリ", article = "サヨナキドリ" }
+6 = { name = "オダマキ", article = "オダマキ" }
+7 = { name = "スズラン", article = "スズラン" }
+8 = { name = "キノコ", article = "キノコ" }
+9 = { name = "ヒヤシンス", article = "ヒヤシンス" }
+10 = { name = "熊手", article = "熊手" }
+11 = { name = "ルバーブ", article = "ルバーブ" }
+12 = { name = "イガマメ", article = "イガマメ" }
+13 = { name = "エリシマム", article = "エリシマム" }
+14 = { name = "Lonicera xylosteum", article = "Lonicera xylosteum" }
+15 = { name = "蚕", article = "蚕" }
+16 = { name = "ヒレハリソウ", article = "ヒレハリソウ" }
+17 = { name = "サラダバーネット", article = "サラダバーネット" }
+18 = { name = "イワナズナ", article = "イワナズナ" }
+19 = { name = "ヤマホウレンソウ", article = "ヤマホウレンソウ" }
+20 = { name = "草削り", article = "草削り" }
+21 = { name = "ハマカンザシ", article = "ハマカンザシ" }
+22 = { name = "バイモ", article = "バイモ" }
+23 = { name = "ルリジサ", article = "ルリジサ" }
+24 = { name = "セイヨウカノコソウ", article = "セイヨウカノコソウ" }
+25 = { name = "鯉", article = "鯉" }
+26 = { name = "マユミ", article = "マユミ" }
+27 = { name = "アサツキ", article = "アサツキ" }
+28 = { name = "アルカネット", article = "アルカネット" }
+29 = { name = "クロガラシ", article = "クロガラシ" }
+30 = { name = "牧杖", article = "牧杖" }
+
+[prairial]
+1 = { name = "アルファルファ", article = "アルファルファ" }
+2 = { name = "萱草", article = "萱草" }
+3 = { name = "クローバー", article = "クローバー" }
+4 = { name = "セイヨウトウキ", article = "セイヨウトウキ" }
+5 = { name = "鴨", article = "鴨" }
+6 = { name = "レモンバーム", article = "レモンバーム" }
+7 = { name = "オオカニツリ", article = "オオカニツリ" }
+8 = { name = "マルタゴンリリー", article = "マルタゴンリリー" }
+9 = { name = "洋種伊吹麝香草", article = "洋種伊吹麝香草" }
+10 = { name = "大鎌", article = "大鎌" }
+11 = { name = "イチゴ", article = "イチゴ" }
+12 = { name = "カッコウチョロギ", article = "カッコウチョロギ" }
+13 = { name = "エンドウ", article = "エンドウ" }
+14 = { name = "アカシア", article = "アカシア" }
+15 = { name = "ウズラ", article = "ウズラ" }
+16 = { name = "カーネーション", article = "カーネーション" }
+17 = { name = "ニワトコ", article = "ニワトコ" }
+18 = { name = "ケシ", article = "ケシ" }
+19 = { name = "菩提樹", article = "菩提樹" }
+20 = { name = "ピッチフォーク", article = "ピッチフォーク" }
+21 = { name = "矢車菊", article = "矢車菊" }
+22 = { name = "カモミール", article = "カモミール" }
+23 = { name = "スイカズラ", article = "スイカズラ" }
+24 = { name = "八重葎", article = "八重葎" }
+25 = { name = "テンチ", article = "テンチ" }
+26 = { name = "ジャスミン", article = "ジャスミン" }
+27 = { name = "香水木", article = "香水木" }
+28 = { name = "タチジャコウソウ", article = "タチジャコウソウ" }
+29 = { name = "牡丹", article = "牡丹" }
+30 = { name = "荷車", article = "荷車" }
+
+[messidor]
+1 = { name = "ライ麦", article = "ライ麦" }
+2 = { name = "燕麦", article = "燕麦" }
+3 = { name = "タマネギ", article = "タマネギ" }
+4 = { name = "クワガタソウ", article = "クワガタソウ" }
+5 = { name = "ラバ", article = "ラバ" }
+6 = { name = "ローズマリー", article = "ローズマリー" }
+7 = { name = "キュウリ", article = "キュウリ" }
+8 = { name = "エシャロット", article = "エシャロット" }
+9 = { name = "ニガヨモギ", article = "ニガヨモギ" }
+10 = { name = "鎌", article = "鎌" }
+11 = { name = "コリアンダー", article = "コリアンダー" }
+12 = { name = "アーティチョーク", article = "アーティチョーク" }
+13 = { name = "紫羅欄花", article = "紫羅欄花" }
+14 = { name = "ラベンダー", article = "ラベンダー" }
+15 = { name = "シャモア", article = "シャモア" }
+16 = { name = "タバコ", article = "タバコ" }
+17 = { name = "赤スグリ", article = "赤スグリ" }
+18 = { name = "連理草", article = "連理草" }
+19 = { name = "サクランボ", article = "サクランボ" }
+20 = { name = "家畜囲い", article = "家畜囲い" }
+21 = { name = "ミント", article = "ミント" }
+22 = { name = "クミン", article = "クミン" }
+23 = { name = "インゲンマメ", article = "インゲンマメ" }
+24 = { name = "アルカンナ", article = "アルカンナ" }
+25 = { name = "ホロホロチョウ", article = "ホロホロチョウ" }
+26 = { name = "薬用サルビア", article = "薬用サルビア" }
+27 = { name = "ニンニク", article = "ニンニク" }
+28 = { name = "オオヤハズエンドウ", article = "オオヤハズエンドウ" }
+29 = { name = "小麦", article = "小麦" }
+30 = { name = "ショーム", article = "ショーム" }
+
+[thermidor]
+1 = { name = "スペルト小麦", article = "スペルト小麦" }
+2 = { name = "ビロードモウズイカ", article = "ビロードモウズイカ" }
+3 = { name = "メロン", article = "メロン" }
+4 = { name = "ドクムギ", article = "ドクムギ" }
+5 = { name = "雄羊", article = "雄羊" }
+6 = { name = "スギナ", article = "スギナ" }
+7 = { name = "ヨモギ", article = "ヨモギ" }
+8 = { name = "ベニバナ", article = "ベニバナ" }
+9 = { name = "クロイチゴ", article = "クロイチゴ" }
+10 = { name = "じょうろ", article = "じょうろ" }
+11 = { name = "アワ", article = "アワ" }
+12 = { name = "アッケシソウ", article = "アッケシソウ" }
+13 = { name = "アンズ", article = "アンズ" }
+14 = { name = "バジル", article = "バジル" }
+15 = { name = "雌羊", article = "雌羊" }
+16 = { name = "ウスベニタチアオイ", article = "ウスベニタチアオイ" }
+17 = { name = "亜麻", article = "亜麻" }
+18 = { name = "アーモンド", article = "アーモンド" }
+19 = { name = "リンドウ", article = "リンドウ" }
+20 = { name = "水門", article = "水門" }
+21 = { name = "アザミ", article = "アザミ" }
+22 = { name = "西洋風蝶木", article = "西洋風蝶木" }
+23 = { name = "レンズマメ", article = "レンズマメ" }
+24 = { name = "オグルマ", article = "オグルマ" }
+25 = { name = "カワウソ", article = "カワウソ" }
+26 = { name = "銀梅花", article = "銀梅花" }
+27 = { name = "セイヨウアブラナ", article = "セイヨウアブラナ" }
+28 = { name = "ルピナス", article = "ルピナス" }
+29 = { name = "綿", article = "綿" }
+30 = { name = "風車", article = "風車" }
+
+[fructidor]
+1 = { name = "プラム", article = "プラム" }
+2 = { name = "キビ", article = "キビ" }
+3 = { name = "ホコリタケ", article = "ホコリタケ" }
+4 = { name = "六条大麦", article = "六条大麦" }
+5 = { name = "鮭", article = "鮭" }
+6 = { name = "月下香", article = "月下香" }
+7 = { name = "二条大麦", article = "二条大麦" }
+8 = { name = "ラフマ", article = "ラフマ" }
+9 = { name = "スペイン甘草", article = "スペイン甘草" }
+10 = { name = "梯子", article = "梯子" }
+11 = { name = "スイカ", article = "スイカ" }
+12 = { name = "茴香", article = "茴香" }
+13 = { name = "セイヨウメギ", article = "セイヨウメギ" }
+14 = { name = "クルミ", article = "クルミ" }
+15 = { name = "鱒", article = "鱒" }
+16 = { name = "レモン", article = "レモン" }
+17 = { name = "チーゼル", article = "チーゼル" }
+18 = { name = "クロウメモドキ", article = "クロウメモドキ" }
+19 = { name = "マリーゴールド", article = "マリーゴールド" }
+20 = { name = "背負い籠", article = "背負い籠" }
+21 = { name = "野ばら", article = "野ばら" }
+22 = { name = "ヘーゼルナッツ", article = "ヘーゼルナッツ" }
+23 = { name = "ホップ", article = "ホップ" }
+24 = { name = "モロコシ", article = "モロコシ" }
+25 = { name = "ザリガニ", article = "ザリガニ" }
+26 = { name = "橙", article = "橙" }
+27 = { name = "アキノキリンソウ", article = "アキノキリンソウ" }
+28 = { name = "トウモロコシ", article = "トウモロコシ" }
+29 = { name = "栗", article = "栗" }
+30 = { name = "籠", article = "籠" }
+
+[sansculotides]
+1 = { name = "美徳", article = "美徳" }
+2 = { name = "才能", article = "才能" }
+3 = { name = "勤労", article = "勤労" }
+4 = { name = "意見", article = "意見" }
+5 = { name = "報酬", article = "報酬" }
+6 = { name = "革命", article = "革命" }
