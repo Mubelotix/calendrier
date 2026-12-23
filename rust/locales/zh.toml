@@ -1,0 +1,442 @@
+# Chinese names of the days, used by the `i18n-zh` feature.
+#
+# Source: the table of day names in
+# https://zh.wikipedia.org/wiki/%E6%B3%95%E5%9C%8B%E5%85%B1%E5%92%8C%E6%9B%86
+# (section "季制、周制、月制和日期专用名") and its list of complementary
+# days (Sansculotides).
+#
+# Rules:
+# - The source writes each day as "<name>日", for example "葡萄日". `name` is
+#   the text before the final "日": "葡萄".
+# - Chinese has no article, and the word for "day" follows the name. Thus
+#   `article` is equal to `name`.
+# - The script is simplified Chinese. The source mixes simplified and
+#   traditional characters. Where the source uses a traditional character,
+#   this file uses the simplified one (for example "歐洲" becomes "欧洲").
+#   The words of the source are not changed.
+# - Where the source links a name to an article with a different title, `name`
+#   is the text that the source displays. Where the source keeps only a part
+#   of a word in the link, `name` is the whole word as displayed ("菱角").
+# - A tag with the traditional script ("zh-Hant", "zh-TW") selects this
+#   file too, because the crate has no traditional locale.
+#
+# Exceptions: these days do not use the name of the source, because the
+# source has a wrong word or translates a different French word. Romme,
+# "Annuaire du cultivateur" (1794), describes the plant or the object of each
+# day: https://archive.org/details/annuaireducultiv00romm
+# - Germinal 10 (Couvoir) and Germinal 30 (Greffoir): "孵蛋器" (incubator) and
+#   "嫁接刀" (grafting knife). The source table has the two names the other way
+#   round. The names follow the French names of the crate
+#   (`src/day_names.rs`).
+# - Frimaire 27 (Liège): "软木" (cork, Wikidata Q49444). Romme describes the
+#   bark. The source gives "软木橡树", the tree.
+# - Floréal 13 (Bâton-d'or): "桂竹香" (Erysimum cheiri, Wikidata Q159370).
+#   Romme describes a variety of the wallflower. The source gives "蒲草".
+# - Messidor 13 (Giroflée): "紫罗兰" (Matthiola incana, Wikidata Q30063).
+#   Romme describes a garden plant with white, red or violet flowers, the
+#   stock. The source gives "丁子香" (clove) for "Girofle", a later spelling.
+# - Messidor 20 (Parc): "圈牢" (livestock pen, Wikidata Q858177). Romme
+#   describes an enclosure for sheep in the fields. The source gives "公园".
+# - Messidor 28 (Vesce): "救荒野豌豆" (Vicia sativa, Wikidata Q157071). The
+#   source gives "蚕豆", the broad bean.
+# - Thermidor 11 (Panic) and Fructidor 2 (Millet): "小米" (Setaria italica,
+#   Wikidata Q161211) and "黍" (Panicum miliaceum, Wikidata Q165196), as in
+#   the English names. The source gives "柳枝稷", an American grass, for
+#   Thermidor 11 and "小米" for Fructidor 2.
+# - Fructidor 8 (Apocyn): "罗布麻" (Apocynum venetum, Wikidata Q9359004). The
+#   source gives "夹竹桃", the oleander, a different plant of the same family.
+
+# The tag of this file, see `fr.toml`.
+locale = "zh"
+
+[vendemiaire]
+1 = { name = "葡萄", article = "葡萄" }
+2 = { name = "藏红花", article = "藏红花" }
+3 = { name = "板栗", article = "板栗" }
+4 = { name = "秋水仙", article = "秋水仙" }
+5 = { name = "马", article = "马" }
+6 = { name = "凤仙花", article = "凤仙花" }
+7 = { name = "红萝卜", article = "红萝卜" }
+8 = { name = "苋", article = "苋" }
+9 = { name = "欧洲防风", article = "欧洲防风" }
+10 = { name = "酒槽", article = "酒槽" }
+11 = { name = "马铃薯", article = "马铃薯" }
+12 = { name = "蜡菊", article = "蜡菊" }
+13 = { name = "笋瓜", article = "笋瓜" }
+14 = { name = "木犀草", article = "木犀草" }
+15 = { name = "驴", article = "驴" }
+16 = { name = "紫茉莉", article = "紫茉莉" }
+17 = { name = "南瓜", article = "南瓜" }
+18 = { name = "荞麦", article = "荞麦" }
+19 = { name = "向日葵", article = "向日葵" }
+20 = { name = "榨酒机", article = "榨酒机" }
+21 = { name = "麻", article = "麻" }
+22 = { name = "桃", article = "桃" }
+23 = { name = "芜菁", article = "芜菁" }
+24 = { name = "孤挺花", article = "孤挺花" }
+25 = { name = "黄牛", article = "黄牛" }
+26 = { name = "茄", article = "茄" }
+27 = { name = "辣椒", article = "辣椒" }
+28 = { name = "西红柿", article = "西红柿" }
+29 = { name = "大麦", article = "大麦" }
+30 = { name = "桶", article = "桶" }
+
+[brumaire]
+1 = { name = "苹果", article = "苹果" }
+2 = { name = "芹菜", article = "芹菜" }
+3 = { name = "梨", article = "梨" }
+4 = { name = "甜菜", article = "甜菜" }
+5 = { name = "鹅", article = "鹅" }
+6 = { name = "天芥菜", article = "天芥菜" }
+7 = { name = "无花果", article = "无花果" }
+8 = { name = "鸦葱", article = "鸦葱" }
+9 = { name = "野生楸树", article = "野生楸树" }
+10 = { name = "犁", article = "犁" }
+11 = { name = "婆罗门参", article = "婆罗门参" }
+12 = { name = "菱角", article = "菱角" }
+13 = { name = "洋姜", article = "洋姜" }
+14 = { name = "苦苣", article = "苦苣" }
+15 = { name = "火鸡", article = "火鸡" }
+16 = { name = "参芹", article = "参芹" }
+17 = { name = "水田芥", article = "水田芥" }
+18 = { name = "白花丹", article = "白花丹" }
+19 = { name = "石榴", article = "石榴" }
+20 = { name = "耖", article = "耖" }
+21 = { name = "柳菀", article = "柳菀" }
+22 = { name = "意大利山楂", article = "意大利山楂" }
+23 = { name = "染色茜草", article = "染色茜草" }
+24 = { name = "橙子", article = "橙子" }
+25 = { name = "雉鸡", article = "雉鸡" }
+26 = { name = "开心果", article = "开心果" }
+27 = { name = "玫红山黧豆", article = "玫红山黧豆" }
+28 = { name = "榅桲", article = "榅桲" }
+29 = { name = "欧亚花楸", article = "欧亚花楸" }
+30 = { name = "磙", article = "磙" }
+
+[frimaire]
+1 = { name = "角风铃草", article = "角风铃草" }
+2 = { name = "饲料甜菜", article = "饲料甜菜" }
+3 = { name = "菊苣", article = "菊苣" }
+4 = { name = "欧山楂", article = "欧山楂" }
+5 = { name = "猪", article = "猪" }
+6 = { name = "野苣", article = "野苣" }
+7 = { name = "花椰菜", article = "花椰菜" }
+8 = { name = "蜂蜜", article = "蜂蜜" }
+9 = { name = "刺柏", article = "刺柏" }
+10 = { name = "十字镐", article = "十字镐" }
+11 = { name = "蜡", article = "蜡" }
+12 = { name = "辣根", article = "辣根" }
+13 = { name = "雪松", article = "雪松" }
+14 = { name = "枞树", article = "枞树" }
+15 = { name = "西方狍", article = "西方狍" }
+16 = { name = "荆豆", article = "荆豆" }
+17 = { name = "柏树", article = "柏树" }
+18 = { name = "常春藤", article = "常春藤" }
+19 = { name = "叉子圆柏", article = "叉子圆柏" }
+20 = { name = "锄头", article = "锄头" }
+21 = { name = "糖枫", article = "糖枫" }
+22 = { name = "帚石楠", article = "帚石楠" }
+23 = { name = "芦苇", article = "芦苇" }
+24 = { name = "酸模", article = "酸模" }
+25 = { name = "蟋蟀", article = "蟋蟀" }
+26 = { name = "松子", article = "松子" }
+27 = { name = "软木", article = "软木" }
+28 = { name = "松露", article = "松露" }
+29 = { name = "橄榄", article = "橄榄" }
+30 = { name = "铲子", article = "铲子" }
+
+[nivose]
+1 = { name = "泥炭", article = "泥炭" }
+2 = { name = "烟煤", article = "烟煤" }
+3 = { name = "沥青", article = "沥青" }
+4 = { name = "硫磺", article = "硫磺" }
+5 = { name = "犬", article = "犬" }
+6 = { name = "熔岩", article = "熔岩" }
+7 = { name = "腐殖土", article = "腐殖土" }
+8 = { name = "有机肥", article = "有机肥" }
+9 = { name = "硝石", article = "硝石" }
+10 = { name = "连枷", article = "连枷" }
+11 = { name = "花岗岩", article = "花岗岩" }
+12 = { name = "黏土", article = "黏土" }
+13 = { name = "板岩", article = "板岩" }
+14 = { name = "砂岩", article = "砂岩" }
+15 = { name = "穴兔", article = "穴兔" }
+16 = { name = "燧石", article = "燧石" }
+17 = { name = "泥灰石", article = "泥灰石" }
+18 = { name = "石灰石", article = "石灰石" }
+19 = { name = "大理石", article = "大理石" }
+20 = { name = "簸箕", article = "簸箕" }
+21 = { name = "石膏", article = "石膏" }
+22 = { name = "盐", article = "盐" }
+23 = { name = "铁", article = "铁" }
+24 = { name = "铜", article = "铜" }
+25 = { name = "猫", article = "猫" }
+26 = { name = "锡", article = "锡" }
+27 = { name = "铅", article = "铅" }
+28 = { name = "锌", article = "锌" }
+29 = { name = "汞", article = "汞" }
+30 = { name = "筲箕", article = "筲箕" }
+
+[pluviose]
+1 = { name = "洋瑞香", article = "洋瑞香" }
+2 = { name = "苔藓", article = "苔藓" }
+3 = { name = "假叶树", article = "假叶树" }
+4 = { name = "雪花莲", article = "雪花莲" }
+5 = { name = "公牛", article = "公牛" }
+6 = { name = "地中海荚蒾", article = "地中海荚蒾" }
+7 = { name = "木蹄层孔菌", article = "木蹄层孔菌" }
+8 = { name = "欧洲瑞香", article = "欧洲瑞香" }
+9 = { name = "杨树", article = "杨树" }
+10 = { name = "斧头", article = "斧头" }
+11 = { name = "铁筷子", article = "铁筷子" }
+12 = { name = "青花菜", article = "青花菜" }
+13 = { name = "月桂", article = "月桂" }
+14 = { name = "榛树", article = "榛树" }
+15 = { name = "母牛", article = "母牛" }
+16 = { name = "黄杨", article = "黄杨" }
+17 = { name = "地衣", article = "地衣" }
+18 = { name = "红豆杉", article = "红豆杉" }
+19 = { name = "肺草", article = "肺草" }
+20 = { name = "锲", article = "锲" }
+21 = { name = "菥蓂", article = "菥蓂" }
+22 = { name = "亚麻叶瑞香", article = "亚麻叶瑞香" }
+23 = { name = "匍匐冰草", article = "匍匐冰草" }
+24 = { name = "萹蓄", article = "萹蓄" }
+25 = { name = "野兔", article = "野兔" }
+26 = { name = "菘蓝", article = "菘蓝" }
+27 = { name = "榛子", article = "榛子" }
+28 = { name = "仙客来", article = "仙客来" }
+29 = { name = "白屈菜", article = "白屈菜" }
+30 = { name = "雪橇", article = "雪橇" }
+
+[ventose]
+1 = { name = "款冬", article = "款冬" }
+2 = { name = "山茱萸", article = "山茱萸" }
+3 = { name = "糖芥", article = "糖芥" }
+4 = { name = "女桢", article = "女桢" }
+5 = { name = "公山羊", article = "公山羊" }
+6 = { name = "细辛", article = "细辛" }
+7 = { name = "义大利鼠李", article = "义大利鼠李" }
+8 = { name = "堇菜", article = "堇菜" }
+9 = { name = "黄花柳", article = "黄花柳" }
+10 = { name = "锹", article = "锹" }
+11 = { name = "水仙", article = "水仙" }
+12 = { name = "榆树", article = "榆树" }
+13 = { name = "球果紫堇", article = "球果紫堇" }
+14 = { name = "钻果大蒜芥", article = "钻果大蒜芥" }
+15 = { name = "家山羊", article = "家山羊" }
+16 = { name = "菠菜", article = "菠菜" }
+17 = { name = "多榔菊", article = "多榔菊" }
+18 = { name = "琉璃繁缕", article = "琉璃繁缕" }
+19 = { name = "法国芫荽", article = "法国芫荽" }
+20 = { name = "合股线", article = "合股线" }
+21 = { name = "茄参", article = "茄参" }
+22 = { name = "香芹", article = "香芹" }
+23 = { name = "假山葵", article = "假山葵" }
+24 = { name = "雏菊", article = "雏菊" }
+25 = { name = "金枪鱼", article = "金枪鱼" }
+26 = { name = "蒲公英", article = "蒲公英" }
+27 = { name = "森林银莲花", article = "森林银莲花" }
+28 = { name = "铁线蕨", article = "铁线蕨" }
+29 = { name = "梣树", article = "梣树" }
+30 = { name = "手钻", article = "手钻" }
+
+[germinal]
+1 = { name = "报春花", article = "报春花" }
+2 = { name = "悬铃木", article = "悬铃木" }
+3 = { name = "芦笋", article = "芦笋" }
+4 = { name = "郁金香", article = "郁金香" }
+5 = { name = "母鸡", article = "母鸡" }
+6 = { name = "莙荙菜", article = "莙荙菜" }
+7 = { name = "桦树", article = "桦树" }
+8 = { name = "丁香水仙", article = "丁香水仙" }
+9 = { name = "桤木", article = "桤木" }
+10 = { name = "孵蛋器", article = "孵蛋器" }
+11 = { name = "蔓长春花", article = "蔓长春花" }
+12 = { name = "鹅耳枥", article = "鹅耳枥" }
+13 = { name = "羊肚菌", article = "羊肚菌" }
+14 = { name = "欧洲山毛榉", article = "欧洲山毛榉" }
+15 = { name = "蜂", article = "蜂" }
+16 = { name = "生菜", article = "生菜" }
+17 = { name = "落叶松", article = "落叶松" }
+18 = { name = "毒芹", article = "毒芹" }
+19 = { name = "水萝卜", article = "水萝卜" }
+20 = { name = "蜂箱", article = "蜂箱" }
+21 = { name = "南欧紫荆", article = "南欧紫荆" }
+22 = { name = "萝蔓莴苣", article = "萝蔓莴苣" }
+23 = { name = "欧洲七叶树", article = "欧洲七叶树" }
+24 = { name = "芝麻菜", article = "芝麻菜" }
+25 = { name = "鸽子", article = "鸽子" }
+26 = { name = "欧丁香", article = "欧丁香" }
+27 = { name = "秋牡丹", article = "秋牡丹" }
+28 = { name = "三色堇", article = "三色堇" }
+29 = { name = "山桑子", article = "山桑子" }
+30 = { name = "嫁接刀", article = "嫁接刀" }
+
+[floreal]
+1 = { name = "庭园玫瑰", article = "庭园玫瑰" }
+2 = { name = "橡树", article = "橡树" }
+3 = { name = "蕨", article = "蕨" }
+4 = { name = "山楂", article = "山楂" }
+5 = { name = "夜莺", article = "夜莺" }
+6 = { name = "耧斗菜", article = "耧斗菜" }
+7 = { name = "铃兰", article = "铃兰" }
+8 = { name = "蘑菇", article = "蘑菇" }
+9 = { name = "风信子", article = "风信子" }
+10 = { name = "耙", article = "耙" }
+11 = { name = "大黄", article = "大黄" }
+12 = { name = "红豆草", article = "红豆草" }
+13 = { name = "桂竹香", article = "桂竹香" }
+14 = { name = "硬骨忍冬", article = "硬骨忍冬" }
+15 = { name = "蚕", article = "蚕" }
+16 = { name = "聚合草", article = "聚合草" }
+17 = { name = "小地榆", article = "小地榆" }
+18 = { name = "金庭荠", article = "金庭荠" }
+19 = { name = "榆钱菠菜", article = "榆钱菠菜" }
+20 = { name = "除草锄", article = "除草锄" }
+21 = { name = "海石竹", article = "海石竹" }
+22 = { name = "贝母", article = "贝母" }
+23 = { name = "玻璃苣", article = "玻璃苣" }
+24 = { name = "缬草", article = "缬草" }
+25 = { name = "鲤鱼", article = "鲤鱼" }
+26 = { name = "欧卫矛", article = "欧卫矛" }
+27 = { name = "虾夷葱", article = "虾夷葱" }
+28 = { name = "牛舌草", article = "牛舌草" }
+29 = { name = "白芥", article = "白芥" }
+30 = { name = "牧羊杖", article = "牧羊杖" }
+
+[prairial]
+1 = { name = "紫花苜蓿", article = "紫花苜蓿" }
+2 = { name = "萱草", article = "萱草" }
+3 = { name = "三叶草", article = "三叶草" }
+4 = { name = "当归", article = "当归" }
+5 = { name = "鸭子", article = "鸭子" }
+6 = { name = "蜜蜂花", article = "蜜蜂花" }
+7 = { name = "燕麦草", article = "燕麦草" }
+8 = { name = "头巾百合", article = "头巾百合" }
+9 = { name = "欧百里香", article = "欧百里香" }
+10 = { name = "大镰", article = "大镰" }
+11 = { name = "草莓", article = "草莓" }
+12 = { name = "药水苏", article = "药水苏" }
+13 = { name = "豌豆", article = "豌豆" }
+14 = { name = "刺槐", article = "刺槐" }
+15 = { name = "鹌鹑", article = "鹌鹑" }
+16 = { name = "康乃馨", article = "康乃馨" }
+17 = { name = "接骨木", article = "接骨木" }
+18 = { name = "罂粟", article = "罂粟" }
+19 = { name = "椴树", article = "椴树" }
+20 = { name = "草叉", article = "草叉" }
+21 = { name = "矢车菊", article = "矢车菊" }
+22 = { name = "果香菊", article = "果香菊" }
+23 = { name = "忍冬", article = "忍冬" }
+24 = { name = "猪殃殃", article = "猪殃殃" }
+25 = { name = "丁鱥", article = "丁鱥" }
+26 = { name = "茉莉", article = "茉莉" }
+27 = { name = "马鞭草", article = "马鞭草" }
+28 = { name = "百里香", article = "百里香" }
+29 = { name = "芍药", article = "芍药" }
+30 = { name = "运货马车", article = "运货马车" }
+
+[messidor]
+1 = { name = "黑麦", article = "黑麦" }
+2 = { name = "燕麦", article = "燕麦" }
+3 = { name = "洋葱", article = "洋葱" }
+4 = { name = "婆婆纳", article = "婆婆纳" }
+5 = { name = "骡子", article = "骡子" }
+6 = { name = "迷迭香", article = "迷迭香" }
+7 = { name = "黄瓜", article = "黄瓜" }
+8 = { name = "分葱", article = "分葱" }
+9 = { name = "苦艾", article = "苦艾" }
+10 = { name = "镰刀", article = "镰刀" }
+11 = { name = "芫荽", article = "芫荽" }
+12 = { name = "菜蓟", article = "菜蓟" }
+13 = { name = "紫罗兰", article = "紫罗兰" }
+14 = { name = "熏衣草", article = "熏衣草" }
+15 = { name = "臆羚", article = "臆羚" }
+16 = { name = "烟草", article = "烟草" }
+17 = { name = "红加仑", article = "红加仑" }
+18 = { name = "香豌豆", article = "香豌豆" }
+19 = { name = "樱桃", article = "樱桃" }
+20 = { name = "圈牢", article = "圈牢" }
+21 = { name = "薄荷", article = "薄荷" }
+22 = { name = "孜然", article = "孜然" }
+23 = { name = "菜豆", article = "菜豆" }
+24 = { name = "紫朱草", article = "紫朱草" }
+25 = { name = "珍珠鸡", article = "珍珠鸡" }
+26 = { name = "鼠尾草", article = "鼠尾草" }
+27 = { name = "大蒜", article = "大蒜" }
+28 = { name = "救荒野豌豆", article = "救荒野豌豆" }
+29 = { name = "小麦", article = "小麦" }
+30 = { name = "萧姆管", article = "萧姆管" }
+
+[thermidor]
+1 = { name = "斯佩耳特小麦", article = "斯佩耳特小麦" }
+2 = { name = "毛蕊花", article = "毛蕊花" }
+3 = { name = "甜瓜", article = "甜瓜" }
+4 = { name = "毒麦", article = "毒麦" }
+5 = { name = "公羊", article = "公羊" }
+6 = { name = "木贼", article = "木贼" }
+7 = { name = "蒿", article = "蒿" }
+8 = { name = "红花", article = "红花" }
+9 = { name = "黑莓", article = "黑莓" }
+10 = { name = "喷壶", article = "喷壶" }
+11 = { name = "小米", article = "小米" }
+12 = { name = "盐角草", article = "盐角草" }
+13 = { name = "杏", article = "杏" }
+14 = { name = "罗勒", article = "罗勒" }
+15 = { name = "母绵羊", article = "母绵羊" }
+16 = { name = "药蜀葵", article = "药蜀葵" }
+17 = { name = "亚麻", article = "亚麻" }
+18 = { name = "扁桃", article = "扁桃" }
+19 = { name = "龙胆", article = "龙胆" }
+20 = { name = "船闸", article = "船闸" }
+21 = { name = "刺苞术", article = "刺苞术" }
+22 = { name = "续随子", article = "续随子" }
+23 = { name = "小扁豆", article = "小扁豆" }
+24 = { name = "旋覆花", article = "旋覆花" }
+25 = { name = "水獭", article = "水獭" }
+26 = { name = "香桃木", article = "香桃木" }
+27 = { name = "西洋油菜", article = "西洋油菜" }
+28 = { name = "羽扇豆", article = "羽扇豆" }
+29 = { name = "棉花", article = "棉花" }
+30 = { name = "磨坊", article = "磨坊" }
+
+[fructidor]
+1 = { name = "李子", article = "李子" }
+2 = { name = "黍", article = "黍" }
+3 = { name = "马勃", article = "马勃" }
+4 = { name = "六棱大麦", article = "六棱大麦" }
+5 = { name = "鲑鱼", article = "鲑鱼" }
+6 = { name = "晚香玉", article = "晚香玉" }
+7 = { name = "六棱麦", article = "六棱麦" }
+8 = { name = "罗布麻", article = "罗布麻" }
+9 = { name = "甘草", article = "甘草" }
+10 = { name = "折梯", article = "折梯" }
+11 = { name = "西瓜", article = "西瓜" }
+12 = { name = "茴香", article = "茴香" }
+13 = { name = "刺檗", article = "刺檗" }
+14 = { name = "核桃", article = "核桃" }
+15 = { name = "鳟鱼", article = "鳟鱼" }
+16 = { name = "柠檬", article = "柠檬" }
+17 = { name = "起绒草", article = "起绒草" }
+18 = { name = "鼠李", article = "鼠李" }
+19 = { name = "万寿菊", article = "万寿菊" }
+20 = { name = "篮", article = "篮" }
+21 = { name = "狗蔷薇", article = "狗蔷薇" }
+22 = { name = "榛子", article = "榛子" }
+23 = { name = "啤酒花", article = "啤酒花" }
+24 = { name = "高粱", article = "高粱" }
+25 = { name = "螯虾", article = "螯虾" }
+26 = { name = "酸橙", article = "酸橙" }
+27 = { name = "一枝黄花", article = "一枝黄花" }
+28 = { name = "玉米", article = "玉米" }
+29 = { name = "甜栗", article = "甜栗" }
+30 = { name = "篮子", article = "篮子" }
+
+[sansculotides]
+1 = { name = "美德", article = "美德" }
+2 = { name = "天才", article = "天才" }
+3 = { name = "劳动", article = "劳动" }
+4 = { name = "舆论", article = "舆论" }
+5 = { name = "奖励", article = "奖励" }
+6 = { name = "革命", article = "革命" }
