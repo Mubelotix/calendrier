@@ -40,6 +40,27 @@ let ts_unix = ts.to_unix(); // Convert to unix timestamp
 assert_eq!(ts_unix, -5594228280);
 ```
 
+## Features
+
+| Feature | Default | Description |
+|---|---|---|
+| `std` | yes | Links the standard library. Enables `alloc` and the default features of `chrono`. |
+| `alloc` | no | Enables `to_string_default` and `to_string_traditional`. Requires a global allocator. |
+| `chrono` | yes | Conversions between this crate and [`chrono`](https://crates.io/crates/chrono) types. |
+| `solar` | no | Paris Apparent Solar Time. Requires `std`, because it uses `f64` methods of the standard library. |
+
+### `no_std`
+
+The crate works without the standard library. Disable the default features:
+
+```toml
+calendrier = { version = "1", default-features = false }
+```
+
+This also disables `chrono`. To keep the `chrono` conversions, add `features = ["chrono"]`. Without `std`, `chrono` has no clock and no time zones.
+
+Without `alloc`, write dates to any `core::fmt::Write` with `write_default` and `write_traditional`. The `solar` feature is not available in `no_std`.
+
 ## Calendar specification
 
 > Article premier.

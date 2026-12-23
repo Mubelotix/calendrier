@@ -21,14 +21,14 @@ const ROMAN_SYMBOLS: [(i64, &str); 13] = [
 ///
 /// Roman numerals have no zero, no negative numbers and no standard form above 3999.
 /// For a year outside the range `1..=3999`, this function writes the year in Arabic digits.
-pub(crate) fn write_roman_year(f: &mut impl std::io::Write, year: i64) -> std::io::Result<()> {
+pub(crate) fn write_roman_year(f: &mut impl core::fmt::Write, year: i64) -> core::fmt::Result {
     if !(1..=MAXIMUM_ROMAN_YEAR).contains(&year) {
         return write!(f, "{year}");
     }
     let mut remaining = year;
     for (value, symbol) in ROMAN_SYMBOLS {
         while remaining >= value {
-            f.write_all(symbol.as_bytes())?;
+            f.write_str(symbol)?;
             remaining -= value;
         }
     }
