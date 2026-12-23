@@ -1,5 +1,5 @@
 use crate::*;
-use std::ops::{Add, AddAssign};
+use core::ops::{Add, AddAssign};
 
 // DateTime to chrono stuff
 

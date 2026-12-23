@@ -10,7 +10,9 @@ This is the most precise and correct implementation of the Republican calendar i
 
 ## Unrivaled Technical Precision
 
-Paris Apparent Solar Time uses a Rust implementation of the U.S. Naval Observatory's NOVAS 3.1 solar-position and sidereal-time calculations. The solar ephemeris covers approximately 1694–2296; use `calendrier-mt` for dates outside that span.
+To achieve historical truth, we compute the actual position of the Sun with the VSOP87 planetary theory and the algorithms of Jean Meeus (*Astronomical Algorithms*). This gives the Equation of Time, which supports Paris Apparent Solar Time from 1583 to 2999.
+
+We checked it against NOVAS (Naval Observatory Vector Astrometry Software), the library of the U.S. Naval Observatory, through [its Rust binding](https://github.com/Mubelotix/novas), the previous engine of this package. From 1700 to 2290, inside the valid range of the built-in ephemeris of NOVAS (1694 to 2296), the two agree within 0.12 seconds (0.03 seconds root mean square).
 
 Without accounting for the Equation of Time, errors in equinox transitions can exceed 20 minutes, leading to incorrect date rollovers. Because apparent solar time is based on the actual position of the sun, the length of a "day" varies slightly throughout the year; consequently, **not every Republican second contains the same amount of SI time when this mode is active**.
 

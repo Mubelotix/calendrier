@@ -1,8 +1,11 @@
-mod astrometry;
-mod ephemeris;
-mod nutation;
+use crate::equation_of_time::equation_of_time;
 
 const UNIX_EPOCH_JD: f64 = 2440587.5;
+
+/// Returns `x` to the power `n`. `f64::powi` is not available in `core`.
+fn powi(x: f64, n: i32) -> f64 {
+    (0..n).fold(1.0, |product, _| product * x)
+}
 
 // See https://eclipse.gsfc.nasa.gov/SEcat5/deltatpoly.html
 pub fn delta_t(month: usize, year: isize) -> f64 {
@@ -11,94 +14,90 @@ pub fn delta_t(month: usize, year: isize) -> f64 {
     match y {
         ..-500.0 => {
             let u = (y - 1820.0) / 100.0;
-            -20.0 + 32.0 * u.powi(2)
+            -20.0 + 32.0 * powi(u, 2)
         },
         -500.0..500.0 => {
             let u = y / 100.0;
-            10583.6 - 1014.41 * u + 33.78311 * u * u - 5.952053 * u.powi(3) - 0.1798452 * u.powi(4) + 0.022174192 * u.powi(5) + 0.0090316521 * u.powi(6)
+            10583.6 - 1014.41 * u + 33.78311 * u * u - 5.952053 * powi(u, 3) - 0.1798452 * powi(u, 4) + 0.022174192 * powi(u, 5) + 0.0090316521 * powi(u, 6)
         },
         500.0..1600.0 => {
             let u = (y - 1000.0) / 100.0;
-            1574.2 - 556.01 * u + 71.23472 * u.powi(2) + 0.319781 * u.powi(3) - 0.8503463 * u.powi(4) - 0.005050998 * u.powi(5) + 0.0083572073 * u.powi(6)
+            1574.2 - 556.01 * u + 71.23472 * powi(u, 2) + 0.319781 * powi(u, 3) - 0.8503463 * powi(u, 4) - 0.005050998 * powi(u, 5) + 0.0083572073 * powi(u, 6)
         },
         1600.0..1700.0 => {
             let t = y - 1600.0;
-            120.0 - 0.9808 * t - 0.01532 * t.powi(2) + t.powi(3) / 7129.0
+            120.0 - 0.9808 * t - 0.01532 * powi(t, 2) + powi(t, 3) / 7129.0
         },
         1700.0..1800.0 => {
             let t = y - 1700.0;
-            8.83 + 0.1603 * t - 0.0059285 * t.powi(2) + 0.00013336 * t.powi(3) - t.powi(4) / 1174000.0
+            8.83 + 0.1603 * t - 0.0059285 * powi(t, 2) + 0.00013336 * powi(t, 3) - powi(t, 4) / 1174000.0
         },
         1800.0..1860.0 => {
             let t = y - 1800.0;
-            13.72 - 0.332447 * t + 0.0068612 * t.powi(2) + 0.0041116 * t.powi(3) - 0.00037436 * t.powi(4) + 0.0000121272 * t.powi(5) - 0.0000001699 * t.powi(6) + 0.000000000875 * t.powi(7)
+            13.72 - 0.332447 * t + 0.0068612 * powi(t, 2) + 0.0041116 * powi(t, 3) - 0.00037436 * powi(t, 4) + 0.0000121272 * powi(t, 5) - 0.0000001699 * powi(t, 6) + 0.000000000875 * powi(t, 7)
         },
         1860.0..1900.0 => {
             let t = y - 1860.0;
-            7.62 + 0.5737 * t - 0.251754 * t.powi(2) + 0.01680668 * t.powi(3) -0.0004473624 * t.powi(4) + t.powi(5) / 233174.0
+            7.62 + 0.5737 * t - 0.251754 * powi(t, 2) + 0.01680668 * powi(t, 3) -0.0004473624 * powi(t, 4) + powi(t, 5) / 233174.0
         },
         1900.0..1920.0 => {
             let t = y - 1900.0;
-            -2.79 + 1.494119 * t - 0.0598939 * t.powi(2) + 0.0061966 * t.powi(3) - 0.000197 * t.powi(4)
+            -2.79 + 1.494119 * t - 0.0598939 * powi(t, 2) + 0.0061966 * powi(t, 3) - 0.000197 * powi(t, 4)
         },
         1920.0..1941.0 => {
             let t = y - 1920.0;
-            21.20 + 0.84493*t - 0.076100 * t.powi(2) + 0.0020936 * t.powi(3)
+            21.20 + 0.84493*t - 0.076100 * powi(t, 2) + 0.0020936 * powi(t, 3)
         },
         1941.0..1961.0 => {
             let t = y - 1950.0;
-            29.07 + 0.407*t - t.powi(2) / 233.0 + t.powi(3) / 2547.0
+            29.07 + 0.407*t - powi(t, 2) / 233.0 + powi(t, 3) / 2547.0
         },
         1961.0..1986.0 => {
             let t = y - 1975.0;
-            45.45 + 1.067*t - t.powi(2) / 260.0 - t.powi(3) / 718.0
+            45.45 + 1.067*t - powi(t, 2) / 260.0 - powi(t, 3) / 718.0
         },
         1986.0..2005.0 => {
             let t = y - 2000.0;
-            63.86 + 0.3345 * t - 0.060374 * t.powi(2) + 0.0017275 * t.powi(3) + 0.000651814 * t.powi(4) + 0.00002373599 * t.powi(5)
+            63.86 + 0.3345 * t - 0.060374 * powi(t, 2) + 0.0017275 * powi(t, 3) + 0.000651814 * powi(t, 4) + 0.00002373599 * powi(t, 5)
         },
         2005.0..2050.0 => {
             let t = y - 2000.0;
-            62.92 + 0.32217 * t + 0.005589 * t.powi(2)
+            62.92 + 0.32217 * t + 0.005589 * powi(t, 2)
         }
         2050.0..2150.0 => {
-            -20.0 + 32.0 * ((y-1820.0)/100.0).powi(2) - 0.5628 * (2150.0 - y)
+            -20.0 + 32.0 * powi((y-1820.0)/100.0, 2) - 0.5628 * (2150.0 - y)
         },
         _ => {
             let u = (y - 1820.0) / 100.0;
-            -20.0 + 32.0 * u.powi(2)
+            -20.0 + 32.0 * powi(u, 2)
         },
     }
 }
 
+/// Returns the Gregorian year and month (1 to 12) of a Unix timestamp.
+/// The calendar is the proleptic Gregorian calendar.
+/// The algorithm is `civil_from_days` from <https://howardhinnant.github.io/date_algorithms.html>.
+fn year_month(unix_timestamp: i64) -> (isize, usize) {
+    let days = unix_timestamp.div_euclid(86400) + 719468;
+    let era = days.div_euclid(146097);
+    let day_of_era = days.rem_euclid(146097);
+    let year_of_era = (day_of_era - day_of_era / 1460 + day_of_era / 36524 - day_of_era / 146096) / 365;
+    let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
+    // The months start in March, so that the leap day is the last day.
+    let shifted_month = (5 * day_of_year + 2) / 153;
+    let month = if shifted_month < 10 { shifted_month + 3 } else { shifted_month - 9 };
+    let year = year_of_era + era * 400 + if month <= 2 { 1 } else { 0 };
+    (year as isize, month as usize)
+}
+
 /// Converts a standard Unix timestamp (Mean Time) into a "Solar" Unix timestamp
 /// (Apparent Time) by applying the Equation of Time correction.
+///
+/// The Unix timestamp is taken as UT1. `delta_t` gives TT - UT1.
 pub fn get_solar_unix_timestamp(unix_timestamp: i64) -> f64 {
-    let seconds_since_epoch = unix_timestamp as f64;
-    let jd_utc = UNIX_EPOCH_JD + seconds_since_epoch / 86400.0;
-
-    let (year, month) = astrometry::gregorian_year_month(jd_utc);
-    let jd_tt = jd_utc + delta_t(month, year) / 86400.0;
-    let (gast, sun_ra) = astrometry::sidereal_time_and_sun_ra(jd_utc, jd_tt);
-
-    // Mean Solar Time (at Greenwich) is derived from UTC
-    let utc_hours = (seconds_since_epoch / 3600.0).rem_euclid(24.0);
-
-    // Apparent Solar Time (at Greenwich) = GAST - RA + 12h
-    // GAST and RA are in hours.
-    let apparent_solar_time = (gast - sun_ra + 12.0).rem_euclid(24.0);
-
-    // EoT is the signed difference in hours
-    let mut eot_hours = apparent_solar_time - utc_hours;
-
-    // Normalize the difference to [-12, 12] range to handle the midnight wrap
-    if eot_hours > 12.0 {
-        eot_hours -= 24.0;
-    } else if eot_hours < -12.0 {
-        eot_hours += 24.0;
-    }
-
-    seconds_since_epoch + (eot_hours * 3600.0)
+    let (year, month) = year_month(unix_timestamp);
+    let jd_ut = UNIX_EPOCH_JD + unix_timestamp as f64 / 86400.0;
+    unix_timestamp as f64 + equation_of_time(jd_ut, delta_t(month, year))
 }
 
 pub fn get_unix_from_solar_timestamp(solar_timestamp: f64) -> i64 {
@@ -117,7 +116,7 @@ pub fn get_unix_from_solar_timestamp(solar_timestamp: f64) -> i64 {
         estimate_unix_f64 -= error;
     }
 
-    estimate_unix_f64.round() as i64
+    libm::round(estimate_unix_f64) as i64
 }
 
 /// Returns the length of a solar second in SI seconds.
@@ -137,34 +136,6 @@ pub fn get_solar_time_speed_ratio(unix_timestamp: i64, window: usize) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn matches_novas_oracle() {
-        // Equation of Time in seconds from NOVAS C3.1 (solsys3, reduced accuracy).
-        // The large values exercise the legacy zero-RA fallback on both sides
-        // of the ephemeris; they are compatibility values, not solar predictions.
-        let cases = [
-            (-8690716800, 32862.362958908), // before the first valid emission time
-            (-8690715800, -304.350610733),
-            (-5594228280, 449.187437057), // Republican epoch
-            (-5562692126, 444.710433006),
-            (-5364662400, -227.489522934), // Delta T model changes in 1800
-            (0, -196.263068742),
-            (951868799, -742.089871049), // leap day to March 1, 2000
-            (951868800, -742.089810371),
-            (1776724770, 71.994881630),
-            (4102444800, -190.823648930),
-            (10317282200, 463.688631058),
-            (10317283200, -24158.688411713), // beyond the ephemeris after TT conversion
-        ];
-        for (unix, expected) in cases {
-            let correction = get_solar_unix_timestamp(unix) - unix as f64;
-            assert!(
-                (correction - expected).abs() < 0.00005,
-                "Unix {unix}: expected {expected} s correction, got {correction} s"
-            );
-        }
-    }
 
     #[test]
     fn test_reverse_conversion() {
@@ -202,8 +173,81 @@ mod tests {
 
         for i in 0..500 {
             let ratio = get_solar_time_speed_ratio(unix_timestamp + i, 3600);
-            assert!((ratio - 1.0001412).abs() < 0.0000001, "Solar speed ratio should be stable around 1.0001412 (found {ratio}) at timestamp {unix_timestamp} with offset {i}");
+            assert!((ratio - 1.0001411).abs() < 0.0000001, "Solar speed ratio should be stable around 1.0001411 (found {ratio}) at timestamp {unix_timestamp} with offset {i}");
         }
     }
 
+    #[test]
+    fn test_year_month() {
+        use chrono::Datelike;
+
+        let mut unix_timestamp = -14_000_000_000; // 1526
+        while unix_timestamp < 33_000_000_000 { // 3015
+            let date = chrono::DateTime::from_timestamp(unix_timestamp, 0).unwrap();
+            assert_eq!(year_month(unix_timestamp), (date.year() as isize, date.month() as usize), "{date}");
+            unix_timestamp += 86400 * 13 + 3607;
+        }
+    }
+
+    /// Compares the equation of time with the NOVAS reference table, from 1700 to 2290.
+    #[test]
+    fn test_novas_reference() {
+        let mut count = 0;
+        let mut maximum: f64 = 0.0;
+        let mut sum_of_squares = 0.0;
+        for line in include_str!("../data/novas_equation_of_time.csv").lines() {
+            if line.starts_with('#') {
+                continue;
+            }
+            let (unix_timestamp, novas) = line.split_once(',').unwrap();
+            let unix_timestamp: i64 = unix_timestamp.parse().unwrap();
+            let novas: f64 = novas.parse().unwrap();
+            let difference = get_solar_unix_timestamp(unix_timestamp) - unix_timestamp as f64 - novas;
+            count += 1;
+            maximum = maximum.max(difference.abs());
+            sum_of_squares += difference * difference;
+        }
+        let root_mean_square = (sum_of_squares / count as f64).sqrt();
+        println!("{count} points, maximum difference {maximum:.3} s, root mean square difference {root_mean_square:.3} s");
+        assert!(count > 3000);
+        // The measured values are 0.118 s and 0.033 s. The limits keep a margin. For example, the
+        // mean Sun in TT instead of UT gives 1.9 s near 2290 and fails the test.
+        assert!(maximum < 0.25, "Maximum difference with NOVAS: {maximum} s");
+        assert!(root_mean_square < 0.06, "Root mean square difference with NOVAS: {root_mean_square} s");
+    }
+
+    /// Checks the equation of time outside the range of NOVAS. For each year:
+    ///
+    /// - the equation of time stays between -15.5 and +17 minutes;
+    /// - the maximum (+15.5 to +17 minutes) is between mid-October and mid-November (days 290 to 320 of the year);
+    /// - the minimum (-15.5 to -12 minutes) is in February.
+    ///
+    /// The orbit of the Earth changes slowly, so the minimum is -15.1 minutes in 1583 and -12.3
+    /// minutes in 2999. The NOVAS reference table shows the same trend from 1700 to 2290.
+    #[test]
+    fn test_outside_novas_range() {
+        use chrono::{Datelike, TimeZone};
+
+        for year in [1583, 1650, 2310, 2500, 2999] {
+            let start = chrono::Utc.with_ymd_and_hms(year, 1, 1, 12, 0, 0).single().unwrap();
+            let mut maximum = (f64::MIN, start);
+            let mut minimum = (f64::MAX, start);
+            for day in 0..365 {
+                let date = start + chrono::Duration::days(day);
+                let equation = get_solar_unix_timestamp(date.timestamp()) - date.timestamp() as f64;
+                assert!((-15.5 * 60.0..17.0 * 60.0).contains(&equation), "{date}: {equation} s");
+                if equation > maximum.0 {
+                    maximum = (equation, date);
+                }
+                if equation < minimum.0 {
+                    minimum = (equation, date);
+                }
+            }
+            println!("{year}: maximum {:.0} s on {}, minimum {:.0} s on {}", maximum.0, maximum.1.date_naive(), minimum.0, minimum.1.date_naive());
+            assert!((15.5 * 60.0..17.0 * 60.0).contains(&maximum.0), "{year}: maximum {} s", maximum.0);
+            assert!((-15.5 * 60.0..-12.0 * 60.0).contains(&minimum.0), "{year}: minimum {} s", minimum.0);
+            assert!(maximum.1.ordinal() >= 290 && maximum.1.ordinal() <= 320, "{year}: maximum on {}", maximum.1);
+            assert!(minimum.1.month() == 2, "{year}: minimum on {}", minimum.1);
+        }
+    }
 }
